@@ -1,0 +1,151 @@
+{
+  "info": {
+    "_postman_id": "b038d03b-9f30-4785-b10b-0402c91390ea",
+    "name": "Map Bing",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "25652359",
+    "_collection_link": "https://onlife-cod.postman.co/workspace/0c28a448-b1ae-4fe9-9aa6-c00b8528013f/collection/25652359-b038d03b-9f30-4785-b10b-0402c91390ea?action=share&source=collection_link&creator=25652359"
+  },
+  "item": [
+    {
+      "name": "pois",
+      "id": "70b80989-73ee-4427-94ad-88dc1d9930fb",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "accept",
+            "value": "*/*"
+          },
+          {
+            "key": "accept-language",
+            "value": "en-GB,en-US;q=0.9,en;q=0.8"
+          },
+          {
+            "key": "cookie",
+            "value": "MUID=0089BD3C74AF66BB22BAA9457545672F; SRCHD=AF=NOFORM; SRCHUID=V=2&GUID=51B3B29B013C43C7BD7D66393BD3946E&dmnchg=1; SRCHUSR=DOB=20240613; SRCHHPGUSR=SRCHLANG=en; _SS=SID=3DA5B66E89F96728349DA2F388F66632"
+          },
+          {
+            "key": "origin",
+            "value": "https://samples.bingmapsportal.com"
+          },
+          {
+            "key": "priority",
+            "value": "u=1, i"
+          },
+          {
+            "key": "referer",
+            "value": "https://samples.bingmapsportal.com/"
+          },
+          {
+            "key": "sec-ch-ua",
+            "value": "\"Google Chrome\";v=\"125\", \"Chromium\";v=\"125\", \"Not.A/Brand\";v=\"24\""
+          },
+          {
+            "key": "sec-ch-ua-mobile",
+            "value": "?0"
+          },
+          {
+            "key": "sec-ch-ua-platform",
+            "value": "\"macOS\""
+          },
+          {
+            "key": "sec-fetch-dest",
+            "value": "empty"
+          },
+          {
+            "key": "sec-fetch-mode",
+            "value": "cors"
+          },
+          {
+            "key": "sec-fetch-site",
+            "value": "cross-site"
+          },
+          {
+            "key": "user-agent",
+            "value": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36"
+          }
+        ],
+        "url": {
+          "raw": "https://www.bing.com/api/v6/Places/AutoSuggest?q=gardener&appid=F2DD9E3AA45F7512D9C6CA9A150CBA7F76556B81&mv8cid=195e9909-76d0-8616-aee3-2083871376bc&mv8ig=CBDE4CE956B54D889CD1F5C53146D80A&localMapView=-37.62412718560229,144.43789672851562,-37.94971768072082,145.46511840820312&localcircularview=-37.78710174560547,144.95150756835938,100&structuredaddress=true&types=place,address&clientid=0089BD3C74AF66BB22BAA9457545672F",
+          "protocol": "https",
+          "host": [
+            "www",
+            "bing",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v6",
+            "Places",
+            "AutoSuggest"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "gardener"
+            },
+            {
+              "key": "appid",
+              "value": "F2DD9E3AA45F7512D9C6CA9A150CBA7F76556B81"
+            },
+            {
+              "key": "mv8cid",
+              "value": "195e9909-76d0-8616-aee3-2083871376bc"
+            },
+            {
+              "key": "mv8ig",
+              "value": "CBDE4CE956B54D889CD1F5C53146D80A"
+            },
+            {
+              "key": "localMapView",
+              "value": "-37.62412718560229,144.43789672851562,-37.94971768072082,145.46511840820312"
+            },
+            {
+              "key": "localcircularview",
+              "value": "-37.78710174560547,144.95150756835938,100"
+            },
+            {
+              "key": "count",
+              "value": "5",
+              "disabled": true
+            },
+            {
+              "key": "structuredaddress",
+              "value": "true"
+            },
+            {
+              "key": "types",
+              "value": "place,address"
+            },
+            {
+              "key": "setmkt",
+              "value": "en-AU",
+              "disabled": true
+            },
+            {
+              "key": "setlang",
+              "value": "en-GB",
+              "disabled": true
+            },
+            {
+              "key": "histcnt",
+              "value": "",
+              "disabled": true
+            },
+            {
+              "key": "favcnt",
+              "value": "",
+              "disabled": true
+            },
+            {
+              "key": "clientid",
+              "value": "0089BD3C74AF66BB22BAA9457545672F"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

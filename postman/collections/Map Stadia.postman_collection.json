@@ -1,0 +1,52 @@
+{
+  "info": {
+    "_postman_id": "5eb2a627-5102-4b17-b632-9cbd628c4a07",
+    "name": "Map Stadia",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "25652359",
+    "_collection_link": "https://onlife-cod.postman.co/workspace/0c28a448-b1ae-4fe9-9aa6-c00b8528013f/collection/25652359-5eb2a627-5102-4b17-b632-9cbd628c4a07?action=share&source=collection_link&creator=25652359"
+  },
+  "item": [
+    {
+      "name": "New Request",
+      "id": "537cc15e-e029-48c2-bd2b-ac151608721e",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.stadiamaps.com/geocoding/v1/autocomplete?text=11 josephine&api_key=48f72a6a-ce18-4e1f-9a5b-a76fa292fc32&focus.point.lat=-37.869465&focus.point.lon=145.148448",
+          "protocol": "https",
+          "host": [
+            "api",
+            "stadiamaps",
+            "com"
+          ],
+          "path": [
+            "geocoding",
+            "v1",
+            "autocomplete"
+          ],
+          "query": [
+            {
+              "key": "text",
+              "value": "11 josephine"
+            },
+            {
+              "key": "api_key",
+              "value": "48f72a6a-ce18-4e1f-9a5b-a76fa292fc32"
+            },
+            {
+              "key": "focus.point.lat",
+              "value": "-37.869465"
+            },
+            {
+              "key": "focus.point.lon",
+              "value": "145.148448"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "info": {
+    "_postman_id": "a1e58e4c-a5f7-4e67-8612-959228702622",
+    "name": "Mock Task pulse",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "25652359",
+    "_collection_link": "https://onlife-cod.postman.co/workspace/0c28a448-b1ae-4fe9-9aa6-c00b8528013f/collection/25652359-a1e58e4c-a5f7-4e67-8612-959228702622?action=share&source=collection_link&creator=25652359"
+  },
+  "item": [
+    {
+      "name": "Tasks",
+      "id": "e9cd1da5-ce4e-4867-91b4-976cedb0336e",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "/users/Arun/tasks/",
+          "path": [
+            "users",
+            "Arun",
+            "tasks",
+            ""
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

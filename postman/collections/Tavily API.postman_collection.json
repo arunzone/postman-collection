@@ -1,0 +1,171 @@
+{
+  "info": {
+    "_postman_id": "8b3c550f-929f-487e-a28e-aa11722269a2",
+    "name": "Tavily API",
+    "description": "Collection for Tavily Search and Extract API endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "25652359",
+    "_collection_link": "https://onlife-cod.postman.co/workspace/0c28a448-b1ae-4fe9-9aa6-c00b8528013f/collection/39376795-8b3c550f-929f-487e-a28e-aa11722269a2?action=share&source=collection_link&creator=25652359"
+  },
+  "item": [
+    {
+      "name": "Search",
+      "item": [
+        {
+          "name": "Search",
+          "id": "71fb5297-57ad-4eb2-8446-481de10d9149",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "api_key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"query\": \"cafes near Dayton, Western Australia, Australia\",\n    \"search_depth\": \"advanced\",\n    \"include_answer\": true,\n    \"include_raw_content\": false,\n    \"max_results\": 10,\n    \"include_snippet\": true,\n    \"topic\": \"general\",\n    \"api_key\": \"{{apiKey}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/search",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "search"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "7520462b-372d-4f81-b76e-532a5a699adc",
+      "description": "Search API endpoints"
+    },
+    {
+      "name": "Extract",
+      "item": [
+        {
+          "name": "Extract Content",
+          "id": "e0090f00-579a-4a57-a648-2a2e9891e1c9",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "api_key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"url\": \"https://example.com/article\",\n    \"include_raw_content\": false,\n    \"include_answer\": true,\n    \"api_key\": \"{{apiKey}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/extract",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "extract"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "ab623a65-2b90-4633-9708-f47f149ffe7b",
+      "description": "Web extraction API endpoints"
+    },
+    {
+      "name": "Topic Search Examples",
+      "item": [
+        {
+          "name": "News Search",
+          "id": "c5b9f7ca-0c11-48dd-9315-30ef6e007ecb",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "api_key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"query\": \"Latest developments in renewable energy\",\n    \"topic\": \"news\",\n    \"api_key\": \"{{apiKey}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/search",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "search"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Academic Search",
+          "id": "2403fd2b-e540-494a-8b98-1ff06b6d5c13",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "api_key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"query\": \"Recent research in quantum computing\",\n    \"topic\": \"academic\",\n    \"api_key\": \"{{apiKey}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/search",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "search"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "75155d61-b18a-4151-82cc-552c809d8deb",
+      "description": "Topic-specific search examples"
+    }
+  ],
+  "variable": [
+    {
+      "id": "4a4ddd59-5549-4755-afbb-d49ca8bffa6a",
+      "key": "baseUrl",
+      "value": "https://api.tavily.com/v1",
+      "type": "string"
+    },
+    {
+      "id": "dbd84795-677c-4e4f-9db0-2507c2f62e69",
+      "key": "apiKey",
+      "value": "your_tavily_api_key",
+      "type": "string"
+    }
+  ]
+}

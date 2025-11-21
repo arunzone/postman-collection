@@ -1,0 +1,128 @@
+{
+  "info": {
+    "_postman_id": "63faf14a-da51-41a1-b2b1-6fc441f4d4a9",
+    "name": "Event",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "25652359",
+    "_collection_link": "https://onlife-cod.postman.co/workspace/0c28a448-b1ae-4fe9-9aa6-c00b8528013f/collection/25652359-63faf14a-da51-41a1-b2b1-6fc441f4d4a9?action=share&source=collection_link&creator=25652359"
+  },
+  "item": [
+    {
+      "name": "Event",
+      "id": "f9af6965-10d0-4982-8f69-abfeee0662fd",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "[\n    {\n        \"name\": \"first_test_data_name_1\",\n        \"userId\": \"first_test_data_userId_1\",\n        \"properties\": {\n            \"time\": 1701047405.691,\n            \"distinct_id\": \"random_distinct_id\"\n        }\n    }\n]",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.dev.on.life/analytics-event-emitter/api/v1/event",
+          "protocol": "https",
+          "host": [
+            "api",
+            "dev",
+            "on",
+            "life"
+          ],
+          "path": [
+            "analytics-event-emitter",
+            "api",
+            "v1",
+            "event"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Event BFF",
+      "id": "8edc6319-e4de-4ee2-85da-57fb24208240",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJSUzI1NiIsImtpZCI6IjNjOTNjMWEyNGNhZjgyN2I4ZGRlOWY4MmQyMzE1MzY1MDg4YWU2MTIiLCJ0eXAiOiJKV1QifQ.eyJuYW1lIjoiQXJ1bmt1bWFyIFBhcmFtYXNpdmFtIiwicGljdHVyZSI6Imh0dHBzOi8vbGgzLmdvb2dsZXVzZXJjb250ZW50LmNvbS9hL0FDZzhvY0poR2FRQ0JLbjJrRERyb3dYb0piYjZDc2NSOFBXdXJZdHlNbE9RVzRPTDZvME5BalU9czk2LWMiLCJpc3MiOiJodHRwczovL3NlY3VyZXRva2VuLmdvb2dsZS5jb20vb25saWZlLWFwcC1kZXYiLCJhdWQiOiJvbmxpZmUtYXBwLWRldiIsImF1dGhfdGltZSI6MTcxNjQzNjU3NCwidXNlcl9pZCI6IjNFd3RlN00weVROemhHZGZuVzZDc04xcjJkejIiLCJzdWIiOiIzRXd0ZTdNMHlUTnpoR2Rmblc2Q3NOMXIyZHoyIiwiaWF0IjoxNzE2NDM2NTc0LCJleHAiOjE3MTY0NDAxNzQsImVtYWlsIjoiYXBhcmFtYXNpdmFtQG9uLmxpZmUiLCJlbWFpbF92ZXJpZmllZCI6dHJ1ZSwiZmlyZWJhc2UiOnsiaWRlbnRpdGllcyI6eyJnb29nbGUuY29tIjpbIjExMjAzMTM5ODY4NjEzMTUwNjM2NSJdLCJlbWFpbCI6WyJhcGFyYW1hc2l2YW1Ab24ubGlmZSJdfSwic2lnbl9pbl9wcm92aWRlciI6Imdvb2dsZS5jb20ifX0.FHHIMUqTrzc51IrWYGWQaIx_B_pqe0TjZywwHrMauNJ6HtLnsLAJ0NVx194cnOlp0_INDfig7kFG9u3aqoc_a00YYSlakKJCE5FGhZBh-qHAjwm6OiIV-M5_J37kS6H6LabMVLWAEab6zWIGBffji7V9sLs9DVWrpzorO3p9RFooCeZpn2PnQ3x-13QS90mYNgtY9B7sC2zBvyG0ev4ZpUWsBKP35DDxVFK4usSm5T13i7ViElfONGkIy2ZnssF4bPAdyeLKRShpUpBL1tVcWmC8LPzX4q7IDKJ73HTtqoQd2TCn8Z5g0o4b7MWxdsNonFbXX0jaPHm3kNmbueQvyA",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "[\n    {\n        \"name\": \"first_test_data_name 3\",\n        \"userId\": \"first_test_data_userId_1\",\n        \"properties\": {\n            \"time\": 1701047405.691,\n            \"distinct_id\": \"random_distinct_id\"\n        }\n    }\n]",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{protocol}}://{{host}}{{bff_port}}{{bff_context_path}}/analytics/event",
+          "protocol": "{{protocol}}",
+          "host": [
+            "{{host}}{{bff_port}}{{bff_context_path}}"
+          ],
+          "path": [
+            "analytics",
+            "event"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Event spike firebase",
+      "id": "8ee6acde-7e73-4727-a32b-e02157f82f62",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n   \"app_instance_id\": \"1:290639939968:ios:304d0051a4732cee935965\",\n   \"events\": [\n     {\n        \"name\": \"campaign_details\",\n        \"params\": {\n          \"campaign_id\": \"google_1234\",\n          \"campaign\": \"Summer_fun\",\n          \"source\": \"google\",\n          \"medium\": \"cpc\",\n          \"term\": \"summer+travel\",\n          \"content\": \"logolink\",\n          \"session_id\": \"123\",\n          \"engagement_time_msec\": \"100\"\n        }\n    }\n   ]\n}\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://www.google-analytics.com/mp/collect?firebase_app_id=1:290639939968:ios:304d0051a4732cee935965&api_secret=jg852zSHQ46otyp9JCUp_w",
+          "protocol": "https",
+          "host": [
+            "www",
+            "google-analytics",
+            "com"
+          ],
+          "path": [
+            "mp",
+            "collect"
+          ],
+          "query": [
+            {
+              "key": "firebase_app_id",
+              "value": "1:290639939968:ios:304d0051a4732cee935965"
+            },
+            {
+              "key": "api_secret",
+              "value": "jg852zSHQ46otyp9JCUp_w"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

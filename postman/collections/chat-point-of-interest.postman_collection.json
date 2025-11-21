@@ -1,0 +1,579 @@
+{
+  "info": {
+    "_postman_id": "5847a6e3-db92-4f35-9aff-c7c05a5c9a3a",
+    "name": "chat-point-of-interest",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "25652359",
+    "_collection_link": "https://onlife-cod.postman.co/workspace/0c28a448-b1ae-4fe9-9aa6-c00b8528013f/collection/25652359-5847a6e3-db92-4f35-9aff-c7c05a5c9a3a?action=share&source=collection_link&creator=25652359"
+  },
+  "item": [
+    {
+      "name": "https://api.test.on.life/chat-to-point-of-interest/point_of_interest/category",
+      "id": "428fbe95-2464-498a-9f39-f3514f055849",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tasks\": [\n    \"10 year old boy birthday gift\",\n    \"car tyre service\",\n    \"italian lunch\"\n  ]\n}"
+        },
+        "url": {
+          "raw": "https://api.test.on.life/chat-to-point-of-interest/point_of_interest/category",
+          "protocol": "https",
+          "host": [
+            "api",
+            "test",
+            "on",
+            "life"
+          ],
+          "path": [
+            "chat-to-point-of-interest",
+            "point_of_interest",
+            "category"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Initial chat point_of_interest",
+      "id": "ea26c62d-9376-4e7d-9684-7fe27076f812",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzY29wZSI6Im9ubGlmZS1pbnRlcm5hbC1hcHBsaWNhdGlvbiIsImlhdCI6MTczMDI1NjMzOCwiZXhwIjoxNzMwMjU5OTM4LCJhdWQiOiJvbmxpZmUtYXBwLWRldiIsImlzcyI6Im9uLmxpZmUiLCJzdWIiOiJvbi5saWZlLmJmZiJ9.YKVmiRtFOklHDk2M1rMb3zPAdZE2A2lqQgIADm5Ecdc",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"sentence\": \"lunch\",\n    \"location\": {\n        \"latitude\": -37.86945552559636,\n        \"longitude\": 145.14850373084414 \n    },\n    \"user_current_time\": \"2023-04-09T17:00:00\",\n    \"user_id\": \"Arun\",\n    \"conversation_type\": \"Unidentified\",\n    \"availability_windows\": [],\n    \"search_location\": {\n        \"latitude\": -37.86945552559633,\n        \"longitude\": 145.1485037308442 \n    },\n    \"search_region\": {\n        \"north_latitude\": -37.852243561002574,\n        \"east_longitude\": 145.1652407149311,\n        \"south_latitude\": -37.88666347037188,\n        \"west_longitude\": 145.13176674675168\n    },\n    \"zoom_level\": 13\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8006/chat/point_of_interest",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8006",
+          "path": [
+            "chat",
+            "point_of_interest"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Initial assistant",
+      "id": "2f748220-f051-4b15-9abf-9ca612b33398",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"query\": \"Help me to fine a place for a walk\",\n    \"location\": {\n        \"latitude\": -37.869437,\n        \"longitude\": 145.148419 \n    },\n    \"user_id\": \"Arun\"\n}"
+        },
+        "url": {
+          "raw": "{{protocol}}://{{host}}{{chat_port}}/assistant",
+          "protocol": "{{protocol}}",
+          "host": [
+            "{{host}}{{chat_port}}"
+          ],
+          "path": [
+            "assistant"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "progress-message",
+      "id": "31ed39d3-c606-4a26-93a1-efc7d55dd895",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"query\": \"Help me to fine a place for a walk\",\n    \"location\": {\n        \"latitude\": -37.869437,\n        \"longitude\": 145.148419 \n    },\n    \"user_id\": \"Arun\"\n}"
+        },
+        "url": {
+          "raw": "{{protocol}}://{{host}}{{chat_port}}/progress-message",
+          "protocol": "{{protocol}}",
+          "host": [
+            "{{host}}{{chat_port}}"
+          ],
+          "path": [
+            "progress-message"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Initial assistant stream",
+      "id": "3933d260-dc9a-4215-ab11-928f626edc42",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"query\": \"Help me to fine a place for a walk\",\n    \"location\": {\n        \"latitude\": -37.869437,\n        \"longitude\": 145.148419 \n    },\n    \"user_id\": \"Arun\"\n}"
+        },
+        "url": {
+          "raw": "{{protocol}}://{{host}}{{chat_port}}/assistant",
+          "protocol": "{{protocol}}",
+          "host": [
+            "{{host}}{{chat_port}}"
+          ],
+          "path": [
+            "assistant"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "followup",
+      "id": "3cd9dfd5-7ee6-48e3-9ff2-0fcfd01aedb7",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"query\": \"Help me to fine a place for a walk\",\n    \"location\": {\n        \"latitude\": -37.869437,\n        \"longitude\": 145.148419 \n    },\n    \"user_id\": \"Arun\"\n}"
+        },
+        "url": {
+          "raw": "{{protocol}}://{{host}}{{chat_port}}/assistant",
+          "protocol": "{{protocol}}",
+          "host": [
+            "{{host}}{{chat_port}}"
+          ],
+          "path": [
+            "assistant"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "followup stream",
+      "id": "f7ae6881-4522-4250-81bd-ae975c38bf63",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"query\": \"Help me to fine a place for a walk\",\n    \"location\": {\n        \"latitude\": -37.869437,\n        \"longitude\": 145.148419 \n    },\n    \"user_id\": \"Arun\"\n}"
+        },
+        "url": {
+          "raw": "{{protocol}}://{{host}}{{chat_port}}/assistant",
+          "protocol": "{{protocol}}",
+          "host": [
+            "{{host}}{{chat_port}}"
+          ],
+          "path": [
+            "assistant"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "daily_summary",
+      "id": "f2c0f37e-89a5-4044-b103-2809a9b98b56",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{protocol}}://{{host}}{{chat_port}}/users/{{user_id}}/summary/day?latitude=-37.864551789885454&longitude=145.1512176783208",
+          "protocol": "{{protocol}}",
+          "host": [
+            "{{host}}{{chat_port}}"
+          ],
+          "path": [
+            "users",
+            "{{user_id}}",
+            "summary",
+            "day"
+          ],
+          "query": [
+            {
+              "key": "latitude",
+              "value": "-37.864551789885454"
+            },
+            {
+              "key": "longitude",
+              "value": "145.1512176783208"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Add Chat Message",
+      "id": "1d9adfc4-7749-4acd-aa78-d8c21e577bda",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzY29wZSI6Im9ubGlmZS1pbnRlcm5hbC1hcHBsaWNhdGlvbiIsImlhdCI6MTczMTU2NTE4MCwiZXhwIjoxNzMxNTY4NzgwLCJhdWQiOiJvbmxpZmUtYXBwLWRldiIsImlzcyI6Im9uLmxpZmUiLCJzdWIiOiJvbi5saWZlLmJmZiJ9.FBX1jyt1PpawQ3Q_rb0F3X95gWlaK-on6TmNNVEx5Bs",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"query\": \"Help me to take dog for a walk 2\",\n    \"location\": {\n        \"latitude\": -37.869437,\n        \"longitude\": 145.148419 \n    },\n    \"user_id\": \"Arun\"\n}"
+        },
+        "url": {
+          "raw": "{{protocol}}://{{host}}{{chat_port}}/assistant/{{assistant_id}}",
+          "protocol": "{{protocol}}",
+          "host": [
+            "{{host}}{{chat_port}}"
+          ],
+          "path": [
+            "assistant",
+            "{{assistant_id}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Chat Q&A",
+      "id": "a3ab539d-074d-4f44-b264-ff7911673e82",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzY29wZSI6Im9ubGlmZS1pbnRlcm5hbC1hcHBsaWNhdGlvbiIsImlhdCI6MTcxMzQ5Nzg0NSwiZXhwIjoxNzEzNTAxNDQ1LCJhdWQiOiJvbmxpZmUtYXBwLWRldiIsImlzcyI6Im9uLmxpZmUiLCJzdWIiOiJvbi5saWZlLmNoYXQtdG8tcG9pbnQtb2YtaW50ZXJlc3QifQ.cES_mLHSR1t229PozyFerykjZ2DW5-7KyR9N_NpO0Sw",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"sentence\": \"find ema icecream place\",\n    \"location\": {\n        \"latitude\": -37.869437,\n        \"longitude\": 145.148419 \n    },\n    \"user_current_time\": \"2023-04-09T17:00:00\",\n    \"user_id\": \"Arun\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8006/chat",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8006",
+          "path": [
+            "chat"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Recent History",
+      "id": "c495f9a6-7696-4a69-ae5a-1c04f2ffe776",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{protocol}}://{{host}}{{chat_port}}/assistant/user/user_id",
+          "protocol": "{{protocol}}",
+          "host": [
+            "{{host}}{{chat_port}}"
+          ],
+          "path": [
+            "assistant",
+            "user",
+            "user_id"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Chat",
+      "id": "b9474320-ff88-44a2-b6f9-432085ccd560",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{protocol}}://{{host}}{{chat_port}}/assistant/user/user_id",
+          "protocol": "{{protocol}}",
+          "host": [
+            "{{host}}{{chat_port}}"
+          ],
+          "path": [
+            "assistant",
+            "user",
+            "user_id"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "https://maps-api.apple.com/v1/search?q=T%20R%20E%20I%20232%20Blackburn%20Rd%2C%20Glen%20Waverley%20VIC%203150%2C%20Australia&metadata=CgkKB1QgUiBFIEkSNQozMjMyIEJsYWNrYnVybiBSZCwgR2xlbiBXYXZlcmxleSBWSUMgMzE1MCwgQXVzdHJhbGlhGAEqIgoSCQAAAADU70LAEQAAAAC%2FJGJ",
+      "id": "6add01a6-7648-44f4-aa53-eb17086ea3e1",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://maps-api.apple.com/v1/search?q=T%20R%20E%20I%20232%20Blackburn%20Rd%2C%20Glen%20Waverley%20VIC%203150%2C%20Australia&metadata=CgkKB1QgUiBFIEkSNQozMjMyIEJsYWNrYnVybiBSZCwgR2xlbiBXYXZlcmxleSBWSUMgMzE1MCwgQXVzdHJhbGlhGAEqIgoSCQAAAADU70LAEQAAAAC%2FJGJAEIjnwqnH8vzIiwEYrk1iBwoFbHVuY2iC8QQFbHVuY2iI8QQA2vEEFgkAAAAgd9fdPxEAAACgRwFLQDICZW7q8QQA",
+          "protocol": "https",
+          "host": [
+            "maps-api",
+            "apple",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "T%20R%20E%20I%20232%20Blackburn%20Rd%2C%20Glen%20Waverley%20VIC%203150%2C%20Australia"
+            },
+            {
+              "key": "metadata",
+              "value": "CgkKB1QgUiBFIEkSNQozMjMyIEJsYWNrYnVybiBSZCwgR2xlbiBXYXZlcmxleSBWSUMgMzE1MCwgQXVzdHJhbGlhGAEqIgoSCQAAAADU70LAEQAAAAC%2FJGJAEIjnwqnH8vzIiwEYrk1iBwoFbHVuY2iC8QQFbHVuY2iI8QQA2vEEFgkAAAAgd9fdPxEAAACgRwFLQDICZW7q8QQA"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "https://serpapi.com/search.json?data=%214m5%213m4%211s0x864c03c1db5fc275%3A0x71fbdcb38623cd0%218m2%213d32.912624%214d-96.63888329999999&engine=google_maps&google_domain=google.com&hl=en&ll=%40-37.869437%2C+145.148419%2C16z&q=Garland&type=place&api_key=6a6",
+      "id": "d60c617d-f70d-4fbc-8fce-b3b2ffe0cda8",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://serpapi.com/search.json?data=%214m5%213m4%211s0x864c03c1db5fc275%3A0x71fbdcb38623cd0%218m2%213d32.912624%214d-96.63888329999999&engine=google_maps&google_domain=google.com&hl=en&ll=%40-37.869437%2C+145.148419%2C16z&q=Garland&type=place&api_key=6a6a83b5741be0e7c6dca0c813c7938b6c71247083a25f76afa43af155810ab6&",
+          "protocol": "https",
+          "host": [
+            "serpapi",
+            "com"
+          ],
+          "path": [
+            "search.json"
+          ],
+          "query": [
+            {
+              "key": "data",
+              "value": "%214m5%213m4%211s0x864c03c1db5fc275%3A0x71fbdcb38623cd0%218m2%213d32.912624%214d-96.63888329999999"
+            },
+            {
+              "key": "engine",
+              "value": "google_maps"
+            },
+            {
+              "key": "google_domain",
+              "value": "google.com"
+            },
+            {
+              "key": "hl",
+              "value": "en"
+            },
+            {
+              "key": "ll",
+              "value": "%40-37.869437%2C+145.148419%2C16z"
+            },
+            {
+              "key": "q",
+              "value": "Garland"
+            },
+            {
+              "key": "type",
+              "value": "place"
+            },
+            {
+              "key": "api_key",
+              "value": "6a6a83b5741be0e7c6dca0c813c7938b6c71247083a25f76afa43af155810ab6"
+            },
+            {
+              "key": "",
+              "value": null
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "id": "edd0db67-8d9e-4483-9e9a-a77db08573ba",
+        "type": "text/javascript",
+        "packages": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "id": "3397099c-9eee-41dd-a7b1-04609e1439fb",
+        "type": "text/javascript",
+        "packages": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "id": "da2929be-36e4-4051-90ad-2a6157bbf7ec",
+      "key": "assistant_id",
+      "value": "563bca1a-d985-4a83-af26-1e9eb7b69f70"
+    }
+  ]
+}

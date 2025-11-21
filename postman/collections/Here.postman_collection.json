@@ -1,0 +1,202 @@
+{
+  "info": {
+    "_postman_id": "bbe0f7ed-a585-4cbc-a895-9fa7cb19c6a0",
+    "name": "Here",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "25652359",
+    "_collection_link": "https://onlife-cod.postman.co/workspace/0c28a448-b1ae-4fe9-9aa6-c00b8528013f/collection/25652359-bbe0f7ed-a585-4cbc-a895-9fa7cb19c6a0?action=share&source=collection_link&creator=25652359"
+  },
+  "item": [
+    {
+      "name": "browse",
+      "id": "747b33aa-4ac7-4796-8072-5d948382f9c4",
+      "request": {
+        "auth": {
+          "type": "apikey",
+          "apikey": [
+            {
+              "key": "value",
+              "value": "tGOZSUcC4JQYnlEnv4MUgmUoM4ReVVGpjzrNhXn4FMw",
+              "type": "string"
+            },
+            {
+              "key": "key",
+              "value": "ApiKey",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "AppID",
+            "value": "E0xoVSUzGCZxuegPetsn",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "https://browse.search.hereapi.com/v1/browse?at=-37.810740,144.970300&categories=100&apiKey=tGOZSUcC4JQYnlEnv4MUgmUoM4ReVVGpjzrNhXn4FMw&in=circle:-37.810740,144.970300;r=50",
+          "protocol": "https",
+          "host": [
+            "browse",
+            "search",
+            "hereapi",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "browse"
+          ],
+          "query": [
+            {
+              "key": "at",
+              "value": "-37.810740,144.970300"
+            },
+            {
+              "key": "categories",
+              "value": "100"
+            },
+            {
+              "key": "apiKey",
+              "value": "tGOZSUcC4JQYnlEnv4MUgmUoM4ReVVGpjzrNhXn4FMw"
+            },
+            {
+              "key": "limit",
+              "value": "2",
+              "disabled": true
+            },
+            {
+              "key": "in",
+              "value": "circle:-37.810740,144.970300;r=50"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "facilities",
+      "id": "dbd3d807-9984-4044-8408-99a9e2f889c9",
+      "request": {
+        "auth": {
+          "type": "apikey",
+          "apikey": [
+            {
+              "key": "value",
+              "value": "tGOZSUcC4JQYnlEnv4MUgmUoM4ReVVGpjzrNhXn4FMw",
+              "type": "string"
+            },
+            {
+              "key": "key",
+              "value": "ApiKey",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "AppID",
+            "value": "E0xoVSUzGCZxuegPetsn",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "https://parking-v2.cc.api.here.com/parking/facilities.json?at=-37.810740,144.970300&categories=100&apiKey=tGOZSUcC4JQYnlEnv4MUgmUoM4ReVVGpjzrNhXn4FMw",
+          "protocol": "https",
+          "host": [
+            "parking-v2",
+            "cc",
+            "api",
+            "here",
+            "com"
+          ],
+          "path": [
+            "parking",
+            "facilities.json"
+          ],
+          "query": [
+            {
+              "key": "at",
+              "value": "-37.810740,144.970300"
+            },
+            {
+              "key": "categories",
+              "value": "100"
+            },
+            {
+              "key": "apiKey",
+              "value": "tGOZSUcC4JQYnlEnv4MUgmUoM4ReVVGpjzrNhXn4FMw"
+            },
+            {
+              "key": "limit",
+              "value": "2",
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Autocomplete",
+      "id": "90be3bfa-8f51-4a04-85c9-2b82edb56b48",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "Route",
+      "id": "bf8c12cd-9cd0-46e9-919c-da510bf66171",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "Matrix",
+      "id": "ba61c066-42e2-4d53-b3e7-c68b53e83fb7",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"origins\": [\n    {\n      \"lat\": -27.427065564359186,\n      \"lng\": 152.9941857298379\n    }\n  ],\n  \"destinations\": [\n    {\n      \"lat\": -37.81034741835226,\n      \"lng\": 144.97026048289118\n    }\n  ],\n  \"regionDefinition\": {\n    \"type\": \"world\"\n  },\n  \"matrixAttributes\": [\n    \"travelTimes\",\n    \"distances\"\n  ],\n  \"transportMode\": \"bus\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://matrix.router.hereapi.com/v8/matrix?apikey=pQBr9Mb0n8ZYMSiPcY8-qSIQePqKsQ-D7iS80NSvqPs&async=false",
+          "protocol": "https",
+          "host": [
+            "matrix",
+            "router",
+            "hereapi",
+            "com"
+          ],
+          "path": [
+            "v8",
+            "matrix"
+          ],
+          "query": [
+            {
+              "key": "apikey",
+              "value": "pQBr9Mb0n8ZYMSiPcY8-qSIQePqKsQ-D7iS80NSvqPs"
+            },
+            {
+              "key": "async",
+              "value": "false"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

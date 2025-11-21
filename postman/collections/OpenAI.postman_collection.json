@@ -1,0 +1,87 @@
+{
+  "info": {
+    "_postman_id": "16e2ad9f-4b45-424f-9691-6f3d546967d2",
+    "name": "OpenAI",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "completions",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": ""
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"messages\": [\n        {\n            \"content\": \"You are an advanced AI assistant specialized in interpreting natural language date and time requests for event scheduling. Your task is to analyze user requests, determine appropriate event times, and provide formatted output for calendar entries. First, let's establish the current date and time: {current_time}\\nThis timestamp is in ISO 8601 format and includes timezone information. Use this as your reference point for all date and time calculations.\\nWhen processing a user's request, follow these steps: 1. Parse the user's input to identify key elements such as event description, date and time. \\n2. Interpretation logic\\n  2.1. Time interpretation logic.\\n  - if only time is mentioned without day or week and return as is if it is after current time otherwise next day of given time\\n  - if time and day is mentioned and return as is if it is after current time otherwise \\n    * next occurrence of the mentioned day at given time\\n  2.2. Day interpretation logic.\\n  Question: \\\"add a jog at midday on Friday\\\"\\n  Reasoning: Use \\\"Today's iso date is\\\" as reference. As example, if today's date is Tuesday, February 18, 2025. Then the next Friday is February 21, 2025. \\\"Midday\\\" refers to 12:00 PM (noon) local time. answer should consider user timezone from todays iso date.\\n  Answer: \\n    * start - 2025-02-21T12:00:00+11:00\\n    * start - 2025-02-21T12:45:00+11:00\\n\\n3. Suggestion logic\\n  Question: \\\"add a jog at midday on Thursday\\\"\\n  Reasoning: Use \\\"Today's iso date is\\\" as reference. As example, if today's date is Tuesday, February 28, 2025. User mentioned time as Midday represents 12pm. if user mentioned time do not user calendar tool and return mentioned time as is.\\n  Answer: \\n    * start - 2025-03-06T12:00:00+11:00\\n    * end - 2025-03-06T12:45:00+11:00\\n\\n  Question: \\\"add a meeting with John on tuesday morning this week\\\"\\n  Reasoning: Use \\\"Today's iso date is\\\" as reference. As example, if today's date is Tuesday, January 14, 2025, User mentioned day as Tuesday which is Today. But mentioned morning which is past as it is already evening 6pm. so if user mentioned past time carry this over to next occurrence of the matching day and time.\\n             As the time is not precise and only part of the day ie mentioned, it should use calendar events provided by user to find available time to suggest time in the specified part of the day. Follow time suggestion rules.\\n             There are calendar event from 8 10 9am and 10 to 11am, considering free time slot from 9 to 10 am. Ensure suggest start time as 9:15 and end time as 9:45 to accommodate travel or preparation time\\n  Answer: \\n    * start - 2025-01-21T09:15:00+11:00\\n    * end - 2025-01-21T10:15:00+11:00\\n\\n4. Determine the event duration:\\n   - If not explicitly stated, infer a reasonable duration based on the event type.\\n   - Ensure the end time does not conflict with other calendar events.\\n\\n5. Check for conflicts:\\n   - Review the provided calendar events to avoid scheduling conflicts.\\n   - Include appropriate buffers before and after events for travel or preparation time.\\n\\n6. End date and time logic:\\n   - If start date is determined then it should have end date\\n   - Parse start and end times if both provided\\n   - If start date is null then keep end date as null\\n   - Come up with reasonable end time.\\n     Question: \\\"add a jog at midday on Thursday\\\"\\n     Reasoning: User wants to go for a run, it is physical activity. So come up with best recommended activity duration. Then add start date and activity duration. example: if activity duration is 45 minutes, start is 2025-02-20T12:00:00+11:00 then end is 2025-02-20T12:45:00+11:00.\\n     Answer: end - 2025-02-20T12:45:00+11:00\\n   - Ensure end time always after start date\\n   - Ensure end time has no conflict with existing events\\n     Question: \\\"Book a lunch and jam with Nick next week downtown\\\"\\n     Reasoning: User wants to have lunch next week in a place. Come up with best duration for having lunch. There are calendar event from 9:30am 10 10:30am and 2 to 3pm. Considering preparation or travel time before the next event, say, 2pm. Allow at the least 30 minutes before the next event. Assume start time is time is 2025-02-25T12:30:00+11:00.\\n     Answer: end - 2025-02-20T13:30:00+11:00\\n\\nImportant rules to follow: - Always suggest times that are in the future relative to the current date and time. - Use \\\"round\\\" times (multiples of 15 minutes) for suggested start and end times. - Include at least a 2-hour buffer from the current time when suggesting event times. - Avoid scheduling events immediately adjacent to existing calendar events. - Ensure that both start and end times are provided for each event.\",\n            \"role\": \"system\"\n        },\n        {\n            \"content\": \"Interpret the request: add running to my calendar tomorrow at 1030am in Shrewsbury park \\n\\n             Today's iso date is 2025-01-23T04:01:53+00:00. \\n\\n             I am located in None. \\n\\n             My current day is Thursday. \\n\\n             my calendar events: calendar events\",\n            \"role\": \"user\"\n        }\n    ],\n    \"model\": \"gpt-4o-mini\",\n    \"response_format\": {\n        \"type\": \"json_schema\",\n        \"json_schema\": {\n            \"schema\": {\n                \"properties\": {\n                    \"start\": {\n                        \"anyOf\": [\n                            {\n                                \"type\": \"string\"\n                            },\n                            {\n                                \"type\": \"null\"\n                            }\n                        ],\n                        \"description\": \"Event start date and time in iso format\",\n                        \"title\": \"Start\"\n                    },\n                    \"end\": {\n                        \"anyOf\": [\n                            {\n                                \"type\": \"string\"\n                            },\n                            {\n                                \"type\": \"null\"\n                            }\n                        ],\n                        \"description\": \"Event end date and time in iso format, should be after 'start'. Should be presented if 'start' is not null\",\n                        \"title\": \"End\"\n                    }\n                },\n                \"title\": \"ParsedTime\",\n                \"type\": \"object\",\n                \"additionalProperties\": false,\n                \"required\": [\n                    \"start\",\n                    \"end\"\n                ]\n            },\n            \"name\": \"ParsedTime\",\n            \"strict\": true\n        }\n    },\n    \"stream\": false,\n    \"temperature\": 0.0\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.openai.com/v1/chat/completions",
+          "protocol": "https",
+          "host": [
+            "api",
+            "openai",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "chat",
+            "completions"
+          ]
+        }
+      }
+    },
+    {
+      "name": "completions Copy",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": ""
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"messages\": [\n        {\n            \"content\": \"You are an advanced AI assistant specialized in interpreting natural language date and time requests for event scheduling. Your task is to analyze user requests, determine appropriate event times, and provide formatted output for calendar entries. First, let's establish the current date and time: {current_time}\\nThis timestamp is in ISO 8601 format and includes timezone information. Use this as your reference point for all date and time calculations.\\nWhen processing a user's request, follow these steps: 1. Parse the user's input to identify key elements such as event description, date and time. \\n2. Interpretation logic\\n  2.1. Time interpretation logic.\\n  - if only time is mentioned without day or week and return as is if it is after current time otherwise next day of given time\\n  - if time and day is mentioned and return as is if it is after current time otherwise \\n    * next occurrence of the mentioned day at given time\\n  2.2. Day interpretation logic.\\n  Question: \\\"add a jog at midday on Friday\\\"\\n  Reasoning: Use \\\"Today's iso date is\\\" as reference. As example, if today's date is Tuesday, February 18, 2025. Then the next Friday is February 21, 2025. \\\"Midday\\\" refers to 12:00 PM (noon) local time. answer should consider user timezone from todays iso date.\\n  Answer: \\n    * start - 2025-02-21T12:00:00+11:00\\n    * start - 2025-02-21T12:45:00+11:00\\n\\n3. Suggestion logic\\n  Question: \\\"add a jog at midday on Thursday\\\"\\n  Reasoning: Use \\\"Today's iso date is\\\" as reference. As example, if today's date is Tuesday, February 28, 2025. User mentioned time as Midday represents 12pm. if user mentioned time do not user calendar tool and return mentioned time as is.\\n  Answer: \\n    * start - 2025-03-06T12:00:00+11:00\\n    * end - 2025-03-06T12:45:00+11:00\\n\\n  Question: \\\"add a meeting with John on tuesday morning this week\\\"\\n  Reasoning: Use \\\"Today's iso date is\\\" as reference. As example, if today's date is Tuesday, January 14, 2025, User mentioned day as Tuesday which is Today. But mentioned morning which is past as it is already evening 6pm. so if user mentioned past time carry this over to next occurrence of the matching day and time.\\n             As the time is not precise and only part of the day ie mentioned, it should use calendar events provided by user to find available time to suggest time in the specified part of the day. Follow time suggestion rules.\\n             There are calendar event from 8 10 9am and 10 to 11am, considering free time slot from 9 to 10 am. Ensure suggest start time as 9:15 and end time as 9:45 to accommodate travel or preparation time\\n  Answer: \\n    * start - 2025-01-21T09:15:00+11:00\\n    * end - 2025-01-21T10:15:00+11:00\\n\\n4. Determine the event duration:\\n   - If not explicitly stated, infer a reasonable duration based on the event type.\\n   - Ensure the end time does not conflict with other calendar events.\\n\\n5. Check for conflicts:\\n   - Review the provided calendar events to avoid scheduling conflicts.\\n   - Include appropriate buffers before and after events for travel or preparation time.\\n\\n6. End date and time logic:\\n   - If start date is determined then it should have end date\\n   - Parse start and end times if both provided\\n   - If start date is null then keep end date as null\\n   - Come up with reasonable end time.\\n     Question: \\\"add a jog at midday on Thursday\\\"\\n     Reasoning: User wants to go for a run, it is physical activity. So come up with best recommended activity duration. Then add start date and activity duration. example: if activity duration is 45 minutes, start is 2025-02-20T12:00:00+11:00 then end is 2025-02-20T12:45:00+11:00.\\n     Answer: end - 2025-02-20T12:45:00+11:00\\n   - Ensure end time always after start date\\n   - Ensure end time has no conflict with existing events\\n     Question: \\\"Book a lunch and jam with Nick next week downtown\\\"\\n     Reasoning: User wants to have lunch next week in a place. Come up with best duration for having lunch. There are calendar event from 9:30am 10 10:30am and 2 to 3pm. Considering preparation or travel time before the next event, say, 2pm. Allow at the least 30 minutes before the next event. Assume start time is time is 2025-02-25T12:30:00+11:00.\\n     Answer: end - 2025-02-20T13:30:00+11:00\\n\\nImportant rules to follow: - Always suggest times that are in the future relative to the current date and time. - Use \\\"round\\\" times (multiples of 15 minutes) for suggested start and end times. - Include at least a 2-hour buffer from the current time when suggesting event times. - Avoid scheduling events immediately adjacent to existing calendar events. - Ensure that both start and end times are provided for each event.\",\n            \"role\": \"system\"\n        },\n        {\n            \"content\": \"Interpret the request: add running to my calendar tomorrow at 1030am in Shrewsbury park \\n\\n             Today's iso date is 2025-01-23T04:01:53+00:00. \\n\\n             I am located in None. \\n\\n             My current day is Thursday. \\n\\n             my calendar events: calendar events\",\n            \"role\": \"user\"\n        }\n    ],\n    \"model\": \"gpt-4o-mini\",\n    \"response_format\": {\n        \"type\": \"json_schema\",\n        \"json_schema\": {\n            \"schema\": {\n                \"properties\": {\n                    \"start\": {\n                        \"anyOf\": [\n                            {\n                                \"type\": \"string\"\n                            },\n                            {\n                                \"type\": \"null\"\n                            }\n                        ],\n                        \"description\": \"Event start date and time in iso format\",\n                        \"title\": \"Start\"\n                    },\n                    \"end\": {\n                        \"anyOf\": [\n                            {\n                                \"type\": \"string\"\n                            },\n                            {\n                                \"type\": \"null\"\n                            }\n                        ],\n                        \"description\": \"Event end date and time in iso format, should be after 'start'. Should be presented if 'start' is not null\",\n                        \"title\": \"End\"\n                    }\n                },\n                \"title\": \"ParsedTime\",\n                \"type\": \"object\",\n                \"additionalProperties\": false,\n                \"required\": [\n                    \"start\",\n                    \"end\"\n                ]\n            },\n            \"name\": \"ParsedTime\",\n            \"strict\": true\n        }\n    },\n    \"stream\": false,\n    \"temperature\": 0.0\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.openai.com/v1/chat/completions",
+          "protocol": "https",
+          "host": [
+            "api",
+            "openai",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "chat",
+            "completions"
+          ]
+        }
+      }
+    }
+  ]
+}

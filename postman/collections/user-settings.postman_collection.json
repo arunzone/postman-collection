@@ -1,0 +1,71 @@
+{
+  "info": {
+    "_postman_id": "a5cc2b69-3ea1-49db-9176-0f11a6e279ea",
+    "name": "user-settings",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "25652359",
+    "_collection_link": "https://onlife-cod.postman.co/workspace/0c28a448-b1ae-4fe9-9aa6-c00b8528013f/collection/25652359-a5cc2b69-3ea1-49db-9176-0f11a6e279ea?action=share&source=collection_link&creator=25652359"
+  },
+  "item": [
+    {
+      "name": "mode",
+      "id": "f732eabb-6fe4-4f05-bc7a-f121789678dc",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzY29wZSI6Im9ubGlmZS1pbnRlcm5hbC1hcHBsaWNhdGlvbiIsImlhdCI6MTc0OTY5MDY4OSwiZXhwIjoxNzQ5Njk0Mjg5LCJhdWQiOiJvbmxpZmUtYXBwLWRldiIsImlzcyI6Im9uLmxpZmUiLCJzdWIiOiJvbi5saWZlLmJmZiJ9.OAZOIp7nToZmhyKpGrdYYbBMOBIMfHbWL5FZBnhgxyQ",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{protocol}}://{{host}}{{port}}/smart-alert/mode",
+          "protocol": "{{protocol}}",
+          "host": [
+            "{{host}}{{port}}"
+          ],
+          "path": [
+            "smart-alert",
+            "mode"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "samrt-alert setting for a user",
+      "id": "aed6d4e6-b136-4f82-96f8-f51e2b2408c0",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzY29wZSI6Im9ubGlmZS1pbnRlcm5hbC1hcHBsaWNhdGlvbiIsImlhdCI6MTc0OTY5MDY4OSwiZXhwIjoxNzQ5Njk0Mjg5LCJhdWQiOiJvbmxpZmUtYXBwLWRldiIsImlzcyI6Im9uLmxpZmUiLCJzdWIiOiJvbi5saWZlLmJmZiJ9.OAZOIp7nToZmhyKpGrdYYbBMOBIMfHbWL5FZBnhgxyQ",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{protocol}}://{{host}}{{port}}/smart-alert/mode",
+          "protocol": "{{protocol}}",
+          "host": [
+            "{{host}}{{port}}"
+          ],
+          "path": [
+            "smart-alert",
+            "mode"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "info": {
+    "_postman_id": "7f916580-215d-4f9a-a5f2-f7ac5d0020fb",
+    "name": "Mock API - Tasks pulse",
+    "description": "Mock API collection for testing",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "25652359",
+    "_collection_link": "https://onlife-cod.postman.co/workspace/0c28a448-b1ae-4fe9-9aa6-c00b8528013f/collection/25652359-7f916580-215d-4f9a-a5f2-f7ac5d0020fb?action=share&source=collection_link&creator=25652359"
+  },
+  "item": [
+    {
+      "name": "Get Arun's Tasks",
+      "id": "091db338-0e08-41b1-a3ac-2b7761b24735",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/users/Arun/tasks/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "users",
+            "Arun",
+            "tasks",
+            ""
+          ]
+        }
+      },
+      "response": [
+        {
+          "id": "984c8dbc-fe54-47bf-9295-7469c727279b",
+          "name": "Example Response",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users/Arun/tasks/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "Arun",
+                "tasks",
+                ""
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"tasks\": [\n    {\n      \"id\": \"86dec1b9-cf13-475f-909f-8cc91ce9c8b4\",\n      \"title\": \"test_summary\",\n      \"start\": \"2024-10-07T05:07:43.466810Z\",\n      \"end\": \"2024-10-07T05:07:43.466814Z\",\n      \"start_time_zone\": \"UTC\",\n      \"end_time_zone\": \"UTC\",\n      \"user_calendar_id\": \"073a2203-284b-4217-bfee-289420013410\",\n      \"description\": \"\",\n      \"hangout_link\": \"https://on-life.zoom.us/j/82101736573?pwd=XVQoHRIivRsbqBFU0Ns6PUowpMJHxv.1\",\n      \"location\": {\n        \"geometry\": {\n          \"coordinates\": [144.9702283, -37.810542399999996],\n          \"type\": \"Point\"\n        },\n        \"properties\": {\n          \"address\": \"120 Collins St\"\n        },\n        \"type\": \"Feature\"\n      },\n      \"attendees\": [\n        {\"email\": \"aparamasivam@on.life\", \"is_organizer\": true, \"response_status\": \"accepted\"},\n        {\"email\": \"spwint@aglet.app\", \"is_organizer\": false, \"response_status\": \"accepted\"},\n        {\"email\": \"sallen@on.life\", \"is_organizer\": false, \"response_status\": \"accepted\"}\n      ],\n      \"attachments\": [],\n      \"html_link\": null,\n      \"is_all_day\": false,\n      \"repeat\": true,\n      \"repeat_rules\": []\n    }\n  ]\n}"
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "id": "c38c328b-232f-49f8-97e8-56b5bcb6420b",
+      "key": "baseUrl",
+      "value": "https://mock.pstmn.io"
+    }
+  ]
+}

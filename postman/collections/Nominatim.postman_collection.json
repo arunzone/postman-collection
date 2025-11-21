@@ -1,0 +1,90 @@
+{
+  "info": {
+    "_postman_id": "ce0a6726-f912-486c-afb2-e01d5ad0b920",
+    "name": "Nominatim",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "25652359",
+    "_collection_link": "https://onlife-cod.postman.co/workspace/0c28a448-b1ae-4fe9-9aa6-c00b8528013f/collection/25652359-ce0a6726-f912-486c-afb2-e01d5ad0b920?action=share&source=collection_link&creator=25652359"
+  },
+  "item": [
+    {
+      "name": "reverse",
+      "id": "d8c8da2a-0cc2-49df-8260-14b6de55a79b",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://nominatim.openstreetmap.org/reverse?lat=-37.87159312492347&lon=145.14881802275315&<params>",
+          "protocol": "https",
+          "host": [
+            "nominatim",
+            "openstreetmap",
+            "org"
+          ],
+          "path": [
+            "reverse"
+          ],
+          "query": [
+            {
+              "key": "lat",
+              "value": "-37.87159312492347"
+            },
+            {
+              "key": "lon",
+              "value": "145.14881802275315"
+            },
+            {
+              "key": "<params>",
+              "value": null
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "search",
+      "id": "6cdadecb-0915-43c4-8f3e-052e437cddd8",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://nominatim.openstreetmap.org/reverse?lat=-37.87159312492347&lon=145.14881802275315&<params>",
+          "protocol": "https",
+          "host": [
+            "nominatim",
+            "openstreetmap",
+            "org"
+          ],
+          "path": [
+            "reverse"
+          ],
+          "query": [
+            {
+              "key": "lat",
+              "value": "-37.87159312492347"
+            },
+            {
+              "key": "lon",
+              "value": "145.14881802275315"
+            },
+            {
+              "key": "<params>",
+              "value": null
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "metadata",
+      "id": "e1720288-b783-4f9d-9080-344012e4ef50",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    }
+  ]
+}

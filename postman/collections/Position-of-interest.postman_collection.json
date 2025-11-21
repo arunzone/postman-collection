@@ -1,0 +1,283 @@
+{
+  "info": {
+    "_postman_id": "fa4bc074-14d6-46b0-a676-21f90d69d4a8",
+    "name": "Position-of-interest",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "25652359",
+    "_collection_link": "https://onlife-cod.postman.co/workspace/0c28a448-b1ae-4fe9-9aa6-c00b8528013f/collection/25652359-fa4bc074-14d6-46b0-a676-21f90d69d4a8?action=share&source=collection_link&creator=25652359"
+  },
+  "item": [
+    {
+      "name": "point-of-interest",
+      "id": "dbc58e14-8207-480b-8fea-a57abcc29971",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzY29wZSI6Im9ubGlmZS1pbnRlcm5hbC1hcHBsaWNhdGlvbiIsImlhdCI6MTcyNDM3MjQzMiwiZXhwIjoxNzI0Mzc2MDMyLCJhdWQiOiJvbmxpZmUtYXBwLWRldiIsImlzcyI6Im9uLmxpZmUiLCJzdWIiOiJvbi5saWZlLmJmZiJ9.yDkL6HqbzPPOpEE7qtmthBpzDlKXnjn1OTzOo-KuFFE",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"categories\": [],\n    \"query\": \"parlour\",\n    \"location\": {\n        \"latitude\": -37.869437,\n        \"longitude\": 145.148419 \n    }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{protocol}}://{{host}}{{port}}/point-of-interest",
+          "protocol": "{{protocol}}",
+          "host": [
+            "{{host}}{{port}}"
+          ],
+          "path": [
+            "point-of-interest"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "autocomplete",
+      "id": "761f5931-b4ed-4b7c-9b30-d30d3a9899fc",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzY29wZSI6Im9ubGlmZS1pbnRlcm5hbC1hcHBsaWNhdGlvbiIsImlhdCI6MTcyMTYyMzc4NiwiZXhwIjoxNzIxNjI3Mzg2LCJhdWQiOiJvbmxpZmUtYXBwLWRldiIsImlzcyI6Im9uLmxpZmUiLCJzdWIiOiJvbi5saWZlLmJmZiJ9.ZReXmVY0vlGhA1DXGOlifIHhNw-tFtaoxzl5-oKUd74",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{protocol}}://{{host}}{{port}}/autocomplete?text=wework&latitude=-37.869437&longitude=145.148419",
+          "protocol": "{{protocol}}",
+          "host": [
+            "{{host}}{{port}}"
+          ],
+          "path": [
+            "autocomplete"
+          ],
+          "query": [
+            {
+              "key": "text",
+              "value": "wework"
+            },
+            {
+              "key": "latitude",
+              "value": "-37.869437"
+            },
+            {
+              "key": "longitude",
+              "value": "145.148419"
+            },
+            {
+              "key": "search_latitude",
+              "value": null,
+              "disabled": true
+            },
+            {
+              "key": "search_longitude",
+              "value": null,
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "local_search",
+      "id": "beeeb52c-351f-4733-a8d3-652a22bb19a9",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzY29wZSI6Im9ubGlmZS1pbnRlcm5hbC1hcHBsaWNhdGlvbiIsImlhdCI6MTcyNDkxMTY0NywiZXhwIjoxNzI0OTE1MjQ3LCJhdWQiOiJvbmxpZmUtYXBwLWRldiIsImlzcyI6Im9uLmxpZmUiLCJzdWIiOiJvbi5saWZlLmJmZiJ9.lAnGzIfQGeSh1KVH17bpj29wo9t-jImW_cXhJqlLdg0",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{protocol}}://{{host}}{{port}}/autocomplete?text=-37.86954756695215,145.14849450195874&latitude=-37.81072&longitude=144.970343",
+          "protocol": "{{protocol}}",
+          "host": [
+            "{{host}}{{port}}"
+          ],
+          "path": [
+            "autocomplete"
+          ],
+          "query": [
+            {
+              "key": "text",
+              "value": "-37.86954756695215,145.14849450195874"
+            },
+            {
+              "key": "latitude",
+              "value": "-37.81072"
+            },
+            {
+              "key": "longitude",
+              "value": "144.970343"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "place by id",
+      "id": "8b398596-f121-41ed-9817-859b38f01b2d",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzY29wZSI6Im9ubGlmZS1pbnRlcm5hbC1hcHBsaWNhdGlvbiIsImlhdCI6MTc1NzA1MDk5NiwiZXhwIjoxNzU3MDU0NTk2LCJhdWQiOiJvbmxpZmUtYXBwLWRldiIsImlzcyI6Im9uLmxpZmUiLCJzdWIiOiJvbi5saWZlLmJmZiJ9.8UGpQjffOzbctug9VeOSmMz49XicEngGlam9-6CmQeQ",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{protocol}}://{{host}}{{port}}/point-of-interest/place/14086245420236015302",
+          "protocol": "{{protocol}}",
+          "host": [
+            "{{host}}{{port}}"
+          ],
+          "path": [
+            "point-of-interest",
+            "place",
+            "14086245420236015302"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "place by date_cid",
+      "id": "2f1fadd2-5bbb-4c15-aca1-018c3e087042",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzY29wZSI6Im9ubGlmZS1pbnRlcm5hbC1hcHBsaWNhdGlvbiIsImlhdCI6MTc1NzA1MDk5NiwiZXhwIjoxNzU3MDU0NTk2LCJhdWQiOiJvbmxpZmUtYXBwLWRldiIsImlzcyI6Im9uLmxpZmUiLCJzdWIiOiJvbi5saWZlLmJmZiJ9.8UGpQjffOzbctug9VeOSmMz49XicEngGlam9-6CmQeQ",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{protocol}}://{{host}}{{port}}/point-of-interest/place/by-data-cid/14086245420236015302",
+          "protocol": "{{protocol}}",
+          "host": [
+            "{{host}}{{port}}"
+          ],
+          "path": [
+            "point-of-interest",
+            "place",
+            "by-data-cid",
+            "14086245420236015302"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "/place",
+      "id": "1a20bd2f-b3a5-44e4-a129-acdb1b24f490",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzY29wZSI6Im9ubGlmZS1pbnRlcm5hbC1hcHBsaWNhdGlvbiIsImlhdCI6MTc0MzUwMDE2MSwiZXhwIjoxNzQzNTAzNzYxLCJhdWQiOiJvbmxpZmUtYXBwLWRldiIsImlzcyI6Im9uLmxpZmUiLCJzdWIiOiJvbi5saWZlLmJmZiJ9.GM7U5H1Md2760LWWW5x0Q2QqIFmg_dJigUGOtbKRt_4",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"query\": \"Cafes in Dayton\",\n    \"uule_location\": \"w+CAIQICIkRGF5dG9uLCBXZXN0ZXJuIEF1c3RyYWxpYSwgQXVzdHJhbGlh\",\n    \"distance_filter\": {\n        \"filter_by_distance\": true,\n        \"location\": {\n            \"latitude\": \"-31.855234\",\n            \"longitude\": \"115.95731\"\n        }\n    }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{protocol}}://{{host}}{{port}}/point-of-interest/place",
+          "protocol": "{{protocol}}",
+          "host": [
+            "{{host}}{{port}}"
+          ],
+          "path": [
+            "point-of-interest",
+            "place"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

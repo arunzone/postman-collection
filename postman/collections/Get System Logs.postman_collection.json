@@ -1,0 +1,302 @@
+{
+  "info": {
+    "_postman_id": "8ff07162-fcdd-4fd5-aaba-2ce0012d39ea",
+    "name": "Get System Logs",
+    "description": "# About this collection\n\nThis collection helps you get insights into the performance and compliance of your systems and applications. It contains requests for getting:\n\n1. AWS CloudWatch Logs\n2. New Relic Service Logs\n3. Datadog Logs\n    \n\n## Using the collection\n\n**Step 1:** Select the service you want to get logs for.\n\n**Step 2:** Check out the documentation added to the request for more details on how to get log data.\n\n## Resources\n\n[Using variables](https://learning.postman.com/docs/sending-requests/variables/)\n\n[Authorizing requests](https://learning.postman.com/docs/sending-requests/authorization/)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "25652359",
+    "_collection_link": "https://onlife-cod.postman.co/workspace/0c28a448-b1ae-4fe9-9aa6-c00b8528013f/collection/25652359-8ff07162-fcdd-4fd5-aaba-2ce0012d39ea?action=share&source=collection_link&creator=25652359"
+  },
+  "item": [
+    {
+      "name": "AWS CloudWatch Logs",
+      "item": [
+        {
+          "name": "Get CloudWatch Log Group",
+          "id": "0ba4b6d5-b9e0-4a84-a4a4-181ef0029dd9",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-amz-json-1.1"
+              },
+              {
+                "key": "X-Amz-Target",
+                "value": "Logs_20140328.DescribeLogGroups"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"logGroupName\":\"my-log-group\"}"
+            },
+            "url": {
+              "raw": "https://logs.{{awsRegion}}.amazonaws.com",
+              "protocol": "https",
+              "host": [
+                "logs",
+                "{{awsRegion}}",
+                "amazonaws",
+                "com"
+              ]
+            },
+            "description": "This request lets you get log data for a particular log group.\n\nTo use this request for getting logs, you need to:\n\n1. Update the `region` variable in the request URL with a [supported region](https://docs.aws.amazon.com/general/latest/gr/cwl_region.html).\n2. Add your log group's name in the request body.\n    \n\nOnce you update the request, send it and check the response to view your log data."
+          },
+          "response": []
+        },
+        {
+          "name": "Get CloudWatch Logs",
+          "id": "a0ce99b0-5a4e-41af-9cb1-a6316340f300",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-amz-json-1.1"
+              },
+              {
+                "key": "X-Amz-Target",
+                "value": "Logs_20140328.FilterLogEvents"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"logGroupName\":\"my-log-group\",\"filterPattern\":\"ERROR\"}"
+            },
+            "url": {
+              "raw": "https://logs.{{awsRegion}}.amazonaws.com",
+              "protocol": "https",
+              "host": [
+                "logs",
+                "{{awsRegion}}",
+                "amazonaws",
+                "com"
+              ]
+            },
+            "description": "This request lets you use filter patterns to filter your log data for a particular log group.\n\nTo use this request for filtering your logs, you need to:\n\n1. Update the `region` variable in the request URL with a [supported region](https://docs.aws.amazon.com/general/latest/gr/cwl_region.html).\n2. Add your log group's name and a filter pattern in the request body.\n    \n\nOnce you update the request, send it and check the response to view your log data."
+          },
+          "response": []
+        }
+      ],
+      "id": "17593e93-8aae-461f-a36f-f7228f3ddcf5",
+      "description": "This folder contains requests from Amazon CloudWatch. The first request fetches data for log groups, and the second lets you filter the log data.",
+      "auth": {
+        "type": "awsv4",
+        "awsv4": [
+          {
+            "key": "service",
+            "value": "cloudWatch",
+            "type": "string"
+          },
+          {
+            "key": "region",
+            "value": "{{awsRegion}}",
+            "type": "string"
+          },
+          {
+            "key": "secretKey",
+            "value": "{{awsSecretKey}}",
+            "type": "string"
+          },
+          {
+            "key": "accessKey",
+            "value": "{{awsAccessKey}}",
+            "type": "string"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              ""
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "New Relic Service Logs",
+      "item": [
+        {
+          "name": "Get New Relic Service Logs",
+          "id": "e5a5b7c9-4235-4efb-8af1-cde033518528",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://log-api.newrelic.com/log/v1/services/{{newrelicServiceName}}?start_timestamp=2022-04-01T00:00:00Z&end_timestamp=2022-04-02T00:00:00Z",
+              "protocol": "https",
+              "host": [
+                "log-api",
+                "newrelic",
+                "com"
+              ],
+              "path": [
+                "log",
+                "v1",
+                "services",
+                "{{newrelicServiceName}}"
+              ],
+              "query": [
+                {
+                  "key": "start_timestamp",
+                  "value": "2022-04-01T00:00:00Z"
+                },
+                {
+                  "key": "end_timestamp",
+                  "value": "2022-04-02T00:00:00Z"
+                }
+              ]
+            },
+            "description": "This request lets you get service logs from New Relic.\n\nTo use this request for getting logs, you need to:\n\n1. Add your service's name to the `your-service-name` variable in the request URL.\n2. Add your New Relic API key in the authorization tab.\n3. Check the query parameters in the Params tab and make any changes if needed.\n    \n\nOnce you update the request, send it and check the response to view your log data."
+          },
+          "response": []
+        }
+      ],
+      "id": "a8e853ef-f402-48d4-8459-8695aa35ca80",
+      "description": "This folder contains a request for getting service logs from New Relic.",
+      "auth": {
+        "type": "apikey",
+        "apikey": [
+          {
+            "key": "value",
+            "value": "{{newRelicAPIKey}}",
+            "type": "string"
+          },
+          {
+            "key": "key",
+            "value": "X-Api-Key",
+            "type": "string"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              ""
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Datadog Logs",
+      "item": [
+        {
+          "name": "Get Datadog Service Logs",
+          "id": "4f98e788-e284-479d-9b9b-e1c94d7c9a24",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://api.datadoghq.com/api/v1/logs-queries/list?query=service:{{dataDogServiceName}}&from=now-1d&to=now&limit=100",
+              "protocol": "https",
+              "host": [
+                "api",
+                "datadoghq",
+                "com"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "logs-queries",
+                "list"
+              ],
+              "query": [
+                {
+                  "key": "query",
+                  "value": "service:{{dataDogServiceName}}"
+                },
+                {
+                  "key": "from",
+                  "value": "now-1d"
+                },
+                {
+                  "key": "to",
+                  "value": "now"
+                },
+                {
+                  "key": "limit",
+                  "value": "100"
+                }
+              ]
+            },
+            "description": "This request lets you get service logs from Datadog.\n\nTo use this request for getting logs, you need to:\n\n1. Add your service's name to the `service-name` variable in the request URL.\n2. Check the query parameters in the Params tab and make any changes if needed.\n    \n\nOnce you update the request, send it and check the response to view your log data."
+          },
+          "response": []
+        }
+      ],
+      "id": "20089fa0-caa9-489c-9cb2-3e2ee57cdf86",
+      "description": "This folder contains a request that lets you get log data from Datadog.",
+      "auth": {
+        "type": "apikey",
+        "apikey": [
+          {
+            "key": "key",
+            "value": "X-Api-Key",
+            "type": "string"
+          },
+          {
+            "key": "value",
+            "value": "{{dataDogAPIKey}}",
+            "type": "string"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              ""
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              ""
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

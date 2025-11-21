@@ -1,0 +1,57 @@
+{
+  "info": {
+    "_postman_id": "0a590f63-939b-4c51-94eb-6b40f503fa6c",
+    "name": "Radar",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "25652359",
+    "_collection_link": "https://onlife-cod.postman.co/workspace/0c28a448-b1ae-4fe9-9aa6-c00b8528013f/collection/25652359-0a590f63-939b-4c51-94eb-6b40f503fa6c?action=share&source=collection_link&creator=25652359"
+  },
+  "item": [
+    {
+      "name": "Places",
+      "id": "e649b909-34aa-471b-ad00-06a67494bbad",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "prj_test_pk_f2deebf3f1969e6080e4c78027f6dfbefad433eb",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "https://api.radar.io/v1/search/places?categories=food-beverage&near=-37.810740,144.970300&radius=30",
+          "protocol": "https",
+          "host": [
+            "api",
+            "radar",
+            "io"
+          ],
+          "path": [
+            "v1",
+            "search",
+            "places"
+          ],
+          "query": [
+            {
+              "key": "categories",
+              "value": "food-beverage"
+            },
+            {
+              "key": "near",
+              "value": "-37.810740,144.970300"
+            },
+            {
+              "key": "radius",
+              "value": "30"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

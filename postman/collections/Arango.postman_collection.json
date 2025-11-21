@@ -1,0 +1,49 @@
+{
+  "info": {
+    "_postman_id": "6f31d225-06a4-453e-a184-ea6679943864",
+    "name": "Arango",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "25652359",
+    "_collection_link": "https://onlife-cod.postman.co/workspace/0c28a448-b1ae-4fe9-9aa6-c00b8528013f/collection/25652359-6f31d225-06a4-453e-a184-ea6679943864?action=share&source=collection_link&creator=25652359"
+  },
+  "item": [
+    {
+      "name": "version",
+      "id": "eb63d6fe-44c0-4aeb-a0c5-b7e11dbd6d67",
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "root",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "BM1STBvGNueYltrPJIez",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://fce6f215609c.arangodb.cloud:18529/_api/version",
+          "protocol": "https",
+          "host": [
+            "fce6f215609c",
+            "arangodb",
+            "cloud"
+          ],
+          "port": "18529",
+          "path": [
+            "_api",
+            "version"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

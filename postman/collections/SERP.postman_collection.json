@@ -1,0 +1,472 @@
+{
+  "info": {
+    "_postman_id": "360f0941-6f52-4700-90bb-5bff2cb0664e",
+    "name": "SERP",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "25652359",
+    "_collection_link": "https://onlife-cod.postman.co/workspace/0c28a448-b1ae-4fe9-9aa6-c00b8528013f/collection/25652359-360f0941-6f52-4700-90bb-5bff2cb0664e?action=share&source=collection_link&creator=25652359"
+  },
+  "item": [
+    {
+      "name": "map",
+      "id": "08d5b835-7115-4d1a-af6b-e61c31e735c7",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://serpapi.com/search.json?engine=google_maps&q=cofee %26 Tea in glenwaverley, victoria&ll=%4052.077110099999985%2C23.754770000000036%2C20z&type=search&api_key=6a6a83b5741be0e7c6dca0c813c7938b6c71247083a25f76afa43af155810ab6&google_domain=google.com",
+          "protocol": "https",
+          "host": [
+            "serpapi",
+            "com"
+          ],
+          "path": [
+            "search.json"
+          ],
+          "query": [
+            {
+              "key": "engine",
+              "value": "google_maps"
+            },
+            {
+              "key": "q",
+              "value": "cofee %26 Tea in glenwaverley, victoria"
+            },
+            {
+              "key": "ll",
+              "value": "%4052.077110099999985%2C23.754770000000036%2C20z"
+            },
+            {
+              "key": "type",
+              "value": "search"
+            },
+            {
+              "key": "api_key",
+              "value": "6a6a83b5741be0e7c6dca0c813c7938b6c71247083a25f76afa43af155810ab6"
+            },
+            {
+              "key": "google_domain",
+              "value": "google.com"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "search",
+      "id": "d2ce0628-66e9-497a-8f9b-a877608f6547",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://serpapi.com/search.json?engine=google_maps&q=apple store in bankok&ll=%4052.077110099999985%2C23.754770000000036%2C20z&type=search&api_key=6a6a83b5741be0e7c6dca0c813c7938b6c71247083a25f76afa43af155810ab6&google_domain=google.com",
+          "protocol": "https",
+          "host": [
+            "serpapi",
+            "com"
+          ],
+          "path": [
+            "search.json"
+          ],
+          "query": [
+            {
+              "key": "engine",
+              "value": "google_maps"
+            },
+            {
+              "key": "q",
+              "value": "apple store in bankok"
+            },
+            {
+              "key": "ll",
+              "value": "%4052.077110099999985%2C23.754770000000036%2C20z"
+            },
+            {
+              "key": "type",
+              "value": "search"
+            },
+            {
+              "key": "api_key",
+              "value": "6a6a83b5741be0e7c6dca0c813c7938b6c71247083a25f76afa43af155810ab6"
+            },
+            {
+              "key": "google_domain",
+              "value": "google.com"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "map AutoComplete",
+      "id": "1d96485b-d8b1-4f27-8534-8a6846157144",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://serpapi.com/search.json?engine=google_maps_autocomplete&q=counselling relation&ll=%40-37.869437%2C+145.148419%2C14z&type=search&api_key=6a6a83b5741be0e7c6dca0c813c7938b6c71247083a25f76afa43af155810ab6&gl=au",
+          "protocol": "https",
+          "host": [
+            "serpapi",
+            "com"
+          ],
+          "path": [
+            "search.json"
+          ],
+          "query": [
+            {
+              "key": "engine",
+              "value": "google_maps_autocomplete"
+            },
+            {
+              "key": "q",
+              "value": "counselling relation"
+            },
+            {
+              "key": "ll",
+              "value": "%40-37.869437%2C+145.148419%2C14z"
+            },
+            {
+              "key": "type",
+              "value": "search"
+            },
+            {
+              "key": "api_key",
+              "value": "6a6a83b5741be0e7c6dca0c813c7938b6c71247083a25f76afa43af155810ab6"
+            },
+            {
+              "key": "gl",
+              "value": "au"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "placeID",
+      "id": "3b123aac-2f59-4506-8be9-9c1303b7b76a",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://serpapi.com/search.json?engine=google_maps&google_domain=google.com&api_key=6a6a83b5741be0e7c6dca0c813c7938b6c71247083a25f76afa43af155810ab6&place_id=ChIJkQaC_I1H1moRfILSlhNEU8I",
+          "protocol": "https",
+          "host": [
+            "serpapi",
+            "com"
+          ],
+          "path": [
+            "search.json"
+          ],
+          "query": [
+            {
+              "key": "device",
+              "value": "desktop",
+              "disabled": true
+            },
+            {
+              "key": "engine",
+              "value": "google_maps"
+            },
+            {
+              "key": "gl",
+              "value": "us",
+              "disabled": true
+            },
+            {
+              "key": "google_domain",
+              "value": "google.com"
+            },
+            {
+              "key": "hl",
+              "value": "en",
+              "disabled": true
+            },
+            {
+              "key": "ludocid",
+              "value": "5015700643796858033",
+              "disabled": true
+            },
+            {
+              "key": "q",
+              "value": "nothing",
+              "disabled": true
+            },
+            {
+              "key": "api_key",
+              "value": "6a6a83b5741be0e7c6dca0c813c7938b6c71247083a25f76afa43af155810ab6"
+            },
+            {
+              "key": "tbm",
+              "value": "lcl",
+              "disabled": true
+            },
+            {
+              "key": "place_id",
+              "value": "ChIJkQaC_I1H1moRfILSlhNEU8I"
+            },
+            {
+              "key": "data_cid",
+              "value": "5015700643796858033",
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "local",
+      "id": "4d960e37-ce53-4106-88ab-58a88fc4956b",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://serpapi.com/search.json?engine=google_local&google_domain=google.com&hl=en&q=ruf&api_key=6a6a83b5741be0e7c6dca0c813c7938b6c71247083a25f76afa43af155810ab6&uule=w+CAIQICIIQ2FuZSBCYXk%3D",
+          "protocol": "https",
+          "host": [
+            "serpapi",
+            "com"
+          ],
+          "path": [
+            "search.json"
+          ],
+          "query": [
+            {
+              "key": "engine",
+              "value": "google_local"
+            },
+            {
+              "key": "google_domain",
+              "value": "google.com"
+            },
+            {
+              "key": "hl",
+              "value": "en"
+            },
+            {
+              "key": "q",
+              "value": "ruf"
+            },
+            {
+              "key": "api_key",
+              "value": "6a6a83b5741be0e7c6dca0c813c7938b6c71247083a25f76afa43af155810ab6"
+            },
+            {
+              "key": "uule",
+              "value": "w+CAIQICIIQ2FuZSBCYXk%3D"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "local Copy",
+      "id": "18b4829b-543f-42d2-aa18-783bf075dec7",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://serpapi.com/search.json?engine=google_local&google_domain=google.com&hl=en&q=222 Exhibition street melbourne vic&api_key=6a6a83b5741be0e7c6dca0c813c7938b6c71247083a25f76afa43af155810ab6",
+          "protocol": "https",
+          "host": [
+            "serpapi",
+            "com"
+          ],
+          "path": [
+            "search.json"
+          ],
+          "query": [
+            {
+              "key": "engine",
+              "value": "google_local"
+            },
+            {
+              "key": "google_domain",
+              "value": "google.com"
+            },
+            {
+              "key": "hl",
+              "value": "en"
+            },
+            {
+              "key": "q",
+              "value": "222 Exhibition street melbourne vic"
+            },
+            {
+              "key": "api_key",
+              "value": "6a6a83b5741be0e7c6dca0c813c7938b6c71247083a25f76afa43af155810ab6"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "gps",
+      "id": "9dd74def-8c4b-42f2-9f13-4caaf69f2a67",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://serpapi.com/search.json?engine=google_local&google_domain=google.com&hl=en&q=222 Exhibition street melbourne vic&api_key=6a6a83b5741be0e7c6dca0c813c7938b6c71247083a25f76afa43af155810ab6",
+          "protocol": "https",
+          "host": [
+            "serpapi",
+            "com"
+          ],
+          "path": [
+            "search.json"
+          ],
+          "query": [
+            {
+              "key": "engine",
+              "value": "google_local"
+            },
+            {
+              "key": "google_domain",
+              "value": "google.com"
+            },
+            {
+              "key": "hl",
+              "value": "en"
+            },
+            {
+              "key": "q",
+              "value": "222 Exhibition street melbourne vic"
+            },
+            {
+              "key": "api_key",
+              "value": "6a6a83b5741be0e7c6dca0c813c7938b6c71247083a25f76afa43af155810ab6"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "gps Copy",
+      "id": "eae7dca7-d7f8-4e82-a68a-0419d41fe216",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://serpapi.com/search.json?engine=google_maps&hl=en&q=-37.86954756695215, 145.14849450195874&api_key=6a6a83b5741be0e7c6dca0c813c7938b6c71247083a25f76afa43af155810ab6&ll=@40.7455096,-74.0083012,14z&type=search",
+          "protocol": "https",
+          "host": [
+            "serpapi",
+            "com"
+          ],
+          "path": [
+            "search.json"
+          ],
+          "query": [
+            {
+              "key": "engine",
+              "value": "google_maps"
+            },
+            {
+              "key": "google_domain",
+              "value": "google.com",
+              "disabled": true
+            },
+            {
+              "key": "hl",
+              "value": "en"
+            },
+            {
+              "key": "q",
+              "value": "-37.86954756695215, 145.14849450195874"
+            },
+            {
+              "key": "api_key",
+              "value": "6a6a83b5741be0e7c6dca0c813c7938b6c71247083a25f76afa43af155810ab6"
+            },
+            {
+              "key": "ll",
+              "value": "@40.7455096,-74.0083012,14z"
+            },
+            {
+              "key": "type",
+              "value": "search"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "https://www.google.com/search?q=1.02036091534498%2C+51.357531049573545&hl=en&gl=us&start=20&tbm=lcl",
+      "id": "3d7562f2-acfd-464c-83d9-8b98dd5dc90d",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://www.google.com/search?q=1.02036091534498%2C+51.357531049573545&hl=en&gl=us&start=20&tbm=lcl",
+          "protocol": "https",
+          "host": [
+            "www",
+            "google",
+            "com"
+          ],
+          "path": [
+            "search"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "1.02036091534498%2C+51.357531049573545"
+            },
+            {
+              "key": "hl",
+              "value": "en"
+            },
+            {
+              "key": "gl",
+              "value": "us"
+            },
+            {
+              "key": "start",
+              "value": "20"
+            },
+            {
+              "key": "tbm",
+              "value": "lcl"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Location",
+      "id": "a176b40f-2349-4cc9-b2a5-c1917d425131",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://serpapi.com/locations.json?q=Garden State Hotel",
+          "protocol": "https",
+          "host": [
+            "serpapi",
+            "com"
+          ],
+          "path": [
+            "locations.json"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "Garden State Hotel"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

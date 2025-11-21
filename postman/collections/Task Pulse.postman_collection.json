@@ -1,0 +1,557 @@
+{
+  "info": {
+    "_postman_id": "645a5fe0-a846-4385-925d-33668988e0f7",
+    "name": "Task Pulse",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "25652359",
+    "_collection_link": "https://onlife-cod.postman.co/workspace/0c28a448-b1ae-4fe9-9aa6-c00b8528013f/collection/25652359-645a5fe0-a846-4385-925d-33668988e0f7?action=share&source=collection_link&creator=25652359"
+  },
+  "item": [
+    {
+      "name": "Read Events (direct cronofy)",
+      "id": "043f5bd4-98e5-4cfa-bcb8-fb0feea1b422",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "tEjLCF0_wuiFFdyf1wjCkkXLCVTRg9wF",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "https://api.cronofy.com/v1/events?tzid=Etc/UTC&from=2024-05-29&to=2024-05-31&include_managed=true",
+          "protocol": "https",
+          "host": [
+            "api",
+            "cronofy",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "events"
+          ],
+          "query": [
+            {
+              "key": "tzid",
+              "value": "Etc/UTC",
+              "description": "https://docs.cronofy.com/developers/api/events/read-events/#tzid"
+            },
+            {
+              "key": "from",
+              "value": "2024-05-29",
+              "description": "https://docs.cronofy.com/developers/api/events/read-events/#from"
+            },
+            {
+              "key": "to",
+              "value": "2024-05-31",
+              "description": "https://docs.cronofy.com/developers/api/events/read-events/#to"
+            },
+            {
+              "key": "include_managed",
+              "value": "true"
+            }
+          ]
+        },
+        "description": "Read Events for all calendars between two **dates**.\n\nIncludes managed events, ie events created by your application.\n\nhttps://docs.cronofy.com/developers/api/events/read-events/"
+      },
+      "response": []
+    },
+    {
+      "name": "sync calendars",
+      "id": "5423a7a8-75cc-4ac0-9d91-b0e53b5e8f5c",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8004/calendars/?user_id=a563411d-9a5e-4fd8-add8-aa0da1d8397e",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8004",
+          "path": [
+            "calendars",
+            ""
+          ],
+          "query": [
+            {
+              "key": "user_id",
+              "value": "a563411d-9a5e-4fd8-add8-aa0da1d8397e"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "set default calendar",
+      "id": "fa31f894-51a1-476f-8e8f-d828937fa9c1",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"ids\": [\n        \"0dbb54c7-c11e-45f2-8cd2-24829809e01b\"\n    ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8004/calendars/update-default?user_id=a563411d-9a5e-4fd8-add8-aa0da1d8397e",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8004",
+          "path": [
+            "calendars",
+            "update-default"
+          ],
+          "query": [
+            {
+              "key": "user_id",
+              "value": "a563411d-9a5e-4fd8-add8-aa0da1d8397e"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get calendars",
+      "id": "a949107c-f40d-4a6a-b4b9-805c305c6821",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8004/calendars/?user_id=a563411d-9a5e-4fd8-add8-aa0da1d8397e",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8004",
+          "path": [
+            "calendars",
+            ""
+          ],
+          "query": [
+            {
+              "key": "user_id",
+              "value": "a563411d-9a5e-4fd8-add8-aa0da1d8397e"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get all tasks",
+      "id": "b2978f07-d7bf-486b-86f4-4c9ee9447b3f",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8004/users/a563411d-9a5e-4fd8-add8-aa0da1d839e/tasks/?start=2024-09-15%2012%3A10%3A42.147221%2B00%3A00&end=2024-09-16%2013%3A59%3A59.2321%2B00%3A00&direct=true&order_by=start&source_time_zone=Australia%2FMelbourne",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8004",
+          "path": [
+            "users",
+            "a563411d-9a5e-4fd8-add8-aa0da1d839e",
+            "tasks",
+            ""
+          ],
+          "query": [
+            {
+              "key": "start",
+              "value": "2024-09-15%2012%3A10%3A42.147221%2B00%3A00"
+            },
+            {
+              "key": "end",
+              "value": "2024-09-16%2013%3A59%3A59.2321%2B00%3A00"
+            },
+            {
+              "key": "direct",
+              "value": "true"
+            },
+            {
+              "key": "order_by",
+              "value": "start"
+            },
+            {
+              "key": "source_time_zone",
+              "value": "Australia%2FMelbourne"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get task by id",
+      "id": "7222a14a-d3b3-489a-ab3e-744a514aaf10",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8004/users/a563411d-9a5e-4fd8-add8-aa0da1d8397e/tasks/?start_utc=2024-05-15%2012%3A19%3A42.147221%2B00%3A00&end_utc=2024-05-16%2013%3A59%3A59.2321%2B00%3A00&direct=true&order_by=start",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8004",
+          "path": [
+            "users",
+            "a563411d-9a5e-4fd8-add8-aa0da1d8397e",
+            "tasks",
+            ""
+          ],
+          "query": [
+            {
+              "key": "start_utc",
+              "value": "2024-05-15%2012%3A19%3A42.147221%2B00%3A00"
+            },
+            {
+              "key": "end_utc",
+              "value": "2024-05-16%2013%3A59%3A59.2321%2B00%3A00"
+            },
+            {
+              "key": "direct",
+              "value": "true"
+            },
+            {
+              "key": "order_by",
+              "value": "start"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "create task",
+      "id": "04670072-dfc5-4f3b-aa9a-aeaec28886a1",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": \"a563411d-9a5e-4fd8-add8-aa0da1d8397e\",\n  \"calendar_id\": \"0dbb54c7-c11e-45f2-8cd2-24829809e01b\",\n  \"external_calendar_id\": \"cal_ZiG3m0mkFTRgn4cS_HCmOcogdryRCawfikCSFNg\",\n  \"start\": {\n    \"dateTime\": \"2024-09-16T04:50:00Z\",\n    \"timeZone\": \"Australia/Melbourne\"\n  },\n  \"end\": {\n    \"dateTime\": \"2024-09-16T05:00:00Z\",\n    \"timeZone\": \"Australia/Melbourne\"\n  },\n  \"location\": \"222 exhibition street\",\n  \"description\": \"testing create task event\",\n  \"summary\": \"atendee test\",\n  \"source\": \"google\"\n}\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8004/users/a563411d-9a5e-4fd8-add8-aa0da1d8397e/tasks/",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8004",
+          "path": [
+            "users",
+            "a563411d-9a5e-4fd8-add8-aa0da1d8397e",
+            "tasks",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "create task External Cronofy",
+      "id": "adbd3d94-5329-4793-82cf-64003f3a6b1d",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "MJkK8DtWH4JnHogvkWjd8OiEqtHKhFoT",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"summary\": \"recurrence testing\",\n    \"description\": \"test\",\n    \"start\": \"2024-06-13T06:45:36Z\",\n    \"end\": \"2024-06-13T07:45:36Z\",\n    \"tzid\": \"UTC\",\n    \"location\": {\n        \"description\": \"222 exhibition street\"\n    },\n    \"attendees\": {\n        \"invite\": [\n            {\n                \"email\": \"ptosi@aglet.app\"\n            },\n            {\n                \"email\": \"cnikolovski@on.life\"\n            }\n        ]\n    },\n    \"event_id\": \"64859f7d-788c-4e3e-a023-715fc51f83be\",\n    \"recurrence\": {\n        \"rules\": [\n            {\n                \"frequency\": \"weekly\"\n            }\n        ]\n    }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.cronofy.com/v1/calendars/cal_ZRzvDwUILSV8oCS3_D68Uh@PD4jpQaDVBAX@Gxw/events",
+          "protocol": "https",
+          "host": [
+            "api",
+            "cronofy",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "calendars",
+            "cal_ZRzvDwUILSV8oCS3_D68Uh@PD4jpQaDVBAX@Gxw",
+            "events"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "update task",
+      "id": "d0e35247-3844-4a9b-bba5-f80f55692a41",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzY29wZSI6Im9ubGlmZS1pbnRlcm5hbC1hcHBsaWNhdGlvbiIsImlhdCI6MTcyNTgzNDQ4NCwiZXhwIjoxNzI1ODM4MDg0LCJhdWQiOiJvbmxpZmUtYXBwLWRldiIsImlzcyI6Im9uLmxpZmUiLCJzdWIiOiJvbi5saWZlLnRhc2stcHVsc2UifQ.u64q7TtYwvDLisjgZiSIbxsi5BsMmAtooklHIIVyq1w",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": \"a563411d-9a5e-4fd8-add8-aa0da1d8397e\",\n  \"calendar_id\": \"0dbb54c7-c11e-45f2-8cd2-24829809e01b\",\n  \"external_calendar_id\": \"cal_ZiG3m0mkFTRgn4cS_HCmOcogdryRCawfikCSFNg\",\n  \"start\": {\n    \"dateTime\": \"2024-09-02T14:50:00Z\",\n    \"timeZone\": \"Australia/Melbourne\"\n  },\n  \"end\": {\n    \"dateTime\": \"2024-09-02T15:00:00Z\",\n    \"timeZone\": \"Australia/Melbourne\"\n  },\n    \"location\": \"222 exhibition street\",\n  \"description\": \"10:45:51\",\n  \"summary\": \"Hey\",\n  \"source\": \"google\",\n  \"attendees\": [\n    {\n      \"email\": \"spwint@aglet.app\"\n    }\n  ]\n}\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8004/users/a563411d-9a5e-4fd8-add8-aa0da1d8397e/tasks/1bc4cec2-9450-4648-9266-c21e79929229",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8004",
+          "path": [
+            "users",
+            "a563411d-9a5e-4fd8-add8-aa0da1d8397e",
+            "tasks",
+            "1bc4cec2-9450-4648-9266-c21e79929229"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "delete task",
+      "id": "a71c8ffc-9ea1-4cc3-bc27-789bab7352e1",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8004/users/a563411d-9a5e-4fd8-add8-aa0da1d8397e/tasks/733ffafb-25f1-49b1-823d-e5310a76d1fa",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8004",
+          "path": [
+            "users",
+            "a563411d-9a5e-4fd8-add8-aa0da1d8397e",
+            "tasks",
+            "733ffafb-25f1-49b1-823d-e5310a76d1fa"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get elevated permissions",
+      "id": "368514a4-3ead-4f36-87fb-5fb283fdc730",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8004/authorizations/a563411d-9a5e-4fd8-add8-aa0da1d8397e/elevated_permissions",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8004",
+          "path": [
+            "authorizations",
+            "a563411d-9a5e-4fd8-add8-aa0da1d8397e",
+            "elevated_permissions"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "authorization check",
+      "id": "97706629-c27d-4dac-8c59-13832db4d3a5",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8004/authorizations/a563411d-9a5e-4fd8-add8-aa0da1d8397e/check",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8004",
+          "path": [
+            "authorizations",
+            "a563411d-9a5e-4fd8-add8-aa0da1d8397e",
+            "check"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "create task via bff",
+      "id": "80986f3c-2e7d-4d16-9a00-e54971d8776d",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"calendar_id\": \"84899c52-497e-403f-9ba6-fa8b56553f62\",\n    \"start\": \"2024-05-30T00:00:00+10:00\",\n    \"end\": \"2024-05-31T00:00:00+10:00\",\n    \"description\": \"\",\n    \"title\": \"create 77777\",\n    \"source\": \"google\",\n    \"location\": \"222 exhibition street\",\n    \"attendees\": [\n        {\n            \"email\": \"cnikolovski@aglet.app\"\n        }\n    ],\n    \"repeat\": {\n        \"frequency\": \"week\";    none, day, week, month, yr\n    }\ndaily\nweekly\nmonthly\nyearly\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8001/create_task",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8001",
+          "path": [
+            "create_task"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "revoke access via cronofy",
+      "id": "0d27e8e7-e4f2-476f-81fa-066900f9d078",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "Us1oFHIP6rqXw1N4xVKoaLYJ-SpjeCeN",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"client_id\": \"V9FodSwY4SYjlH0itbQVN7DA8MM7B0pr\",\n  \"client_secret\": \"CRN_v6oCowaEn4GLgvUC9ZupkUDRJew4o4YeJN9lm1\",\n  \"token\": \"ZK4BX0-0UmLQBK3H0H7Jxy0bnT0iKB9I\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.cronofy.com/oauth/token/revoke",
+          "protocol": "https",
+          "host": [
+            "api",
+            "cronofy",
+            "com"
+          ],
+          "path": [
+            "oauth",
+            "token",
+            "revoke"
+          ]
+        },
+        "description": "Read the list of calendars across all the users calendar profiles.\n\nhttps://docs.cronofy.com/developers/api/calendars/list-calendars/"
+      },
+      "response": []
+    }
+  ]
+}

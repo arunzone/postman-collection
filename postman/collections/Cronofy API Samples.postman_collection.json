@@ -1,0 +1,464 @@
+{
+  "info": {
+    "_postman_id": "350a1f17-4668-46ab-abc6-16f81a560e9e",
+    "name": "Cronofy API Samples",
+    "description": "A collection of requests to allow you to explore the Cronofy calendar and scheduling API. For more information see https://docs.cronofy.com/developers",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "25652359",
+    "_collection_link": "https://onlife-cod.postman.co/workspace/0c28a448-b1ae-4fe9-9aa6-c00b8528013f/collection/25652359-350a1f17-4668-46ab-abc6-16f81a560e9e?action=share&source=collection_link&creator=25652359"
+  },
+  "item": [
+    {
+      "name": "UserInfo",
+      "id": "68669da5-ce19-43a3-a62b-e35bc4da1250",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.cronofy.com/v1/userinfo",
+          "protocol": "https",
+          "host": [
+            "api",
+            "cronofy",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "userinfo"
+          ]
+        },
+        "description": "Get information about the Cronofy account. \n\nUse this to obtain the `sub` value for the account and update in the environment variables.\n\nhttps://docs.cronofy.com/developers/api/identity/userinfo/"
+      },
+      "response": []
+    },
+    {
+      "name": "Account",
+      "id": "f73a5d55-d6d6-404e-92d1-1b0ce18e646a",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.cronofy.com/v1/userinfo",
+          "protocol": "https",
+          "host": [
+            "api",
+            "cronofy",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "userinfo"
+          ]
+        },
+        "description": "Get information about the Cronofy account. \n\nUse this to obtain the `sub` value for the account and update in the environment variables.\n\nhttps://docs.cronofy.com/developers/api/identity/userinfo/"
+      },
+      "response": []
+    },
+    {
+      "name": "List Calendars",
+      "id": "fb23d553-0b57-4139-b111-aef4d7f2f28c",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "https://api.cronofy.com/v1/calendars",
+          "protocol": "https",
+          "host": [
+            "api",
+            "cronofy",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "calendars"
+          ]
+        },
+        "description": "Read the list of calendars across all the users calendar profiles.\n\nhttps://docs.cronofy.com/developers/api/calendars/list-calendars/"
+      },
+      "response": []
+    },
+    {
+      "name": "Revoke profile",
+      "id": "5f0ea8e6-2813-4006-a57b-296e91d8bf7e",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer <ACCESS_TOKEN>"
+          }
+        ],
+        "url": {
+          "raw": "https://api.cronofy.com/v1/profiles/pro_ZvQgSMi7oQYlJwCt/revoke",
+          "protocol": "https",
+          "host": [
+            "api",
+            "cronofy",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "profiles",
+            "pro_ZvQgSMi7oQYlJwCt",
+            "revoke"
+          ]
+        },
+        "description": "Read the list of calendars across all the users calendar profiles.\n\nhttps://docs.cronofy.com/developers/api/calendars/list-calendars/"
+      },
+      "response": []
+    },
+    {
+      "name": "Revoke token",
+      "id": "4a194f50-5436-41a2-bd44-0762a99601ba",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"client_id\": \"V9FodSwY4SYjlH0itbQVN7DA8MM7B0pr\",\n  \"client_secret\": \"CRN_v6oCowaEn4GLgvUC9ZupkUDRJew4o4YeJN9lm1\",\n  \"token\": \"eNCXMr79BQFBaPDxVBmLiP9R8sxcKRZ1\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.cronofy.com/oauth/token/revoke",
+          "protocol": "https",
+          "host": [
+            "api",
+            "cronofy",
+            "com"
+          ],
+          "path": [
+            "oauth",
+            "token",
+            "revoke"
+          ]
+        },
+        "description": "Read the list of calendars across all the users calendar profiles.\n\nhttps://docs.cronofy.com/developers/api/calendars/list-calendars/"
+      },
+      "response": []
+    },
+    {
+      "name": "Revoke Authorization",
+      "id": "d8a24a9f-0704-4960-8e93-2558c5694fce",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "https://api.cronofy.com/v1/calendars",
+          "protocol": "https",
+          "host": [
+            "api",
+            "cronofy",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "calendars"
+          ]
+        },
+        "description": "Read the list of calendars across all the users calendar profiles.\n\nhttps://docs.cronofy.com/developers/api/calendars/list-calendars/"
+      },
+      "response": []
+    },
+    {
+      "name": "Read Events",
+      "id": "ec7d7ee6-f707-42bc-b840-a26a4eaa5629",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "https://api.cronofy.com/v1/events?tzid={{tzid}}&from={{from}}&to={{to}}&include_managed=1",
+          "protocol": "https",
+          "host": [
+            "api",
+            "cronofy",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "events"
+          ],
+          "query": [
+            {
+              "key": "tzid",
+              "value": "{{tzid}}",
+              "description": "https://docs.cronofy.com/developers/api/events/read-events/#tzid"
+            },
+            {
+              "key": "from",
+              "value": "{{from}}",
+              "description": "https://docs.cronofy.com/developers/api/events/read-events/#from"
+            },
+            {
+              "key": "to",
+              "value": "{{to}}",
+              "description": "https://docs.cronofy.com/developers/api/events/read-events/#to"
+            },
+            {
+              "key": "include_managed",
+              "value": "1",
+              "description": "https://docs.cronofy.com/developers/api/events/read-events/#include_managed"
+            }
+          ]
+        },
+        "description": "Read Events for all calendars between two **dates**.\n\nIncludes managed events, ie events created by your application.\n\nhttps://docs.cronofy.com/developers/api/events/read-events/"
+      },
+      "response": []
+    },
+    {
+      "name": "Create or Update Event",
+      "id": "bbbd8271-4a3d-40a9-967e-98b7f32756a4",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"event_id\":\"E1234567890\",\n    \"summary\":\"Created with Cronofy\",\n    \"description\":\"You can put notes in here\",\n    \"start\":\"2016-03-15T15:30:00Z\",\n    \"end\":\"2016-03-15T16:00:00Z\",\n    \"tzid\":\"{{tzid}}\",\n    \"location\":{\n        \"description\":\"Board Room\"\n    }\n}"
+        },
+        "url": {
+          "raw": "https://api.cronofy.com/v1/calendars/{{calendar_id}}/events",
+          "protocol": "https",
+          "host": [
+            "api",
+            "cronofy",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "calendars",
+            "{{calendar_id}}",
+            "events"
+          ]
+        },
+        "description": "Upsert an event into a user's calendar.\n\nTo use this sample you will need to choose a `calendar_id` from the result of the Read Calendars sample and update the `calendar_id` environment value.\n\nhttps://docs.cronofy.com/developers/api/events/upsert-event/"
+      },
+      "response": []
+    },
+    {
+      "name": "Free Busy",
+      "id": "f2de4db0-2399-419e-bd7f-6da6bc7cd3d3",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "https://api.cronofy.com/v1/free_busy?tzid={{tzid}}&from={{from}}&to={{to}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "cronofy",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "free_busy"
+          ],
+          "query": [
+            {
+              "key": "tzid",
+              "value": "{{tzid}}",
+              "description": "https://docs.cronofy.com/developers/api/events/read-events/#tzid"
+            },
+            {
+              "key": "from",
+              "value": "{{from}}",
+              "description": "https://docs.cronofy.com/developers/api/events/read-events/#from"
+            },
+            {
+              "key": "to",
+              "value": "{{to}}",
+              "description": "https://docs.cronofy.com/developers/api/events/read-events/#to"
+            }
+          ]
+        },
+        "description": "Free busy query for a user across all of their calendars\n\nhttps://docs.cronofy.com/developers/api/events/free-busy/"
+      },
+      "response": []
+    },
+    {
+      "name": "Availability",
+      "id": "43823bc9-c4c8-4c76-b87e-98b7d32e45c9",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "name": "Content-Type",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"participants\": [\n    {\n      \"members\": [\n        { \"sub\": \"{{sub}}\" }\n      ],\n      \"required\": \"all\"\n    }\n  ],\n  \"required_duration\": { \"minutes\": 60 },\n  \"available_periods\": [\n    {\n      \"start\": \"2019-06-28T09:00:00Z\",\n      \"end\": \"2019-06-28T18:00:00Z\"\n    },\n    {\n      \"start\": \"2019-06-29T09:00:00Z\",\n      \"end\": \"2019-06-29T18:00:00Z\"\n    }\n  ],\n  \"response_format\": \"slots\"\n}"
+        },
+        "url": {
+          "raw": "https://api.cronofy.com/v1/availability",
+          "protocol": "https",
+          "host": [
+            "api",
+            "cronofy",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "availability"
+          ]
+        },
+        "description": "Discover availability for one or more people or resources.\n\nYou will need to set the `sub` environment variable obtained from the `UserInfo` request.\n\nhttps://docs.cronofy.com/developers/scheduling/"
+      },
+      "response": []
+    },
+    {
+      "name": "Real-Time Scheduling",
+      "id": "026e10c5-fc4d-4217-9807-fabcf04b5f58",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "name": "Content-Type",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"client_id\": \"{{client_id}}\",\n  \"client_secret\": \"{{client_secret}}\",\n  \"oauth\": {\n    \"redirect_uri\": \"http://localhost\"\n  },\n  \"event\": {\n    \"event_id\": \"qTtZdczOccgaPncGJaCiLg\",\n    \"summary\": \"Testing Cronofy Real-Time Scheduling\",\n    \"tzid\": \"{{tzid}}\"\n  },\n  \"availability\": {\n    \"participants\": [\n      {\n        \"members\": [\n          {\n            \"sub\": \"{{sub}}\"\n          }\n        ],\n        \"required\": \"all\"\n      }\n    ],\n    \"required_duration\": { \"minutes\": 60 },\n    \"available_periods\": [\n      { \n      \t\"start\": \"2019-06-28T09:00:00Z\", \n      \t\"end\": \"2019-06-28T18:00:00Z\"\n      }\n    ]\n  },\n  \"target_calendars\": [\n    {\n      \"sub\": \"{{sub}}\",\n      \"calendar_id\": \"{{calendar_id}}\"\n    }\n  ],\n  \"callback_url\": \"https://myapp/callback\"\n}"
+        },
+        "url": {
+          "raw": "https://api.cronofy.com/v1/real_time_scheduling",
+          "protocol": "https",
+          "host": [
+            "api",
+            "cronofy",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "real_time_scheduling"
+          ]
+        },
+        "description": "Generate a real-time booking link to send to people.\n\nhttps://docs.cronofy.com/developers/api/scheduling/real-time-scheduling/"
+      },
+      "response": []
+    },
+    {
+      "name": "Generate UI Element Token",
+      "id": "00b0311b-2228-4d25-90ef-186c47ad9d77",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{client_secret}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "name": "Content-Type",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"version\": \"1\",\n  \"permissions\": [\"agenda\"],\n  \"subs\": [\"{{sub}}\"],\n  \"origin\": \"http://localhost\"\n}"
+        },
+        "url": {
+          "raw": "https://api.cronofy.com/v1/element_tokens",
+          "protocol": "https",
+          "host": [
+            "api",
+            "cronofy",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "element_tokens"
+          ]
+        },
+        "description": "Generate an authentication token to be used with UI Elements.\n\nhttps://docs.cronofy.com/developers/ui-elements/authentication/"
+      },
+      "response": []
+    }
+  ],
+  "auth": {
+    "type": "oauth2",
+    "oauth2": [
+      {
+        "key": "accessToken",
+        "value": "Vc5z19BplJIZM1ZRqcaUqYKFPMLG2u66",
+        "type": "string"
+      },
+      {
+        "key": "tokenType",
+        "value": "bearer",
+        "type": "string"
+      },
+      {
+        "key": "addTokenTo",
+        "value": "header",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "id": "74b3f9fb-a0b8-42d1-85fd-bd579ea2590b",
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "id": "6e827f03-2a58-43f3-9396-6f331201149f",
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "info": {
+    "_postman_id": "93352057-afba-4cf9-a05a-c150519a07f8",
+    "name": "Mapbox",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "25652359",
+    "_collection_link": "https://onlife-cod.postman.co/workspace/0c28a448-b1ae-4fe9-9aa6-c00b8528013f/collection/25652359-93352057-afba-4cf9-a05a-c150519a07f8?action=share&source=collection_link&creator=25652359"
+  },
+  "item": [
+    {
+      "name": "poi-location",
+      "id": "cf1a2556-4e70-4c12-8602-d4b206d96483",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.mapbox.com/search/searchbox/v1/category/food?access_token=pk.eyJ1IjoiYWdsZXQtZGV2b3BzIiwiYSI6ImNrdTg2cHlrNDA3bGcydmxkcWp0amw0MWgifQ.etlu9WF97IMCrhgG6Of0Pg&proximity=144.970300,-37.810740&time_deviation=3",
+          "protocol": "https",
+          "host": [
+            "api",
+            "mapbox",
+            "com"
+          ],
+          "path": [
+            "search",
+            "searchbox",
+            "v1",
+            "category",
+            "food"
+          ],
+          "query": [
+            {
+              "key": "access_token",
+              "value": "pk.eyJ1IjoiYWdsZXQtZGV2b3BzIiwiYSI6ImNrdTg2cHlrNDA3bGcydmxkcWp0amw0MWgifQ.etlu9WF97IMCrhgG6Of0Pg"
+            },
+            {
+              "key": "proximity",
+              "value": "144.970300,-37.810740"
+            },
+            {
+              "key": "time_deviation",
+              "value": "3"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "poi-location Copy",
+      "id": "692853f5-c2ff-4e77-bfd9-be91e8d9d1ec",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.mapbox.com/search/searchbox/v1/category/food?access_token=pk.eyJ1IjoiYWdsZXQtZGV2b3BzIiwiYSI6ImNrdTg2cHlrNDA3bGcydmxkcWp0amw0MWgifQ.etlu9WF97IMCrhgG6Of0Pg&proximity=144.970300,-37.810740&time_deviation=3",
+          "protocol": "https",
+          "host": [
+            "api",
+            "mapbox",
+            "com"
+          ],
+          "path": [
+            "search",
+            "searchbox",
+            "v1",
+            "category",
+            "food"
+          ],
+          "query": [
+            {
+              "key": "access_token",
+              "value": "pk.eyJ1IjoiYWdsZXQtZGV2b3BzIiwiYSI6ImNrdTg2cHlrNDA3bGcydmxkcWp0amw0MWgifQ.etlu9WF97IMCrhgG6Of0Pg"
+            },
+            {
+              "key": "proximity",
+              "value": "144.970300,-37.810740"
+            },
+            {
+              "key": "time_deviation",
+              "value": "3"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

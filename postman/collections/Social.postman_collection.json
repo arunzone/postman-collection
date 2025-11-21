@@ -1,0 +1,263 @@
+{
+  "info": {
+    "_postman_id": "28b862b0-5898-419e-9f03-c0da5cbf94a3",
+    "name": "Social",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "25652359",
+    "_collection_link": "https://onlife-cod.postman.co/workspace/0c28a448-b1ae-4fe9-9aa6-c00b8528013f/collection/25652359-28b862b0-5898-419e-9f03-c0da5cbf94a3?action=share&source=collection_link&creator=25652359"
+  },
+  "item": [
+    {
+      "name": "Search by email",
+      "id": "a3fe89cf-1878-43e2-acd1-73ad3f7cf593",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiIyMmM0YWI3MS1lYWQ0LTQ5YjMtOTVhNi1hNTMwZTI5MzVmYzYiLCJpYXQiOjE2NzUzNzc3MTEsImV4cCI6MTY3NTM4MDcxMX0.uJh8KwhwuiUS1UE5RbouqYBCkTLItgx6rhL5afgd2SqM6PuE-OQ2gsqQ7M5gyBbKI4dJpD-3t3INFX2-46PVGw",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "$jwt"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8090/api/player?email=friend.person@aglet.app",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8090",
+          "path": [
+            "api",
+            "player"
+          ],
+          "query": [
+            {
+              "key": "email",
+              "value": "friend.person@aglet.app"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Add a friend request",
+      "id": "22f5e1df-e69c-4cf4-9d5a-328c58cb40ba",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiIyMmM0YWI3MS1lYWQ0LTQ5YjMtOTVhNi1hNTMwZTI5MzVmYzYiLCJpYXQiOjE2NzUzMTk1MTIsImV4cCI6MTY3NTMyMjUxMn0.gi9aksfMfzHODvP9V2IOYtn9FIDb5VE_o_L4gAgAH7S58VmSKXvnIOP763_mHhsoVOXEAh-D_KiYYYdNHdp27w",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "$jwt"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"recipientPlayerId\": \"85B3C6C0-FE75-45B7-9DAD-84F4A1B4B17E\",\n    \"deviceInformation\": {\n        \"currentWeather\": {\n            \"temp\": 25.0,\n            \"condition\": \"cloudy\"\n        },\n        \"timestamp\": \"2012-04-23T18:25:43.511Z\"\n    }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8090/api/friend-request",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8090",
+          "path": [
+            "api",
+            "friend-request"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Sent requests",
+      "id": "c10c53bf-f2d6-40dc-b440-6037704b60cc",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiIyMmM0YWI3MS1lYWQ0LTQ5YjMtOTVhNi1hNTMwZTI5MzVmYzYiLCJpYXQiOjE2NzUzNzc3MTEsImV4cCI6MTY3NTM4MDcxMX0.uJh8KwhwuiUS1UE5RbouqYBCkTLItgx6rhL5afgd2SqM6PuE-OQ2gsqQ7M5gyBbKI4dJpD-3t3INFX2-46PVGw",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "$jwt"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8090/api/friend-request?type=SENT",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8090",
+          "path": [
+            "api",
+            "friend-request"
+          ],
+          "query": [
+            {
+              "key": "type",
+              "value": "SENT"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Received requests",
+      "id": "785d307d-270f-4ad1-b02a-9c307aa259e9",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiIyMmM0YWI3MS1lYWQ0LTQ5YjMtOTVhNi1hNTMwZTI5MzVmYzYiLCJpYXQiOjE2NzUzNzc3MTEsImV4cCI6MTY3NTM4MDcxMX0.uJh8KwhwuiUS1UE5RbouqYBCkTLItgx6rhL5afgd2SqM6PuE-OQ2gsqQ7M5gyBbKI4dJpD-3t3INFX2-46PVGw",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "$jwt"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8090/api/friend-request?type=RECEIVED",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8090",
+          "path": [
+            "api",
+            "friend-request"
+          ],
+          "query": [
+            {
+              "key": "type",
+              "value": "RECEIVED"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Accept friend request",
+      "id": "9018cbfc-064a-4d7a-8a3d-1208bbd3389b",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiIyMmM0YWI3MS1lYWQ0LTQ5YjMtOTVhNi1hNTMwZTI5MzVmYzYiLCJpYXQiOjE2NzUzNzc3MTEsImV4cCI6MTY3NTM4MDcxMX0.uJh8KwhwuiUS1UE5RbouqYBCkTLItgx6rhL5afgd2SqM6PuE-OQ2gsqQ7M5gyBbKI4dJpD-3t3INFX2-46PVGw",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "$jwtFriend"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"status\": \"Accept\",\n    \"deviceInformation\": {\n        \"currentWeather\": {\n            \"temp\": 25.0,\n            \"condition\": \"cloudy\"\n        },\n        \"timestamp\": \"2012-04-23T18:25:43.511Z\"\n    }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8090/api/friend-request/22c4ab71-ead4-49b3-95a6-a530e2935fc6",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8090",
+          "path": [
+            "api",
+            "friend-request",
+            "22c4ab71-ead4-49b3-95a6-a530e2935fc6"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "auth": {
+    "type": "bearer"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "id": "1965b522-c56b-4124-929c-940c945f91c8",
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "id": "573f4c19-34b9-4d60-8071-8b3e183fe737",
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ]
+}

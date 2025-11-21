@@ -1,0 +1,252 @@
+{
+  "info": {
+    "_postman_id": "8c4b9e66-73f8-411d-9f86-ded0e55caff8",
+    "name": "Cronofy",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "25652359",
+    "_collection_link": "https://onlife-cod.postman.co/workspace/0c28a448-b1ae-4fe9-9aa6-c00b8528013f/collection/25652359-8c4b9e66-73f8-411d-9f86-ded0e55caff8?action=share&source=collection_link&creator=25652359"
+  },
+  "item": [
+    {
+      "name": "free-busy",
+      "id": "fb9850d9-309d-409a-a8e9-c240fbcdba61",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "DdCC4IoTC9PQjmotowNmiwnjoGRJTiKA",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.cronofy.com/v1/free_busy?tzid=Etc%2FUTC&include_deleted=true&include_free=true",
+          "protocol": "https",
+          "host": [
+            "api",
+            "cronofy",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "free_busy"
+          ],
+          "query": [
+            {
+              "key": "tzid",
+              "value": "Etc%2FUTC"
+            },
+            {
+              "key": "include_deleted",
+              "value": "true"
+            },
+            {
+              "key": "include_free",
+              "value": "true"
+            },
+            {
+              "key": "from",
+              "value": "2024-05-20",
+              "disabled": true
+            },
+            {
+              "key": "to",
+              "value": "2024-05-21",
+              "disabled": true
+            },
+            {
+              "key": "calendar_ids",
+              "value": "cal_Zk2Lt-zaMAPFIu2T_WF5cN@gfo0amTg0h6Pfw6A",
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "events",
+      "id": "cecee158-f9c0-4b62-86da-2c2f55363396",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "2sJovxrPTbX9ArIuml2c6m20gQ0HclZI",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.cronofy.com/v1/events?tzid=Etc%2FUTC&from=2024-05-27&to=2024-05-28",
+          "protocol": "https",
+          "host": [
+            "api",
+            "cronofy",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "events"
+          ],
+          "query": [
+            {
+              "key": "tzid",
+              "value": "Etc%2FUTC"
+            },
+            {
+              "key": "include_deleted",
+              "value": "true",
+              "disabled": true
+            },
+            {
+              "key": "include_free",
+              "value": "true",
+              "disabled": true
+            },
+            {
+              "key": "from",
+              "value": "2024-05-27"
+            },
+            {
+              "key": "to",
+              "value": "2024-05-28"
+            },
+            {
+              "key": "calendar_ids",
+              "value": "cal_Zk2Lt-zaMAPFIu2T_WF5cN@gfo0amTg0h6Pfw6A",
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "availability",
+      "id": "a98c00d5-c51d-4dc6-bd62-ccdeb5c11884",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "2sJovxrPTbX9ArIuml2c6m20gQ0HclZI",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"participants\": [\n    {\n      \"members\": [\n        {\n          \"sub\": \"acc_664d8bb8ecda3003c522ed99\"\n        }\n      ],\n      \"required\": \"1\"\n    }\n  ],\n  \"required_duration\": { \"minutes\": 60 },\n  \"query_periods\": [\n    {\n      \"start\": \"2024-05-26T23:00:00Z\",\n      \"end\": \"2024-05-27T08:00:00Z\"\n    },\n    {\n      \"start\": \"2024-05-27T23:00:00Z\",\n      \"end\": \"2024-05-28T08:00:00Z\"\n    }\n  ],\n  \"buffer\": {\n    \"before\": { \"minutes\": 30 },\n    \"after\": { \"minutes\": 15 }\n  },\n  \"response_format\": \"slots\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.cronofy.com/v1/availability",
+          "protocol": "https",
+          "host": [
+            "api",
+            "cronofy",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "availability"
+          ],
+          "query": [
+            {
+              "key": "from",
+              "value": "2024-05-20",
+              "disabled": true
+            },
+            {
+              "key": "to",
+              "value": "2024-05-21",
+              "disabled": true
+            },
+            {
+              "key": "calendar_ids",
+              "value": "cal_Zk2Lt-zaMAPFIu2T_WF5cN@gfo0amTg0h6Pfw6A",
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "userinfo",
+      "id": "442da51b-8ad9-4b48-a10c-053e03385c61",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "2sJovxrPTbX9ArIuml2c6m20gQ0HclZI",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"participants\": [\n    {\n      \"members\": [\n        {\n          \"sub\": \"j4OOIa0XxDRrxIa8Rq9H7c16cAI3\",\n          \"managed_availability\": true\n        }\n      ],\n      \"required\": \"all\"\n    }\n  ],\n  \"required_duration\": { \"minutes\": 60 },\n  \"query_periods\": [\n    {\n      \"start\": \"2024-05-27T09:00:00Z\",\n      \"end\": \"2024-05-27T18:00:00Z\"\n    },\n    {\n      \"start\": \"2024-05-28T09:00:00Z\",\n      \"end\": \"2024-05-28T18:00:00Z\"\n    }\n  ],\n  \"buffer\": {\n    \"before\": { \"minutes\": 30 },\n    \"after\": { \"minutes\": 15 }\n  },\n  \"response_format\": \"slots\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.cronofy.com/v1/userinfo",
+          "protocol": "https",
+          "host": [
+            "api",
+            "cronofy",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "userinfo"
+          ],
+          "query": [
+            {
+              "key": "from",
+              "value": "2024-05-20",
+              "disabled": true
+            },
+            {
+              "key": "to",
+              "value": "2024-05-21",
+              "disabled": true
+            },
+            {
+              "key": "calendar_ids",
+              "value": "cal_Zk2Lt-zaMAPFIu2T_WF5cN@gfo0amTg0h6Pfw6A",
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

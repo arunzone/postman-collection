@@ -1,0 +1,245 @@
+{
+  "info": {
+    "_postman_id": "fa88325c-579f-4c27-bca5-e2b76b1487e2",
+    "name": "Check System Health",
+    "description": "# About this collection\n\nThis collection helps you check your system's health and optimize system performance. It contains requests for checking the system health of your:\n\nAWS Elastic Beanstalk environment\n\nAmazon Relational Database (AWS RDS) cluster\n\nAmazon ElastiCache cluster\n\nAmazon DocumentDB cluster\n\n## Using this collection\n\n**Step 1:** Update the authorization details in the \"Authorization\" tab.\n\n**Step 2:** Update the `region` variable with a [supported region](https://docs.aws.amazon.com/general/latest/gr/cwl_region.html) in the \"Variables\" tab.\n\n**Step 3:** Select the service you want to check system health for.\n\n**Step 4:** Follow the steps in the documentation to get a system health report.\n\n## Resources\n\n[Using variables](https://learning.postman.com/docs/sending-requests/variables/)\n\n[Authorizing requests](https://learning.postman.com/docs/sending-requests/authorization/)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "25652359",
+    "_collection_link": "https://onlife-cod.postman.co/workspace/0c28a448-b1ae-4fe9-9aa6-c00b8528013f/collection/25652359-fa88325c-579f-4c27-bca5-e2b76b1487e2?action=share&source=collection_link&creator=25652359"
+  },
+  "item": [
+    {
+      "name": "AWS Elastic Beanstalk Health",
+      "item": [
+        {
+          "name": "DescribeEnvironmentHealth",
+          "id": "90afd058-8e4b-412b-b208-66317f383859",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-amz-json-1.1"
+              },
+              {
+                "key": "X-Amz-Target",
+                "value": "ElasticBeanstalk.DescribeEnvironmentHealth"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"EnvironmentName\":\"{{environmentName}}\",\"AttributeNames\":[\"All\"]}",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            },
+            "url": {
+              "raw": "elasticbeanstalk.{{region}}.amazonaws.com/",
+              "host": [
+                "elasticbeanstalk",
+                "{{region}}",
+                "amazonaws",
+                "com"
+              ],
+              "path": [
+                ""
+              ]
+            },
+            "description": "This request lets you get the health of your AWS Elastic Beanstalk environment.\n\nAdd your environment's name and a [supported attribute](https://docs.aws.amazon.com/elasticbeanstalk/latest/api/API_DescribeInstancesHealth.html) in the request body.\n\nOnce you update the request, send it and check the response to view health information."
+          },
+          "response": []
+        }
+      ],
+      "id": "8c477c5d-1737-4e83-b559-6fd8984288c5",
+      "description": "This folder contains a request for getting the health of your AWS Elastic Beanstalk environment."
+    },
+    {
+      "name": "AWS RDS Health",
+      "item": [
+        {
+          "name": "Get RDS Cluster Health",
+          "id": "5d7bb7a7-1745-4703-88e7-a41c3f0022ca",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-amz-json-1.1"
+              },
+              {
+                "key": "X-Amz-Target",
+                "value": "AmazonRDS.DescribeDBClusters"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"DBClusterIdentifier\":\"my-cluster\"}"
+            },
+            "url": {
+              "raw": "https://rds.{{region}}.amazonaws.com",
+              "protocol": "https",
+              "host": [
+                "rds",
+                "{{region}}",
+                "amazonaws",
+                "com"
+              ]
+            },
+            "description": "This request lets you get the health of your Amazon RDS cluster.\n\nAdd the unique identifier of your database cluster in the request body.\n\nOnce you update the request, send it and check the response to view health information."
+          },
+          "response": []
+        }
+      ],
+      "id": "145de50f-cc3d-4851-b9f6-75cf617a04d1",
+      "description": "This folder contains a request that helps you check the health of your AWS regional database service (RDS)."
+    },
+    {
+      "name": "AWS ElastiCache Health",
+      "item": [
+        {
+          "name": "Get ElastiCache Cluster Health",
+          "id": "a3e9e715-299f-43aa-afd2-fec3e346d780",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-amz-json-1.1"
+              },
+              {
+                "key": "X-Amz-Target",
+                "value": "AmazonElastiCache.DescribeCacheClusters"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"CacheClusterId\":\"my-cluster\"}"
+            },
+            "url": {
+              "raw": "https://elasticache.{{region}}.amazonaws.com",
+              "protocol": "https",
+              "host": [
+                "elasticache",
+                "{{region}}",
+                "amazonaws",
+                "com"
+              ]
+            },
+            "description": "This request helps you monitor the health of your ElastiCache resources.\n\nAdd your ElastiCache cluster's ID in the request body and send the request to get health details."
+          },
+          "response": []
+        }
+      ],
+      "id": "567575c4-6614-4649-ae1d-bc0c8c610307",
+      "description": "This folder contains a request that helps you monitor the health of your ElastiCache resources."
+    },
+    {
+      "name": "AWS DocumentDB Health",
+      "item": [
+        {
+          "name": "Get DocumentDB Cluster Health",
+          "id": "cc205d00-cdc5-4ef8-94b4-30a3964735c4",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-amz-json-1.1"
+              },
+              {
+                "key": "X-Amz-Target",
+                "value": "AmazonDocDB.DescribeDBClusters"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"DBClusterIdentifier\":\"my-cluster\"}"
+            },
+            "url": {
+              "raw": "https://rds.{{region}}.amazonaws.com",
+              "protocol": "https",
+              "host": [
+                "rds",
+                "{{region}}",
+                "amazonaws",
+                "com"
+              ]
+            },
+            "description": "This request lets you get the health of your Amazon DocumentDB cluster.\n\nAdd the unique identifier of your database cluster in the request body.\n\nOnce you update the request, send it and check the response to view health information."
+          },
+          "response": []
+        }
+      ],
+      "id": "6f6fcc5d-10d8-468d-b6ea-d84fd5e404a5",
+      "description": "This folder contains a request that helps you check the health of your Amazon DocumentDB clusters."
+    }
+  ],
+  "auth": {
+    "type": "awsv4",
+    "awsv4": [
+      {
+        "key": "secretKey",
+        "value": "{{secretKey}}",
+        "type": "string"
+      },
+      {
+        "key": "accessKey",
+        "value": "{{accessKey}}",
+        "type": "string"
+      },
+      {
+        "key": "region",
+        "value": "{{region}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "id": "29cd11f1-a9d2-49eb-b7fd-32e268f1c699",
+      "key": "region",
+      "value": "us-west-2",
+      "type": "string"
+    },
+    {
+      "id": "d9f677dd-23bf-436c-9afd-b34370d87357",
+      "key": "accessKey",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "id": "2772f7d1-fae5-48af-8d05-b97d62508860",
+      "key": "secretKey",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "id": "6c036652-51aa-47da-9cc9-31b25eb2ef86",
+      "key": "awsAccountId",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}

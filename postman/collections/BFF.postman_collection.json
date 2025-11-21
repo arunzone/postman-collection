@@ -1,0 +1,1752 @@
+{
+  "info": {
+    "_postman_id": "fb65f7ed-a2d6-4980-a1f2-70255c4853ad",
+    "name": "BFF",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "25652359",
+    "_collection_link": "https://onlife-cod.postman.co/workspace/0c28a448-b1ae-4fe9-9aa6-c00b8528013f/collection/25652359-fb65f7ed-a2d6-4980-a1f2-70255c4853ad?action=share&source=collection_link&creator=25652359"
+  },
+  "item": [
+    {
+      "name": "Chat",
+      "item": [
+        {
+          "name": "chat - point_of_interest",
+          "id": "6e2de89f-0f49-4254-be3e-b51ec8959455",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"api_current_location\": {\n    \"latitude\": -37.810720,\n    \"longitude\": 144.970343\n  },\n  \"day\": \"2024-11-22T11:46:27+10:00\",\n  \"sentence\": \"cereal\",\n  \"zoom_level\":10.25\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{protocol}}://{{host}}{{port}}{{bff_context_path}}/chat/point_of_interest",
+              "protocol": "{{protocol}}",
+              "host": [
+                "{{host}}{{port}}{{bff_context_path}}"
+              ],
+              "path": [
+                "chat",
+                "point_of_interest"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "chat - place by id",
+          "id": "09b05d5b-37d1-4b56-b12a-c0e3fa13afe2",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"api_current_location\": {\n    \"latitude\": -37.810720,\n    \"longitude\": 144.970343\n  },\n  \"day\": \"2024-11-22T11:46:27+10:00\",\n  \"sentence\": \"cereal\",\n  \"zoom_level\":10.25\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{protocol}}://{{host}}{{port}}{{bff_context_path}}/chat/point_of_interest",
+              "protocol": "{{protocol}}",
+              "host": [
+                "{{host}}{{port}}{{bff_context_path}}"
+              ],
+              "path": [
+                "chat",
+                "point_of_interest"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "chat - autocomplete",
+          "id": "bb49f98c-9fa5-4d1c-8d6f-f5a30f69b147",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJSUzI1NiIsImtpZCI6IjhkOWJlZmQzZWZmY2JiYzgyYzgzYWQwYzk3MmM4ZWE5NzhmNmYxMzciLCJ0eXAiOiJKV1QifQ.eyJuYW1lIjoiQXJ1bmt1bWFyIFBhcmFtYXNpdmFtIiwicGljdHVyZSI6Imh0dHBzOi8vbGgzLmdvb2dsZXVzZXJjb250ZW50LmNvbS9hL0FDZzhvY0poR2FRQ0JLbjJrRERyb3dYb0piYjZDc2NSOFBXdXJZdHlNbE9RVzRPTDZvME5BalU9czk2LWMiLCJpc3MiOiJodHRwczovL3NlY3VyZXRva2VuLmdvb2dsZS5jb20vb25saWZlLWFwcC1kZXYiLCJhdWQiOiJvbmxpZmUtYXBwLWRldiIsImF1dGhfdGltZSI6MTcyOTE0OTI0MCwidXNlcl9pZCI6IjNFd3RlN00weVROemhHZGZuVzZDc04xcjJkejIiLCJzdWIiOiIzRXd0ZTdNMHlUTnpoR2Rmblc2Q3NOMXIyZHoyIiwiaWF0IjoxNzI5MTQ5MjQwLCJleHAiOjE3MjkxNTI4NDAsImVtYWlsIjoiYXBhcmFtYXNpdmFtQG9uLmxpZmUiLCJlbWFpbF92ZXJpZmllZCI6dHJ1ZSwiZmlyZWJhc2UiOnsiaWRlbnRpdGllcyI6eyJnb29nbGUuY29tIjpbIjExMjAzMTM5ODY4NjEzMTUwNjM2NSJdLCJlbWFpbCI6WyJhcGFyYW1hc2l2YW1Ab24ubGlmZSJdfSwic2lnbl9pbl9wcm92aWRlciI6Imdvb2dsZS5jb20ifX0.b84Yi47OCOT6yZZWYQ_AGM5vQaVZMrOKuJbSMY0aA7q5cDGKAg1QeyjiurpZoYStZMt0FIRpF_El_WHXy_3gUndmu4blYG2mWRchsf33Wa-MQ1u0gH7DiS2RYqkc1uszkCfhyTZTh_iYB7lbOS1aNISgB2aiQN23MfhAf1uSngKeex69YSOYkU_UpJSu6uJHQd0FHdHrdsZlln2-fauyI4XVTpKviHVNuaxtB_Wvw6BH1wrstZ2aW2IjnE_3MwbOgpGRhaYa7eT5K_AwbjbZ8M3NFfxvzCjar27O4kCiniB6TCm4kGJJe2e6CVwck-tEQC5X2U6PIRQ-F9ok_AiONQ",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{protocol}}://{{host}}{{port}}{{bff_context_path}}/chat/autocomplete?latitude=-37.86944863053383&longitude=145.14852051534004&text=wework&north_latitude=-36.74731894098411&east_longitude=144.30189561062699&south_latitude=-36.767932121402296&west_longitude=144.2504381816487&search_latitude=-36.755278834559256&search_longitude=144.2788833516646",
+              "protocol": "{{protocol}}",
+              "host": [
+                "{{host}}{{port}}{{bff_context_path}}"
+              ],
+              "path": [
+                "chat",
+                "autocomplete"
+              ],
+              "query": [
+                {
+                  "key": "latitude",
+                  "value": "-37.86944863053383"
+                },
+                {
+                  "key": "longitude",
+                  "value": "145.14852051534004"
+                },
+                {
+                  "key": "chat_type",
+                  "value": "Task",
+                  "disabled": true
+                },
+                {
+                  "key": "text",
+                  "value": "wework"
+                },
+                {
+                  "key": "north_latitude",
+                  "value": "-36.74731894098411"
+                },
+                {
+                  "key": "east_longitude",
+                  "value": "144.30189561062699"
+                },
+                {
+                  "key": "south_latitude",
+                  "value": "-36.767932121402296"
+                },
+                {
+                  "key": "west_longitude",
+                  "value": "144.2504381816487"
+                },
+                {
+                  "key": "search_latitude",
+                  "value": "-36.755278834559256"
+                },
+                {
+                  "key": "search_longitude",
+                  "value": "144.2788833516646"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "chat - type",
+          "id": "8fa27e04-3717-4bfa-88b4-fad4fe1a67b9",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJSUzI1NiIsImtpZCI6ImUyYjIyZmQ0N2VkZTY4MmY2OGZhY2NmZTdjNGNmNWIxMWIxMmI1NGIiLCJ0eXAiOiJKV1QifQ.eyJuYW1lIjoiQXJ1bmt1bWFyIFBhcmFtYXNpdmFtIiwicGljdHVyZSI6Imh0dHBzOi8vbGgzLmdvb2dsZXVzZXJjb250ZW50LmNvbS9hL0FDZzhvY0poR2FRQ0JLbjJrRERyb3dYb0piYjZDc2NSOFBXdXJZdHlNbE9RVzRPTDZvME5BalU9czk2LWMiLCJpc3MiOiJodHRwczovL3NlY3VyZXRva2VuLmdvb2dsZS5jb20vb25saWZlLWFwcC1kZXYiLCJhdWQiOiJvbmxpZmUtYXBwLWRldiIsImF1dGhfdGltZSI6MTcxNTc0NjQ4NSwidXNlcl9pZCI6IjNFd3RlN00weVROemhHZGZuVzZDc04xcjJkejIiLCJzdWIiOiIzRXd0ZTdNMHlUTnpoR2Rmblc2Q3NOMXIyZHoyIiwiaWF0IjoxNzE1NzQ2NDg1LCJleHAiOjE3MTU3NTAwODUsImVtYWlsIjoiYXBhcmFtYXNpdmFtQG9uLmxpZmUiLCJlbWFpbF92ZXJpZmllZCI6dHJ1ZSwiZmlyZWJhc2UiOnsiaWRlbnRpdGllcyI6eyJnb29nbGUuY29tIjpbIjExMjAzMTM5ODY4NjEzMTUwNjM2NSJdLCJlbWFpbCI6WyJhcGFyYW1hc2l2YW1Ab24ubGlmZSJdfSwic2lnbl9pbl9wcm92aWRlciI6Imdvb2dsZS5jb20ifX0.hymRPBVKkQS5DafBIdKh5gsJO3l0raEVT1WwtoXOk4QhEgNGtAnh-rBQZc_E2DkqzieNUtYURGJ6eHJd-QeR6MrzXSHe4cgJU5LVbLFVG2XMBvbvyiyH-ms8tYtkBRqxHortT-C0cr3CHkAYtJaH4Fw6X90DszZuF0xbMIu7sr07bW30TFJLnsvSCX-i-i3RQNdcSSN0URAg4e2NSpaeWX8JtEV28VsmcL0kCyW1QLdtFiMem93bJmEAgPjHsN1iXKHiSjLn4v5JqYAddmSDJrn2gZqwhocMCaSCwfgquChZZ0QeK7x1X4QVV8gB74k6_VmLzkLdWDKMuoAIR-NCJQ",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"api_current_location\": {\n    \"latitude\": -37.810720,\n    \"longitude\": 144.970343\n  },\n  \"day\": \"2024-04-15T18:34:14.645\",\n  \"sentence\": \"dinner place\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{protocol}}://{{host}}{{port}}{{bff_context_path}}/chat/type",
+              "protocol": "{{protocol}}",
+              "host": [
+                "{{host}}{{port}}{{bff_context_path}}"
+              ],
+              "path": [
+                "chat",
+                "type"
+              ],
+              "query": [
+                {
+                  "key": "text",
+                  "value": "222 Exhibition",
+                  "disabled": true
+                },
+                {
+                  "key": "latitude",
+                  "value": "-37.810720",
+                  "disabled": true
+                },
+                {
+                  "key": "longitude",
+                  "value": "144.970343",
+                  "disabled": true
+                },
+                {
+                  "key": "chat_type",
+                  "value": "Unidentified",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "chat - address",
+          "id": "a90f307f-d612-4c3f-b177-5746e3676078",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJSUzI1NiIsImtpZCI6IjU2OTFhMTk1YjI0MjVlMmFlZDYwNjMzZDdjYjE5MDU0MTU2Yjk3N2QiLCJ0eXAiOiJKV1QifQ.eyJuYW1lIjoiQXJ1bmt1bWFyIFBhcmFtYXNpdmFtIiwicGljdHVyZSI6Imh0dHBzOi8vbGgzLmdvb2dsZXVzZXJjb250ZW50LmNvbS9hL0FDZzhvY0poR2FRQ0JLbjJrRERyb3dYb0piYjZDc2NSOFBXdXJZdHlNbE9RVzRPTDZvME5BalU9czk2LWMiLCJpc3MiOiJodHRwczovL3NlY3VyZXRva2VuLmdvb2dsZS5jb20vb25saWZlLWFwcC1kZXYiLCJhdWQiOiJvbmxpZmUtYXBwLWRldiIsImF1dGhfdGltZSI6MTcyMDQzMzk3MywidXNlcl9pZCI6IjNFd3RlN00weVROemhHZGZuVzZDc04xcjJkejIiLCJzdWIiOiIzRXd0ZTdNMHlUTnpoR2Rmblc2Q3NOMXIyZHoyIiwiaWF0IjoxNzIwNDMzOTczLCJleHAiOjE3MjA0Mzc1NzMsImVtYWlsIjoiYXBhcmFtYXNpdmFtQG9uLmxpZmUiLCJlbWFpbF92ZXJpZmllZCI6dHJ1ZSwiZmlyZWJhc2UiOnsiaWRlbnRpdGllcyI6eyJnb29nbGUuY29tIjpbIjExMjAzMTM5ODY4NjEzMTUwNjM2NSJdLCJlbWFpbCI6WyJhcGFyYW1hc2l2YW1Ab24ubGlmZSJdfSwic2lnbl9pbl9wcm92aWRlciI6Imdvb2dsZS5jb20ifX0.dJXDlxbCLk6Rzz7uXs3jg3X4ze56F9PbKQaZthA5bpG25qqy0fH9PipI0-_cPV1NZWtkzudmncHOCMkYJ3X9IaujhIoS3ljMuI60P_hSGag34jHVJcVe4K3hQR5fOYjkLuN3Vx_Rq9ey4vGOS2v9H800UUenJWwkehvGYAcvil7p-o3wODHhO5N3ryhDNuBnLEvU3dw_YBjznqIsEImBglyeKa8S6yMTeIfukYiHoI-SHbilQr4sNiWjYInfXBkHi6QLZvKpQWYXbfD1qtWJrfuugt7gWVv_uHQTcFovFSHh9H0z0bVktwiJJIHSkxxwdmgOvZzvg2qFeOC-A8SWMg",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"api_current_location\": {\n    \"latitude\": -37.810720,\n    \"longitude\": 144.970343\n  },\n  \"day\": \"2024-04-15T18:34:14.645\",\n  \"sentence\": \"sandwich\",\n    \"search_location\": {\n    \"latitude\": -36.762417,\n    \"longitude\": 144.281946\n  },\n  \"zoom_level\":2.25\n\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{protocol}}://{{host}}{{port}}{{bff_context_path}}/chat/address",
+              "protocol": "{{protocol}}",
+              "host": [
+                "{{host}}{{port}}{{bff_context_path}}"
+              ],
+              "path": [
+                "chat",
+                "address"
+              ],
+              "query": [
+                {
+                  "key": "text",
+                  "value": "222 Exhibition",
+                  "disabled": true
+                },
+                {
+                  "key": "latitude",
+                  "value": "-37.810720",
+                  "disabled": true
+                },
+                {
+                  "key": "longitude",
+                  "value": "144.970343",
+                  "disabled": true
+                },
+                {
+                  "key": "chat_type",
+                  "value": "Unidentified",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "chat - place",
+          "id": "15c4290b-0370-4cf0-875b-fbe3878b697f",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJSUzI1NiIsImtpZCI6IjFkYmUwNmI1ZDdjMmE3YzA0NDU2MzA2MWZmMGZlYTM3NzQwYjg2YmMiLCJ0eXAiOiJKV1QifQ.eyJuYW1lIjoiQXJ1bmt1bWFyIFBhcmFtYXNpdmFtIiwicGljdHVyZSI6Imh0dHBzOi8vbGgzLmdvb2dsZXVzZXJjb250ZW50LmNvbS9hL0FDZzhvY0poR2FRQ0JLbjJrRERyb3dYb0piYjZDc2NSOFBXdXJZdHlNbE9RVzRPTDZvME5BalU9czk2LWMiLCJpc3MiOiJodHRwczovL3NlY3VyZXRva2VuLmdvb2dsZS5jb20vb25saWZlLWFwcC1kZXYiLCJhdWQiOiJvbmxpZmUtYXBwLWRldiIsImF1dGhfdGltZSI6MTcyMjk1Mjc4MywidXNlcl9pZCI6IjNFd3RlN00weVROemhHZGZuVzZDc04xcjJkejIiLCJzdWIiOiIzRXd0ZTdNMHlUTnpoR2Rmblc2Q3NOMXIyZHoyIiwiaWF0IjoxNzIyOTUyNzgzLCJleHAiOjE3MjI5NTYzODMsImVtYWlsIjoiYXBhcmFtYXNpdmFtQG9uLmxpZmUiLCJlbWFpbF92ZXJpZmllZCI6dHJ1ZSwiZmlyZWJhc2UiOnsiaWRlbnRpdGllcyI6eyJnb29nbGUuY29tIjpbIjExMjAzMTM5ODY4NjEzMTUwNjM2NSJdLCJlbWFpbCI6WyJhcGFyYW1hc2l2YW1Ab24ubGlmZSJdfSwic2lnbl9pbl9wcm92aWRlciI6Imdvb2dsZS5jb20ifX0.Nh9CYdLteDY-6ZRklhSujcayW91ydE9jwsD0FbfCmJloVzoBF0Pu0J1GS4P014f2b8txg3JcoYS7xNUvHU1XPXnFCEfyI9rTq3Mr_7Zars18xcyyZUfeY25H8xevupGVDCfJ75wNFvqCgX8M4PJxd42OrpRVxLzGwqGUAnVaRLjMDbv6c3q6VX_4W_ta8B0dVMncY6By9kqI9bvnOgKlSr7OaIxGfhohm5Q9ja5L1neqzOelcFsDS8lpPYNoqmzewMrBuUlDl2k_Qgt-jP1lR9NlWQM6DYbLTGznZFhGGIbdzCjrN4hIYokhW4f92f3P1BiPI5JnWXmb-P1SfloJEA",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"api_current_location\": {\n    \"latitude\": -37.8694795,\n    \"longitude\": 145.1486048\n  },\n  \"day\": \"2024-04-15T18:34:14.645\",\n  \"sentence\": \"THE Soup Place\",\n  \"metadata\": {\n    \"value\": \"Subway\",\n    \"serpapi_link\": \"string\",\n    \"subtext\": \"172 High St, Kangaroo Flat VIC 3555, Australia\",\n    \"type\": \"string\",\n    \"latitude\": 0,\n    \"longitude\": 0,\n    \"data_id\": \"string\",\n    \"reviews_serpapi_link\": \"string\",\n    \"photos_serpapi_link\": \"string\",\n    \"maps_serpapi_link\": \"https://serpapi.com/search.json?data=%214m5%213m4%211s0x6ad63f8e200b3fb3%3A0x54924a5241365ecb%218m2%213d-37.8694795%214d145.1486048&engine=google_maps&google_domain=google.com&hl=en&ll=%40-37.869437%2C+145.148419%2C16z&type=place\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{protocol}}://{{host}}{{port}}{{bff_context_path}}/chat/place",
+              "protocol": "{{protocol}}",
+              "host": [
+                "{{host}}{{port}}{{bff_context_path}}"
+              ],
+              "path": [
+                "chat",
+                "place"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "chat - test",
+          "id": "076e25cb-8823-49e9-a9ef-59b44d875a12",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJSUzI1NiIsImtpZCI6ImEyMzhkZDA0Y2JhYTU4MGIzMDRjODgxZTFjMDA4ZWMyOGZiYmFkZGMiLCJ0eXAiOiJKV1QifQ.eyJuYW1lIjoiQXJ1bmt1bWFyIFBhcmFtYXNpdmFtIiwicGljdHVyZSI6Imh0dHBzOi8vbGgzLmdvb2dsZXVzZXJjb250ZW50LmNvbS9hL0FDZzhvY0pwVDk3OUU1dkg3U2xId3ZuOWVnMjlGVnY0YWFPNktCalBBam9aWUlOdFhnPXM5Ni1jIiwiaXNzIjoiaHR0cHM6Ly9zZWN1cmV0b2tlbi5nb29nbGUuY29tL29ubGlmZS1hcHAtZGV2IiwiYXVkIjoib25saWZlLWFwcC1kZXYiLCJhdXRoX3RpbWUiOjE3MTQzODU1NDAsInVzZXJfaWQiOiJjT2htcmp2QmxQVmZqTFViUnJVYVNDSHhvdDUzIiwic3ViIjoiY09obXJqdkJsUFZmakxVYlJyVWFTQ0h4b3Q1MyIsImlhdCI6MTcxNDM4NTU0MCwiZXhwIjoxNzE0Mzg5MTQwLCJlbWFpbCI6ImFwYXJhbWFzaXZhbUBvbi5saWZlIiwiZW1haWxfdmVyaWZpZWQiOnRydWUsImZpcmViYXNlIjp7ImlkZW50aXRpZXMiOnsiZ29vZ2xlLmNvbSI6WyIxMTIwMzEzOTg2ODYxMzE1MDYzNjUiXSwiZW1haWwiOlsiYXBhcmFtYXNpdmFtQG9uLmxpZmUiXX0sInNpZ25faW5fcHJvdmlkZXIiOiJnb29nbGUuY29tIn19.yz1wL6OSFZqy5STEY1Au-uHfUWVYaNUjEXKqXGeU6QJEHGIpJCJlpPt9rS561UOkgoOn4pR8FFqKdSmCYXS8pZGLTz4CAU9nkFNvrn7Zo2kScu5sNaqihEnELNl9ZpRI--YeMVfab4pu4UYUqnYRsnlX8AAfTyXCbAxrQZjhdMkMjDC59_ZPao274HgCcGo7JAdo9N8jlcj40HRMadZ95gKKov5-K8uL-FUM-uhs1GdtqK98mFAQRFqWdxafqmVlZp--Rkx-ESFZXrDl2RmYrRASq1xJCOg8-ZjgpsCz58cmv7TDXYx_N3YEGrOLgEdRWZQtRjNR93DVimKQ7O7TSA",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"api_current_location\": {\n    \"latitude\": -37.810720,\n    \"longitude\": 144.970343\n  },\n  \"day\": \"2024-04-15T18:34:14.645\",\n  \"sentence\": \"I want to have dinner\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{protocol}}://{{host}}{{port}}{{bff_context_path}}/chat",
+              "protocol": "{{protocol}}",
+              "host": [
+                "{{host}}{{port}}{{bff_context_path}}"
+              ],
+              "path": [
+                "chat"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "chat - patch",
+          "id": "d7b86191-6ca8-4c5c-8f76-aae5f8a1380e",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJSUzI1NiIsImtpZCI6ImEyMzhkZDA0Y2JhYTU4MGIzMDRjODgxZTFjMDA4ZWMyOGZiYmFkZGMiLCJ0eXAiOiJKV1QifQ.eyJuYW1lIjoiQXJ1bmt1bWFyIFBhcmFtYXNpdmFtIiwicGljdHVyZSI6Imh0dHBzOi8vbGgzLmdvb2dsZXVzZXJjb250ZW50LmNvbS9hL0FDZzhvY0pwVDk3OUU1dkg3U2xId3ZuOWVnMjlGVnY0YWFPNktCalBBam9aWUlOdFhnPXM5Ni1jIiwiaXNzIjoiaHR0cHM6Ly9zZWN1cmV0b2tlbi5nb29nbGUuY29tL29ubGlmZS1hcHAtZGV2IiwiYXVkIjoib25saWZlLWFwcC1kZXYiLCJhdXRoX3RpbWUiOjE3MTQ0NTgzMDEsInVzZXJfaWQiOiJjT2htcmp2QmxQVmZqTFViUnJVYVNDSHhvdDUzIiwic3ViIjoiY09obXJqdkJsUFZmakxVYlJyVWFTQ0h4b3Q1MyIsImlhdCI6MTcxNDQ1ODMwMSwiZXhwIjoxNzE0NDYxOTAxLCJlbWFpbCI6ImFwYXJhbWFzaXZhbUBvbi5saWZlIiwiZW1haWxfdmVyaWZpZWQiOnRydWUsImZpcmViYXNlIjp7ImlkZW50aXRpZXMiOnsiZ29vZ2xlLmNvbSI6WyIxMTIwMzEzOTg2ODYxMzE1MDYzNjUiXSwiZW1haWwiOlsiYXBhcmFtYXNpdmFtQG9uLmxpZmUiXX0sInNpZ25faW5fcHJvdmlkZXIiOiJnb29nbGUuY29tIn19.SzYCum3rvu-1NS8Gui1WmOVDD7bpTJ1ry3knPBL_EXYULVDKd2FBKoj5jHTmltc1fBBpR0aqjrUWj-ap7YVxR2X-iVeBcbh0tFnkP255yUlf8zS3PH88EJmg5VmaDKg-bNBJGOSxfToOF9P_3BC3FFlIDKjrx5EExCXDDyIyoS5KmuW9LdMHX3VtyGZOhdHv197NvvPif2G3xRyBv9399JRbU_wzvoUHnxN7Wr48ihYywdk3_XnZnfQMx7XIHsQbs7139_R7-iOmMBk9sqgBAlevrlflb9ICuHZoMh8NFuQwOE0COysnMOPcxGgx4GUBNWWHi4BcgS5Z1CJSTqmOZA",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"api_current_location\": {\n    \"latitude\": -37.810720,\n    \"longitude\": 144.970343\n  },\n  \"day\": \"2024-03-13T10:34:14.645\",\n  \"question\": \"What type of cuisine are you in the mood for?\",\n  \"answers\": [\"Italian\"],\n  \"id\": \"30c85d34-d855-4ebc-8efb-3f5d4eb4b404\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{protocol}}://{{host}}{{port}}{{bff_context_path}}/chat",
+              "protocol": "{{protocol}}",
+              "host": [
+                "{{host}}{{port}}{{bff_context_path}}"
+              ],
+              "path": [
+                "chat"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "87776d10-3c84-4345-a52e-3468afeb9939"
+    },
+    {
+      "name": "Task",
+      "item": [
+        {
+          "name": "poi for tasks - local",
+          "id": "86643b8a-933a-4b14-b1c7-6c90b032f75c",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": \"string\",\n  \"api_current_location\": {\n    \"latitude\": -37.869437,\n    \"longitude\": 145.148419\n  },\n  \"day\": \"2024-02-15T04:42:14.645Z\",\n  \"todos\": [\n    \"find a lunch place\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{protocol}}://{{host}}:{{bff_port}}/task/point-of-interest",
+              "protocol": "{{protocol}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{bff_port}}",
+              "path": [
+                "task",
+                "point-of-interest"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "poi for tasks - test",
+          "id": "dfce27bc-ca38-4ff7-a110-e458fe8267f3",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"api_current_location\": {\n    \"latitude\": -37.810720,\n    \"longitude\": 144.970343\n  },\n  \"day\": \"2024-03-13T10:34:14.645\",\n  \"todos\": [\n    \"ice cream\",\n    \"groceries\",\n    \"vegetable\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{protocol}}://{{host}}{{bff_port}}/mobile-backend/task/point-of-interest",
+              "protocol": "{{protocol}}",
+              "host": [
+                "{{host}}{{bff_port}}"
+              ],
+              "path": [
+                "mobile-backend",
+                "task",
+                "point-of-interest"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "19b0f588-1add-4f8b-8167-4e473dd67568"
+    },
+    {
+      "name": "Assistant",
+      "item": [
+        {
+          "name": "assistant",
+          "id": "def7de7d-7a04-41ee-aba8-1fe876e56f3e",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJSUzI1NiIsImtpZCI6IjBjYmJiZDI2NjNhY2U4OTU4YTFhOTY4ZmZjNDQxN2U4MDEyYmVmYmUiLCJ0eXAiOiJKV1QifQ.eyJuYW1lIjoiQXJ1bmt1bWFyIFBhcmFtYXNpdmFtIiwicGljdHVyZSI6Imh0dHBzOi8vbGgzLmdvb2dsZXVzZXJjb250ZW50LmNvbS9hL0FDZzhvY0poR2FRQ0JLbjJrRERyb3dYb0piYjZDc2NSOFBXdXJZdHlNbE9RVzRPTDZvME5BalU9czk2LWMiLCJpc3MiOiJodHRwczovL3NlY3VyZXRva2VuLmdvb2dsZS5jb20vb25saWZlLWFwcC1kZXYiLCJhdWQiOiJvbmxpZmUtYXBwLWRldiIsImF1dGhfdGltZSI6MTczOTg3NTg2NywidXNlcl9pZCI6IjNFd3RlN00weVROemhHZGZuVzZDc04xcjJkejIiLCJzdWIiOiIzRXd0ZTdNMHlUTnpoR2Rmblc2Q3NOMXIyZHoyIiwiaWF0IjoxNzM5ODc1ODY3LCJleHAiOjE3Mzk4Nzk0NjcsImVtYWlsIjoiYXBhcmFtYXNpdmFtQG9uLmxpZmUiLCJlbWFpbF92ZXJpZmllZCI6dHJ1ZSwiZmlyZWJhc2UiOnsiaWRlbnRpdGllcyI6eyJnb29nbGUuY29tIjpbIjExMjAzMTM5ODY4NjEzMTUwNjM2NSJdLCJlbWFpbCI6WyJhcGFyYW1hc2l2YW1Ab24ubGlmZSJdfSwic2lnbl9pbl9wcm92aWRlciI6Imdvb2dsZS5jb20ifX0.ljxY-cBaYLIWa0MLhtPAB-PxWhd-85O0beeFvoAeoUoLI1Z4ZU6t1JtY73VyTCzti_P1uSwzN7yZ7CTi2XjvfILEop6kPMfFgVhgchqCKIt1mXC2EyDWUvcnoWt5Zw7Z_KH4GvCvUgv_sppp5XQ8NtA6t6u77LfPmOzVPRWhq-P06kOicrUhZTi-Ezn-vOm_jRMbUdFSlbJCW7T013O2Uua2vO9l9A1XV4gHS-SOOkjBox5RkCyAev1C3Gbe-D6OC6SqFcJqq4J_TRbViS3JBlnjiZVnuADO0CsdOfkuNqZpLxmOtRpEu7WqL9nKzwWKonaE1T8RDeF5uaraB62Pyw",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"query\": \"Direct me to heidelberg golf course\",\n    \"location\": {\"longitude\": 0.08612606775839249, \"latitude\": 51.48598451580348}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{protocol}}://{{host}}{{port}}{{bff_context_path}}/assistant",
+              "protocol": "{{protocol}}",
+              "host": [
+                "{{host}}{{port}}{{bff_context_path}}"
+              ],
+              "path": [
+                "assistant"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "assistant stream",
+          "id": "197c0471-c2fe-4857-bf87-8e214b0a3293",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJSUzI1NiIsImtpZCI6IjBjYmJiZDI2NjNhY2U4OTU4YTFhOTY4ZmZjNDQxN2U4MDEyYmVmYmUiLCJ0eXAiOiJKV1QifQ.eyJuYW1lIjoiQXJ1bmt1bWFyIFBhcmFtYXNpdmFtIiwicGljdHVyZSI6Imh0dHBzOi8vbGgzLmdvb2dsZXVzZXJjb250ZW50LmNvbS9hL0FDZzhvY0poR2FRQ0JLbjJrRERyb3dYb0piYjZDc2NSOFBXdXJZdHlNbE9RVzRPTDZvME5BalU9czk2LWMiLCJpc3MiOiJodHRwczovL3NlY3VyZXRva2VuLmdvb2dsZS5jb20vb25saWZlLWFwcC1kZXYiLCJhdWQiOiJvbmxpZmUtYXBwLWRldiIsImF1dGhfdGltZSI6MTczOTg3NTg2NywidXNlcl9pZCI6IjNFd3RlN00weVROemhHZGZuVzZDc04xcjJkejIiLCJzdWIiOiIzRXd0ZTdNMHlUTnpoR2Rmblc2Q3NOMXIyZHoyIiwiaWF0IjoxNzM5ODc1ODY3LCJleHAiOjE3Mzk4Nzk0NjcsImVtYWlsIjoiYXBhcmFtYXNpdmFtQG9uLmxpZmUiLCJlbWFpbF92ZXJpZmllZCI6dHJ1ZSwiZmlyZWJhc2UiOnsiaWRlbnRpdGllcyI6eyJnb29nbGUuY29tIjpbIjExMjAzMTM5ODY4NjEzMTUwNjM2NSJdLCJlbWFpbCI6WyJhcGFyYW1hc2l2YW1Ab24ubGlmZSJdfSwic2lnbl9pbl9wcm92aWRlciI6Imdvb2dsZS5jb20ifX0.ljxY-cBaYLIWa0MLhtPAB-PxWhd-85O0beeFvoAeoUoLI1Z4ZU6t1JtY73VyTCzti_P1uSwzN7yZ7CTi2XjvfILEop6kPMfFgVhgchqCKIt1mXC2EyDWUvcnoWt5Zw7Z_KH4GvCvUgv_sppp5XQ8NtA6t6u77LfPmOzVPRWhq-P06kOicrUhZTi-Ezn-vOm_jRMbUdFSlbJCW7T013O2Uua2vO9l9A1XV4gHS-SOOkjBox5RkCyAev1C3Gbe-D6OC6SqFcJqq4J_TRbViS3JBlnjiZVnuADO0CsdOfkuNqZpLxmOtRpEu7WqL9nKzwWKonaE1T8RDeF5uaraB62Pyw",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"query\": \"Direct me to heidelberg golf course\",\n    \"location\": {\"longitude\": 0.08612606775839249, \"latitude\": 51.48598451580348}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{protocol}}://{{host}}{{port}}{{bff_context_path}}/assistant",
+              "protocol": "{{protocol}}",
+              "host": [
+                "{{host}}{{port}}{{bff_context_path}}"
+              ],
+              "path": [
+                "assistant"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "assistant stream followup",
+          "id": "43c3be88-942b-4065-a6b5-4f5507b1fdf3",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJSUzI1NiIsImtpZCI6IjBjYmJiZDI2NjNhY2U4OTU4YTFhOTY4ZmZjNDQxN2U4MDEyYmVmYmUiLCJ0eXAiOiJKV1QifQ.eyJuYW1lIjoiQXJ1bmt1bWFyIFBhcmFtYXNpdmFtIiwicGljdHVyZSI6Imh0dHBzOi8vbGgzLmdvb2dsZXVzZXJjb250ZW50LmNvbS9hL0FDZzhvY0poR2FRQ0JLbjJrRERyb3dYb0piYjZDc2NSOFBXdXJZdHlNbE9RVzRPTDZvME5BalU9czk2LWMiLCJpc3MiOiJodHRwczovL3NlY3VyZXRva2VuLmdvb2dsZS5jb20vb25saWZlLWFwcC1kZXYiLCJhdWQiOiJvbmxpZmUtYXBwLWRldiIsImF1dGhfdGltZSI6MTczOTg3NTg2NywidXNlcl9pZCI6IjNFd3RlN00weVROemhHZGZuVzZDc04xcjJkejIiLCJzdWIiOiIzRXd0ZTdNMHlUTnpoR2Rmblc2Q3NOMXIyZHoyIiwiaWF0IjoxNzM5ODc1ODY3LCJleHAiOjE3Mzk4Nzk0NjcsImVtYWlsIjoiYXBhcmFtYXNpdmFtQG9uLmxpZmUiLCJlbWFpbF92ZXJpZmllZCI6dHJ1ZSwiZmlyZWJhc2UiOnsiaWRlbnRpdGllcyI6eyJnb29nbGUuY29tIjpbIjExMjAzMTM5ODY4NjEzMTUwNjM2NSJdLCJlbWFpbCI6WyJhcGFyYW1hc2l2YW1Ab24ubGlmZSJdfSwic2lnbl9pbl9wcm92aWRlciI6Imdvb2dsZS5jb20ifX0.ljxY-cBaYLIWa0MLhtPAB-PxWhd-85O0beeFvoAeoUoLI1Z4ZU6t1JtY73VyTCzti_P1uSwzN7yZ7CTi2XjvfILEop6kPMfFgVhgchqCKIt1mXC2EyDWUvcnoWt5Zw7Z_KH4GvCvUgv_sppp5XQ8NtA6t6u77LfPmOzVPRWhq-P06kOicrUhZTi-Ezn-vOm_jRMbUdFSlbJCW7T013O2Uua2vO9l9A1XV4gHS-SOOkjBox5RkCyAev1C3Gbe-D6OC6SqFcJqq4J_TRbViS3JBlnjiZVnuADO0CsdOfkuNqZpLxmOtRpEu7WqL9nKzwWKonaE1T8RDeF5uaraB62Pyw",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"query\": \"Direct me to heidelberg golf course\",\n    \"location\": {\"longitude\": 0.08612606775839249, \"latitude\": 51.48598451580348}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{protocol}}://{{host}}{{port}}{{bff_context_path}}/assistant/c3487557-6749-462e-b962-3515b6832872",
+              "protocol": "{{protocol}}",
+              "host": [
+                "{{host}}{{port}}{{bff_context_path}}"
+              ],
+              "path": [
+                "assistant",
+                "c3487557-6749-462e-b962-3515b6832872"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "assistant followup",
+          "id": "b4ee8ec1-826a-4335-908d-e8f5265faca2",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJSUzI1NiIsImtpZCI6IjBjYmJiZDI2NjNhY2U4OTU4YTFhOTY4ZmZjNDQxN2U4MDEyYmVmYmUiLCJ0eXAiOiJKV1QifQ.eyJuYW1lIjoiQXJ1bmt1bWFyIFBhcmFtYXNpdmFtIiwicGljdHVyZSI6Imh0dHBzOi8vbGgzLmdvb2dsZXVzZXJjb250ZW50LmNvbS9hL0FDZzhvY0poR2FRQ0JLbjJrRERyb3dYb0piYjZDc2NSOFBXdXJZdHlNbE9RVzRPTDZvME5BalU9czk2LWMiLCJpc3MiOiJodHRwczovL3NlY3VyZXRva2VuLmdvb2dsZS5jb20vb25saWZlLWFwcC1kZXYiLCJhdWQiOiJvbmxpZmUtYXBwLWRldiIsImF1dGhfdGltZSI6MTczOTg3NTg2NywidXNlcl9pZCI6IjNFd3RlN00weVROemhHZGZuVzZDc04xcjJkejIiLCJzdWIiOiIzRXd0ZTdNMHlUTnpoR2Rmblc2Q3NOMXIyZHoyIiwiaWF0IjoxNzM5ODc1ODY3LCJleHAiOjE3Mzk4Nzk0NjcsImVtYWlsIjoiYXBhcmFtYXNpdmFtQG9uLmxpZmUiLCJlbWFpbF92ZXJpZmllZCI6dHJ1ZSwiZmlyZWJhc2UiOnsiaWRlbnRpdGllcyI6eyJnb29nbGUuY29tIjpbIjExMjAzMTM5ODY4NjEzMTUwNjM2NSJdLCJlbWFpbCI6WyJhcGFyYW1hc2l2YW1Ab24ubGlmZSJdfSwic2lnbl9pbl9wcm92aWRlciI6Imdvb2dsZS5jb20ifX0.ljxY-cBaYLIWa0MLhtPAB-PxWhd-85O0beeFvoAeoUoLI1Z4ZU6t1JtY73VyTCzti_P1uSwzN7yZ7CTi2XjvfILEop6kPMfFgVhgchqCKIt1mXC2EyDWUvcnoWt5Zw7Z_KH4GvCvUgv_sppp5XQ8NtA6t6u77LfPmOzVPRWhq-P06kOicrUhZTi-Ezn-vOm_jRMbUdFSlbJCW7T013O2Uua2vO9l9A1XV4gHS-SOOkjBox5RkCyAev1C3Gbe-D6OC6SqFcJqq4J_TRbViS3JBlnjiZVnuADO0CsdOfkuNqZpLxmOtRpEu7WqL9nKzwWKonaE1T8RDeF5uaraB62Pyw",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"query\": \"Direct me to heidelberg golf course\",\n    \"location\": {\"longitude\": 0.08612606775839249, \"latitude\": 51.48598451580348}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{protocol}}://{{host}}{{port}}{{bff_context_path}}/assistant",
+              "protocol": "{{protocol}}",
+              "host": [
+                "{{host}}{{port}}{{bff_context_path}}"
+              ],
+              "path": [
+                "assistant"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "assistant recent history",
+          "id": "8e9621b2-086c-4c73-8ea4-f262a181c1d0",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJSUzI1NiIsImtpZCI6IjBjYmJiZDI2NjNhY2U4OTU4YTFhOTY4ZmZjNDQxN2U4MDEyYmVmYmUiLCJ0eXAiOiJKV1QifQ.eyJuYW1lIjoiQXJ1bmt1bWFyIFBhcmFtYXNpdmFtIiwicGljdHVyZSI6Imh0dHBzOi8vbGgzLmdvb2dsZXVzZXJjb250ZW50LmNvbS9hL0FDZzhvY0poR2FRQ0JLbjJrRERyb3dYb0piYjZDc2NSOFBXdXJZdHlNbE9RVzRPTDZvME5BalU9czk2LWMiLCJpc3MiOiJodHRwczovL3NlY3VyZXRva2VuLmdvb2dsZS5jb20vb25saWZlLWFwcC1kZXYiLCJhdWQiOiJvbmxpZmUtYXBwLWRldiIsImF1dGhfdGltZSI6MTczOTg3NTg2NywidXNlcl9pZCI6IjNFd3RlN00weVROemhHZGZuVzZDc04xcjJkejIiLCJzdWIiOiIzRXd0ZTdNMHlUTnpoR2Rmblc2Q3NOMXIyZHoyIiwiaWF0IjoxNzM5ODc1ODY3LCJleHAiOjE3Mzk4Nzk0NjcsImVtYWlsIjoiYXBhcmFtYXNpdmFtQG9uLmxpZmUiLCJlbWFpbF92ZXJpZmllZCI6dHJ1ZSwiZmlyZWJhc2UiOnsiaWRlbnRpdGllcyI6eyJnb29nbGUuY29tIjpbIjExMjAzMTM5ODY4NjEzMTUwNjM2NSJdLCJlbWFpbCI6WyJhcGFyYW1hc2l2YW1Ab24ubGlmZSJdfSwic2lnbl9pbl9wcm92aWRlciI6Imdvb2dsZS5jb20ifX0.ljxY-cBaYLIWa0MLhtPAB-PxWhd-85O0beeFvoAeoUoLI1Z4ZU6t1JtY73VyTCzti_P1uSwzN7yZ7CTi2XjvfILEop6kPMfFgVhgchqCKIt1mXC2EyDWUvcnoWt5Zw7Z_KH4GvCvUgv_sppp5XQ8NtA6t6u77LfPmOzVPRWhq-P06kOicrUhZTi-Ezn-vOm_jRMbUdFSlbJCW7T013O2Uua2vO9l9A1XV4gHS-SOOkjBox5RkCyAev1C3Gbe-D6OC6SqFcJqq4J_TRbViS3JBlnjiZVnuADO0CsdOfkuNqZpLxmOtRpEu7WqL9nKzwWKonaE1T8RDeF5uaraB62Pyw",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"query\": \"Direct me to heidelberg golf course\",\n    \"location\": {\"longitude\": 0.08612606775839249, \"latitude\": 51.48598451580348}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{protocol}}://{{host}}{{port}}{{bff_context_path}}/assistant",
+              "protocol": "{{protocol}}",
+              "host": [
+                "{{host}}{{port}}{{bff_context_path}}"
+              ],
+              "path": [
+                "assistant"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "assistant thread history",
+          "id": "66747b2c-939e-4310-9c98-4417b0af89ee",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJSUzI1NiIsImtpZCI6IjBjYmJiZDI2NjNhY2U4OTU4YTFhOTY4ZmZjNDQxN2U4MDEyYmVmYmUiLCJ0eXAiOiJKV1QifQ.eyJuYW1lIjoiQXJ1bmt1bWFyIFBhcmFtYXNpdmFtIiwicGljdHVyZSI6Imh0dHBzOi8vbGgzLmdvb2dsZXVzZXJjb250ZW50LmNvbS9hL0FDZzhvY0poR2FRQ0JLbjJrRERyb3dYb0piYjZDc2NSOFBXdXJZdHlNbE9RVzRPTDZvME5BalU9czk2LWMiLCJpc3MiOiJodHRwczovL3NlY3VyZXRva2VuLmdvb2dsZS5jb20vb25saWZlLWFwcC1kZXYiLCJhdWQiOiJvbmxpZmUtYXBwLWRldiIsImF1dGhfdGltZSI6MTczOTg3NTg2NywidXNlcl9pZCI6IjNFd3RlN00weVROemhHZGZuVzZDc04xcjJkejIiLCJzdWIiOiIzRXd0ZTdNMHlUTnpoR2Rmblc2Q3NOMXIyZHoyIiwiaWF0IjoxNzM5ODc1ODY3LCJleHAiOjE3Mzk4Nzk0NjcsImVtYWlsIjoiYXBhcmFtYXNpdmFtQG9uLmxpZmUiLCJlbWFpbF92ZXJpZmllZCI6dHJ1ZSwiZmlyZWJhc2UiOnsiaWRlbnRpdGllcyI6eyJnb29nbGUuY29tIjpbIjExMjAzMTM5ODY4NjEzMTUwNjM2NSJdLCJlbWFpbCI6WyJhcGFyYW1hc2l2YW1Ab24ubGlmZSJdfSwic2lnbl9pbl9wcm92aWRlciI6Imdvb2dsZS5jb20ifX0.ljxY-cBaYLIWa0MLhtPAB-PxWhd-85O0beeFvoAeoUoLI1Z4ZU6t1JtY73VyTCzti_P1uSwzN7yZ7CTi2XjvfILEop6kPMfFgVhgchqCKIt1mXC2EyDWUvcnoWt5Zw7Z_KH4GvCvUgv_sppp5XQ8NtA6t6u77LfPmOzVPRWhq-P06kOicrUhZTi-Ezn-vOm_jRMbUdFSlbJCW7T013O2Uua2vO9l9A1XV4gHS-SOOkjBox5RkCyAev1C3Gbe-D6OC6SqFcJqq4J_TRbViS3JBlnjiZVnuADO0CsdOfkuNqZpLxmOtRpEu7WqL9nKzwWKonaE1T8RDeF5uaraB62Pyw",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"query\": \"Direct me to heidelberg golf course\",\n    \"location\": {\"longitude\": 0.08612606775839249, \"latitude\": 51.48598451580348}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{protocol}}://{{host}}{{port}}{{bff_context_path}}/assistant/a119def2-2d68-4963-9a31-c312233da6b7",
+              "protocol": "{{protocol}}",
+              "host": [
+                "{{host}}{{port}}{{bff_context_path}}"
+              ],
+              "path": [
+                "assistant",
+                "a119def2-2d68-4963-9a31-c312233da6b7"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "metadata",
+          "id": "08f54377-3f58-4136-a63d-7ed522641635",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJSUzI1NiIsImtpZCI6IjBjYmJiZDI2NjNhY2U4OTU4YTFhOTY4ZmZjNDQxN2U4MDEyYmVmYmUiLCJ0eXAiOiJKV1QifQ.eyJuYW1lIjoiQXJ1bmt1bWFyIFBhcmFtYXNpdmFtIiwicGljdHVyZSI6Imh0dHBzOi8vbGgzLmdvb2dsZXVzZXJjb250ZW50LmNvbS9hL0FDZzhvY0poR2FRQ0JLbjJrRERyb3dYb0piYjZDc2NSOFBXdXJZdHlNbE9RVzRPTDZvME5BalU9czk2LWMiLCJpc3MiOiJodHRwczovL3NlY3VyZXRva2VuLmdvb2dsZS5jb20vb25saWZlLWFwcC1kZXYiLCJhdWQiOiJvbmxpZmUtYXBwLWRldiIsImF1dGhfdGltZSI6MTczOTg3NTg2NywidXNlcl9pZCI6IjNFd3RlN00weVROemhHZGZuVzZDc04xcjJkejIiLCJzdWIiOiIzRXd0ZTdNMHlUTnpoR2Rmblc2Q3NOMXIyZHoyIiwiaWF0IjoxNzM5ODc1ODY3LCJleHAiOjE3Mzk4Nzk0NjcsImVtYWlsIjoiYXBhcmFtYXNpdmFtQG9uLmxpZmUiLCJlbWFpbF92ZXJpZmllZCI6dHJ1ZSwiZmlyZWJhc2UiOnsiaWRlbnRpdGllcyI6eyJnb29nbGUuY29tIjpbIjExMjAzMTM5ODY4NjEzMTUwNjM2NSJdLCJlbWFpbCI6WyJhcGFyYW1hc2l2YW1Ab24ubGlmZSJdfSwic2lnbl9pbl9wcm92aWRlciI6Imdvb2dsZS5jb20ifX0.ljxY-cBaYLIWa0MLhtPAB-PxWhd-85O0beeFvoAeoUoLI1Z4ZU6t1JtY73VyTCzti_P1uSwzN7yZ7CTi2XjvfILEop6kPMfFgVhgchqCKIt1mXC2EyDWUvcnoWt5Zw7Z_KH4GvCvUgv_sppp5XQ8NtA6t6u77LfPmOzVPRWhq-P06kOicrUhZTi-Ezn-vOm_jRMbUdFSlbJCW7T013O2Uua2vO9l9A1XV4gHS-SOOkjBox5RkCyAev1C3Gbe-D6OC6SqFcJqq4J_TRbViS3JBlnjiZVnuADO0CsdOfkuNqZpLxmOtRpEu7WqL9nKzwWKonaE1T8RDeF5uaraB62Pyw",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"query\": \"Direct me to heidelberg golf course\",\n    \"location\": {\"longitude\": 0.08612606775839249, \"latitude\": 51.48598451580348}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{protocol}}://{{host}}{{port}}{{bff_context_path}}/assistant",
+              "protocol": "{{protocol}}",
+              "host": [
+                "{{host}}{{port}}{{bff_context_path}}"
+              ],
+              "path": [
+                "assistant"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "assistant retrieve place",
+          "id": "a34cb8b2-d85e-4fc3-bb2c-2ea734573e94",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"query\": \"wheres good for car wash around here\",\n    \"location\": {\"longitude\": 145.148483, \"latitude\": -37.86942762213153}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{protocol}}://{{host}}{{port}}{{bff_context_path}}/assistant",
+              "protocol": "{{protocol}}",
+              "host": [
+                "{{host}}{{port}}{{bff_context_path}}"
+              ],
+              "path": [
+                "assistant"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "assistant follow up",
+          "id": "48547cc5-b62d-412b-ba3c-0a161ec054f5",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJSUzI1NiIsImtpZCI6ImI4Y2FjOTViNGE1YWNkZTBiOTY1NzJkZWU4YzhjOTVlZWU0OGNjY2QiLCJ0eXAiOiJKV1QifQ.eyJuYW1lIjoiQXJ1bmt1bWFyIFBhcmFtYXNpdmFtIiwicGljdHVyZSI6Imh0dHBzOi8vbGgzLmdvb2dsZXVzZXJjb250ZW50LmNvbS9hL0FDZzhvY0poR2FRQ0JLbjJrRERyb3dYb0piYjZDc2NSOFBXdXJZdHlNbE9RVzRPTDZvME5BalU9czk2LWMiLCJpc3MiOiJodHRwczovL3NlY3VyZXRva2VuLmdvb2dsZS5jb20vb25saWZlLWFwcC1kZXYiLCJhdWQiOiJvbmxpZmUtYXBwLWRldiIsImF1dGhfdGltZSI6MTczMTMwNjMyNSwidXNlcl9pZCI6IjNFd3RlN00weVROemhHZGZuVzZDc04xcjJkejIiLCJzdWIiOiIzRXd0ZTdNMHlUTnpoR2Rmblc2Q3NOMXIyZHoyIiwiaWF0IjoxNzMxMzA2MzI1LCJleHAiOjE3MzEzMDk5MjUsImVtYWlsIjoiYXBhcmFtYXNpdmFtQG9uLmxpZmUiLCJlbWFpbF92ZXJpZmllZCI6dHJ1ZSwiZmlyZWJhc2UiOnsiaWRlbnRpdGllcyI6eyJnb29nbGUuY29tIjpbIjExMjAzMTM5ODY4NjEzMTUwNjM2NSJdLCJlbWFpbCI6WyJhcGFyYW1hc2l2YW1Ab24ubGlmZSJdfSwic2lnbl9pbl9wcm92aWRlciI6Imdvb2dsZS5jb20ifX0.P1PEMdDl3fmPqwfgMXyEUZlIhAFdR8QIBrOmkat_qhSVmxk09T8e9H8jBdFPHEsgKtg0hlheiLXo2pmCu8_dz5_tpulV-i7_FYzX5LV6sQVIaao_1tePLs8B706D811NF-i-2jHwmUcSpsweoNRn5gAeh6iTXOaIUyr6XVAmn05XiDVO2MgUzzDbbZ8-6-tGRGsLJ0tPMy1oVJw19Rx-WmSnCXUhyxsyLL7R6Q5wVdCJmduktVwU-K_WtxfQgc97Six5qn-PZn9LRUjmXDUI90pCpPIscfCQbFUS42VjDmXCrpBVwqHGKCvP6o-yjnv_3CC7bLtN1oIhPrvySb-uKw",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"query\": \"find phone charger\",\n    \"location\": {\"longitude\": 145.148483, \"latitude\": -37.86942762213153}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{protocol}}://{{host}}{{port}}{{bff_context_path}}/assistant/b75952f6-2f9d-4284-bf41-48ba8f8635a6",
+              "protocol": "{{protocol}}",
+              "host": [
+                "{{host}}{{port}}{{bff_context_path}}"
+              ],
+              "path": [
+                "assistant",
+                "b75952f6-2f9d-4284-bf41-48ba8f8635a6"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get places for suggestions",
+          "id": "1ffe7de7-7a4c-404c-ac3e-ff642c2d671e",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJSUzI1NiIsImtpZCI6ImI4Y2FjOTViNGE1YWNkZTBiOTY1NzJkZWU4YzhjOTVlZWU0OGNjY2QiLCJ0eXAiOiJKV1QifQ.eyJuYW1lIjoiQXJ1bmt1bWFyIFBhcmFtYXNpdmFtIiwicGljdHVyZSI6Imh0dHBzOi8vbGgzLmdvb2dsZXVzZXJjb250ZW50LmNvbS9hL0FDZzhvY0poR2FRQ0JLbjJrRERyb3dYb0piYjZDc2NSOFBXdXJZdHlNbE9RVzRPTDZvME5BalU9czk2LWMiLCJpc3MiOiJodHRwczovL3NlY3VyZXRva2VuLmdvb2dsZS5jb20vb25saWZlLWFwcC1kZXYiLCJhdWQiOiJvbmxpZmUtYXBwLWRldiIsImF1dGhfdGltZSI6MTczMTMwNjMyNSwidXNlcl9pZCI6IjNFd3RlN00weVROemhHZGZuVzZDc04xcjJkejIiLCJzdWIiOiIzRXd0ZTdNMHlUTnpoR2Rmblc2Q3NOMXIyZHoyIiwiaWF0IjoxNzMxMzA2MzI1LCJleHAiOjE3MzEzMDk5MjUsImVtYWlsIjoiYXBhcmFtYXNpdmFtQG9uLmxpZmUiLCJlbWFpbF92ZXJpZmllZCI6dHJ1ZSwiZmlyZWJhc2UiOnsiaWRlbnRpdGllcyI6eyJnb29nbGUuY29tIjpbIjExMjAzMTM5ODY4NjEzMTUwNjM2NSJdLCJlbWFpbCI6WyJhcGFyYW1hc2l2YW1Ab24ubGlmZSJdfSwic2lnbl9pbl9wcm92aWRlciI6Imdvb2dsZS5jb20ifX0.P1PEMdDl3fmPqwfgMXyEUZlIhAFdR8QIBrOmkat_qhSVmxk09T8e9H8jBdFPHEsgKtg0hlheiLXo2pmCu8_dz5_tpulV-i7_FYzX5LV6sQVIaao_1tePLs8B706D811NF-i-2jHwmUcSpsweoNRn5gAeh6iTXOaIUyr6XVAmn05XiDVO2MgUzzDbbZ8-6-tGRGsLJ0tPMy1oVJw19Rx-WmSnCXUhyxsyLL7R6Q5wVdCJmduktVwU-K_WtxfQgc97Six5qn-PZn9LRUjmXDUI90pCpPIscfCQbFUS42VjDmXCrpBVwqHGKCvP6o-yjnv_3CC7bLtN1oIhPrvySb-uKw",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"query\": \"find phone charger\",\n    \"location\": {\"longitude\": 145.148483, \"latitude\": -37.86942762213153}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{protocol}}://{{host}}{{port}}{{bff_context_path}}/assistant/b75952f6-2f9d-4284-bf41-48ba8f8635a6",
+              "protocol": "{{protocol}}",
+              "host": [
+                "{{host}}{{port}}{{bff_context_path}}"
+              ],
+              "path": [
+                "assistant",
+                "b75952f6-2f9d-4284-bf41-48ba8f8635a6"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "metadata",
+          "id": "5ef91e2e-b103-4b6f-a8b9-d5d5994945df",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJSUzI1NiIsImtpZCI6IjMwYjIyMWFiNjU2MTdiY2Y4N2VlMGY4NDYyZjc0ZTM2NTIyY2EyZTQiLCJ0eXAiOiJKV1QifQ.eyJuYW1lIjoiU3VteWF0IE5vZXB3aW50IiwicGljdHVyZSI6Imh0dHBzOi8vbGgzLmdvb2dsZXVzZXJjb250ZW50LmNvbS9hL0FDZzhvY0xLYzNPQzJtNlNqZ3dBSzkxYUVxei1DR3RtSlVXRkFIVVp0amtzSFVvQUZkUVpCVHJvPXM5Ni1jIiwiaXNzIjoiaHR0cHM6Ly9zZWN1cmV0b2tlbi5nb29nbGUuY29tL29ubGlmZS1hcHAtZGV2IiwiYXVkIjoib25saWZlLWFwcC1kZXYiLCJhdXRoX3RpbWUiOjE3NDI3ODE4MjQsInVzZXJfaWQiOiJ6VlZMelFhMlRuUjBnY2xrSVRDSDNVcXJyNWgyIiwic3ViIjoielZWTHpRYTJUblIwZ2Nsa0lUQ0gzVXFycjVoMiIsImlhdCI6MTc0Mjc4MTgyNCwiZXhwIjoxNzQyNzg1NDI0LCJlbWFpbCI6Im1pc3Muc3VteWF0bm9lcHdpbnRAZ21haWwuY29tIiwiZW1haWxfdmVyaWZpZWQiOnRydWUsImZpcmViYXNlIjp7ImlkZW50aXRpZXMiOnsiZ29vZ2xlLmNvbSI6WyIxMTYzNjU5MzA3NDM3NTgzMTQ3NjEiXSwiZW1haWwiOlsibWlzcy5zdW15YXRub2Vwd2ludEBnbWFpbC5jb20iXX0sInNpZ25faW5fcHJvdmlkZXIiOiJnb29nbGUuY29tIn19.GGQmmIc4thoSyPqq9Jo41zpANSbLk2PJ7F1d9sceEAsMNQwWkQpgB8MXUnS1Tf33xPFnUnBxPDT4ex6X-3bK7VHS0GebqtAwb0v5pzPH4LPanQtICWzVqdRXcGoh0lFnb0COtDKhI7Oe0hQCwcr3-m31VXLr63DUNKVqbkz_Zqi9TMPI9oHiVN92mFDUQsGyGP_YZD3StGqUBjK2NsAvEfD8QpV8cR2Cjg8gRaOz_ZbEkUcJ5I3QGxe-15MdaOFb0EWasj-SeBVZ0-8lhdvMtIswPGUEHRRIK0EP2i6p0U88Haa2f5uZabHuPQLa8qIqoYgedidmrTVxhkDsijP2PQ",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{protocol}}://{{host}}{{port}}{{bff_context_path}}/assistant/metadata/category-mapping",
+              "protocol": "{{protocol}}",
+              "host": [
+                "{{host}}{{port}}{{bff_context_path}}"
+              ],
+              "path": [
+                "assistant",
+                "metadata",
+                "category-mapping"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "fda33074-65f3-41a4-abf7-44ad32f3206f"
+    },
+    {
+      "name": "User-Settings",
+      "item": [
+        {
+          "name": "smart-alert generate",
+          "id": "00a90672-d41d-477b-9bb3-b0e446069af6",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzY29wZSI6Im9ubGlmZS1pbnRlcm5hbC1hcHBsaWNhdGlvbiIsImlhdCI6MTc0OTY5MDY4OSwiZXhwIjoxNzQ5Njk0Mjg5LCJhdWQiOiJvbmxpZmUtYXBwLWRldiIsImlzcyI6Im9uLmxpZmUiLCJzdWIiOiJvbi5saWZlLmJmZiJ9.OAZOIp7nToZmhyKpGrdYYbBMOBIMfHbWL5FZBnhgxyQ",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{protocol}}://{{host}}{{port}}/smart-alert/mode",
+              "protocol": "{{protocol}}",
+              "host": [
+                "{{host}}{{port}}"
+              ],
+              "path": [
+                "smart-alert",
+                "mode"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "samrt-alert setting for a user Copy 2",
+          "id": "1d66d621-819f-4547-bef1-248e57ebb21b",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzY29wZSI6Im9ubGlmZS1pbnRlcm5hbC1hcHBsaWNhdGlvbiIsImlhdCI6MTc0OTY5MDY4OSwiZXhwIjoxNzQ5Njk0Mjg5LCJhdWQiOiJvbmxpZmUtYXBwLWRldiIsImlzcyI6Im9uLmxpZmUiLCJzdWIiOiJvbi5saWZlLmJmZiJ9.OAZOIp7nToZmhyKpGrdYYbBMOBIMfHbWL5FZBnhgxyQ",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{protocol}}://{{host}}{{port}}/smart-alert/mode",
+              "protocol": "{{protocol}}",
+              "host": [
+                "{{host}}{{port}}"
+              ],
+              "path": [
+                "smart-alert",
+                "mode"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "cf5e0f0a-138e-4d61-aa7e-55986e82154d"
+    },
+    {
+      "name": "Identity",
+      "id": "af804939-aedf-4e87-b4fd-11fb5dedcdd5",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"api_current_location\": {\n    \"latitude\": -37.810720,\n    \"longitude\": 144.970343\n  },\n  \"day\": \"2024-04-15T18:34:14.645\",\n  \"sentence\": \"I want to have dinner\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{protocol}}://{{host}}{{bff_port}}{{bff_context_path}}/identity/calendar/authorization-url/",
+          "protocol": "{{protocol}}",
+          "host": [
+            "{{host}}{{bff_port}}{{bff_context_path}}"
+          ],
+          "path": [
+            "identity",
+            "calendar",
+            "authorization-url",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "dwell",
+      "id": "96187da8-6311-4e0f-9fcc-86f76a4ae883",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJSUzI1NiIsImtpZCI6ImRjNjI2MmYzZTk3NzIzOWMwMDUzY2ViODY0Yjc3NDBmZjMxZmNkY2MiLCJ0eXAiOiJKV1QifQ.eyJuYW1lIjoiQXJ1bmt1bWFyIFBhcmFtYXNpdmFtIiwicGljdHVyZSI6Imh0dHBzOi8vbGgzLmdvb2dsZXVzZXJjb250ZW50LmNvbS9hL0FDZzhvY0poR2FRQ0JLbjJrRERyb3dYb0piYjZDc2NSOFBXdXJZdHlNbE9RVzRPTDZvME5BalU9czk2LWMiLCJpc3MiOiJodHRwczovL3NlY3VyZXRva2VuLmdvb2dsZS5jb20vb25saWZlLWFwcC10ZXN0IiwiYXVkIjoib25saWZlLWFwcC10ZXN0IiwiYXV0aF90aW1lIjoxNzQxMDYyNTQ2LCJ1c2VyX2lkIjoiNmZEUnpjS3V4SFpleTd4a2NJelROcUFqa3dSMiIsInN1YiI6IjZmRFJ6Y0t1eEhaZXk3eGtjSXpUTnFBamt3UjIiLCJpYXQiOjE3NDEwNjI1NDYsImV4cCI6MTc0MTA2NjE0NiwiZW1haWwiOiJhcGFyYW1hc2l2YW1Ab24ubGlmZSIsImVtYWlsX3ZlcmlmaWVkIjp0cnVlLCJmaXJlYmFzZSI6eyJpZGVudGl0aWVzIjp7Imdvb2dsZS5jb20iOlsiMTEyMDMxMzk4Njg2MTMxNTA2MzY1Il0sImVtYWlsIjpbImFwYXJhbWFzaXZhbUBvbi5saWZlIl19LCJzaWduX2luX3Byb3ZpZGVyIjoiZ29vZ2xlLmNvbSJ9fQ.VAtZtMQnN4cOl5CBP-r9tG3uD-A_SAtcoAD0EdBWVvhbYtivpLZcEt5HrvB0UbRzzOXZ2OMK6S7NTrHBRHEnGO7HD_ICgjnZNrhex8PzvQVB-oCQn2UooKbvFE3m-jtH6EYUQ_hvWLCkXymjx-rfDK4rSYLXPqF339LbZaovOXTTqTYXxVwU-Qu0O7AA22ZhJ8SqWqFfTsrEvnAorPD9J0KpoFRXeef8C6Mds0Ve-ZBd8kBWCC2Vzgibl9XBe0Me7Be02h4g6ZybWy4Nem5akhkjQleW0NMJE8bPsSTZuDWYmcITd2y6bVaYjrY9Ck7EgdOcEV6Xch_cv36_hw5HOQ",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{protocol}}://{{host}}{{port}}{{bff_context_path}}/user-dwell?from_date=2025-02-01&to_date=2025-02-07",
+          "protocol": "{{protocol}}",
+          "host": [
+            "{{host}}{{port}}{{bff_context_path}}"
+          ],
+          "path": [
+            "user-dwell"
+          ],
+          "query": [
+            {
+              "key": "from_date",
+              "value": "2025-02-01"
+            },
+            {
+              "key": "to_date",
+              "value": "2025-02-07"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "dwell Copy",
+      "id": "26471697-782b-45e3-ae2a-9484b3dbc410",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJSUzI1NiIsImtpZCI6ImRjNjI2MmYzZTk3NzIzOWMwMDUzY2ViODY0Yjc3NDBmZjMxZmNkY2MiLCJ0eXAiOiJKV1QifQ.eyJuYW1lIjoiQXJ1bmt1bWFyIFBhcmFtYXNpdmFtIiwicGljdHVyZSI6Imh0dHBzOi8vbGgzLmdvb2dsZXVzZXJjb250ZW50LmNvbS9hL0FDZzhvY0poR2FRQ0JLbjJrRERyb3dYb0piYjZDc2NSOFBXdXJZdHlNbE9RVzRPTDZvME5BalU9czk2LWMiLCJyZXZlbnVlQ2F0RW50aXRsZW1lbnRzIjpbIlBybyJdLCJpc3MiOiJodHRwczovL3NlY3VyZXRva2VuLmdvb2dsZS5jb20vb25saWZlLWFwcC1wcm9kIiwiYXVkIjoib25saWZlLWFwcC1wcm9kIiwiYXV0aF90aW1lIjoxNzQxMDYxNzUyLCJ1c2VyX2lkIjoiOXVQMDV1WDZqZGJpaWtpUU9aWGI5cGt1eVM1MiIsInN1YiI6Ijl1UDA1dVg2amRiaWlraVFPWlhiOXBrdXlTNTIiLCJpYXQiOjE3NDEwNjE3NTIsImV4cCI6MTc0MTA2NTM1MiwiZW1haWwiOiJhcGFyYW1hc2l2YW1Ab24ubGlmZSIsImVtYWlsX3ZlcmlmaWVkIjp0cnVlLCJmaXJlYmFzZSI6eyJpZGVudGl0aWVzIjp7Imdvb2dsZS5jb20iOlsiMTEyMDMxMzk4Njg2MTMxNTA2MzY1Il0sImVtYWlsIjpbImFwYXJhbWFzaXZhbUBvbi5saWZlIl19LCJzaWduX2luX3Byb3ZpZGVyIjoiZ29vZ2xlLmNvbSJ9fQ.YJOUJR97ltGqvNsgU1UDrRlNvHbOKvYUzu-h1dEHamIFL3JMS-SJovvlt53el63t8QO5hm1WQFngxJpqsvG4nBYflOHtXcpxmDyQihYrhGNk78hQbd1MpRZpcmm3xCBpSuc2MPO4uBteVgU7i0skRA-a6djjR9Y2VjmWt2PT3mNL0q--TZk6e0lfqvZ9q6k3LyJpu_aswgdLbjM7r89pYqCkDcdgS0BTT4_IWGvYEGKJiZn8hkHI2f3WCuLvraO4HOs0KgZqlV1gs40bb_Ec-fjfQzxqdpilBCtrznOwgY3J2-4dIoOCESZJH1-agkyeTJoJIFrfV66AD5EiKZa9XQ",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{protocol}}://{{host}}{{port}}{{bff_context_path}}/dwell?from_date=2024-11-01&to_date=2025-02-07",
+          "protocol": "{{protocol}}",
+          "host": [
+            "{{host}}{{port}}{{bff_context_path}}"
+          ],
+          "path": [
+            "dwell"
+          ],
+          "query": [
+            {
+              "key": "from_date",
+              "value": "2024-11-01"
+            },
+            {
+              "key": "to_date",
+              "value": "2025-02-07"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete",
+      "id": "a09257bc-57a7-442e-878d-f1b31a2bb19a",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJSUzI1NiIsImtpZCI6IjcxOGY0ZGY5MmFkMTc1ZjZhMDMwN2FiNjVkOGY2N2YwNTRmYTFlNWYiLCJ0eXAiOiJKV1QifQ.eyJuYW1lIjoiQXJ1bmt1bWFyIFBhcmFtYXNpdmFtIiwicGljdHVyZSI6Imh0dHBzOi8vbGgzLmdvb2dsZXVzZXJjb250ZW50LmNvbS9hL0FDZzhvY0poR2FRQ0JLbjJrRERyb3dYb0piYjZDc2NSOFBXdXJZdHlNbE9RVzRPTDZvME5BalU9czk2LWMiLCJpc3MiOiJodHRwczovL3NlY3VyZXRva2VuLmdvb2dsZS5jb20vb25saWZlLWFwcC1kZXYiLCJhdWQiOiJvbmxpZmUtYXBwLWRldiIsImF1dGhfdGltZSI6MTcyOTU3MTk5NCwidXNlcl9pZCI6IjNFd3RlN00weVROemhHZGZuVzZDc04xcjJkejIiLCJzdWIiOiIzRXd0ZTdNMHlUTnpoR2Rmblc2Q3NOMXIyZHoyIiwiaWF0IjoxNzI5NTcxOTk0LCJleHAiOjE3Mjk1NzU1OTQsImVtYWlsIjoiYXBhcmFtYXNpdmFtQG9uLmxpZmUiLCJlbWFpbF92ZXJpZmllZCI6dHJ1ZSwiZmlyZWJhc2UiOnsiaWRlbnRpdGllcyI6eyJnb29nbGUuY29tIjpbIjExMjAzMTM5ODY4NjEzMTUwNjM2NSJdLCJlbWFpbCI6WyJhcGFyYW1hc2l2YW1Ab24ubGlmZSJdfSwic2lnbl9pbl9wcm92aWRlciI6Imdvb2dsZS5jb20ifX0.eJ3Q0WZ2Fs5Tnd9nRLOJKoBvhXFNuZSEZfIY_mL1Al0ZlYNHCbYu5ea-8NJyGsmpn0XXG6_GZlp3EnlYlVJMh_lny0paDx0enU753ZLFlpJwxRTb9xe5izAQrSV0XTllJ4Z8w_gSv397mNSkaEEV3a3BOhEKMM7w35j08uajtvk773ebLWP2M3PkRXccsGZWSRGasoIghljIzGUYjsvTtQQueNNH68pC6wlzPoxWSQ8zNLFozCUmqzMZYqwmzgchQurmRfSVgY2PVB8ie5eyu3GPZITnE-JV6FRo9xkm1S4iYBH1N03hAnGnoiM30Q1fN1U0XncXHdzAVavtEVgAyA",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{protocol}}://{{host}}{{port}}{{bff_context_path}}/user-dwell?from_date=2024-10-20&to_date=2024-10-21",
+          "protocol": "{{protocol}}",
+          "host": [
+            "{{host}}{{port}}{{bff_context_path}}"
+          ],
+          "path": [
+            "user-dwell"
+          ],
+          "query": [
+            {
+              "key": "from_date",
+              "value": "2024-10-20"
+            },
+            {
+              "key": "to_date",
+              "value": "2024-10-21"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "summary",
+      "id": "5e06cb52-770a-4515-b42d-11789e7ee6b4",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJSUzI1NiIsImtpZCI6IjBjYmJiZDI2NjNhY2U4OTU4YTFhOTY4ZmZjNDQxN2U4MDEyYmVmYmUiLCJ0eXAiOiJKV1QifQ.eyJuYW1lIjoiQXJ1bmt1bWFyIFBhcmFtYXNpdmFtIiwicGljdHVyZSI6Imh0dHBzOi8vbGgzLmdvb2dsZXVzZXJjb250ZW50LmNvbS9hL0FDZzhvY0poR2FRQ0JLbjJrRERyb3dYb0piYjZDc2NSOFBXdXJZdHlNbE9RVzRPTDZvME5BalU9czk2LWMiLCJpc3MiOiJodHRwczovL3NlY3VyZXRva2VuLmdvb2dsZS5jb20vb25saWZlLWFwcC10ZXN0IiwiYXVkIjoib25saWZlLWFwcC10ZXN0IiwiYXV0aF90aW1lIjoxNzQwMTE0MTgyLCJ1c2VyX2lkIjoiNmZEUnpjS3V4SFpleTd4a2NJelROcUFqa3dSMiIsInN1YiI6IjZmRFJ6Y0t1eEhaZXk3eGtjSXpUTnFBamt3UjIiLCJpYXQiOjE3NDAxMTQxODIsImV4cCI6MTc0MDExNzc4MiwiZW1haWwiOiJhcGFyYW1hc2l2YW1Ab24ubGlmZSIsImVtYWlsX3ZlcmlmaWVkIjp0cnVlLCJmaXJlYmFzZSI6eyJpZGVudGl0aWVzIjp7Imdvb2dsZS5jb20iOlsiMTEyMDMxMzk4Njg2MTMxNTA2MzY1Il0sImVtYWlsIjpbImFwYXJhbWFzaXZhbUBvbi5saWZlIl19LCJzaWduX2luX3Byb3ZpZGVyIjoiZ29vZ2xlLmNvbSJ9fQ.xMuHVrKFpWSrGDrgHMFgMTa0OFV82XeNDr6EbuFI_j_SyYK_SNzt3kyHZEp7skEFZRBOwI4L_Uhu5viYlTWI5Z3k9cG3bNATG6Ay5CKwDvU3XHKzqeA2SJ_k0ygUxwHIabnvH0d8qx0mgwhGT5HU71lzLPe07i5upcNhYJIwjyLjSUz5qeGqJ1M93FIe-nUeGoWBbpoDN_QzpLHeaz3WaKIDay1Ue-giaHKhVVFwO9e8Thkhp-CBvEiqK_xjKSJTojjpEsAqU2MEhgZXTk1diyNbHeZucC_hdBWmH_ZNcVv0IdrqmhABR4GQoZkwtdDntaTUg9MFe7WXAsPvIOrE0g",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{protocol}}://{{host}}{{port}}{{bff_context_path}}/chat-to-point-of-interest/summary/day?latitude=-37.84195797175385&longitude=145.17909225410838",
+          "protocol": "{{protocol}}",
+          "host": [
+            "{{host}}{{port}}{{bff_context_path}}"
+          ],
+          "path": [
+            "chat-to-point-of-interest",
+            "summary",
+            "day"
+          ],
+          "query": [
+            {
+              "key": "latitude",
+              "value": "-37.84195797175385"
+            },
+            {
+              "key": "longitude",
+              "value": "145.17909225410838"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "calendar",
+      "id": "454ac1f6-718e-4b8d-b3f1-85daa17dfed6",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{protocol}}://{{host}}{{port}}{{bff_context_path}}/calendar/",
+          "protocol": "{{protocol}}",
+          "host": [
+            "{{host}}{{port}}{{bff_context_path}}"
+          ],
+          "path": [
+            "calendar",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "place",
+      "id": "26c02cf8-9bf3-44b8-b0d1-0c33f1f10897",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"api_current_location\": {\n    \"latitude\": -37.810720,\n    \"longitude\": 144.970343\n  },\n  \"day\": \"2024-03-13T10:34:14.645\",\n  \"todos\": [\n    \"ice cream\",\n    \"groceries\",\n    \"vegetable\"\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{protocol}}://{{host}}{{bff_port}}/mobile-backend/task/point-of-interest",
+          "protocol": "{{protocol}}",
+          "host": [
+            "{{host}}{{bff_port}}"
+          ],
+          "path": [
+            "mobile-backend",
+            "task",
+            "point-of-interest"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "day",
+      "id": "2c5147d4-103f-4676-807c-3615ed784708",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"api_current_location\": {\n    \"latitude\": -37.869437,\n    \"longitude\": 145.148419\n  },\n  \"day\": \"2024-12-17T00:00:00+11:00\",\n  \"transport_mode\": \"driving\",\n  \"transport_mode_overrides\": []\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{protocol}}://{{host}}{{port}}{{bff_context_path}}/day",
+          "protocol": "{{protocol}}",
+          "host": [
+            "{{host}}{{port}}{{bff_context_path}}"
+          ],
+          "path": [
+            "day"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "days",
+      "id": "b71f1d39-63e8-4360-a29f-f4cecc075aed",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"api_current_location\": {\n    \"latitude\": -37.869437,\n    \"longitude\": 145.148419\n  },\n  \"day\": \"2024-12-17T00:00:00+11:00\",\n  \"transport_mode\": \"driving\",\n  \"transport_mode_overrides\": []\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{protocol}}://{{host}}{{port}}{{bff_context_path}}/day",
+          "protocol": "{{protocol}}",
+          "host": [
+            "{{host}}{{port}}{{bff_context_path}}"
+          ],
+          "path": [
+            "day"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "day refresh",
+      "id": "f7c71890-c47b-4ba1-b3cd-07c961e5567d",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"api_current_location\": {\n    \"latitude\": -37.869437,\n    \"longitude\": 145.148419\n  },\n  \"day\": \"2024-05-14T16:46:38.939882+10:00\",\n  \"transport_mode\": \"driving\",\n  \"transport_mode_overrides\": []\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{protocol}}://{{host}}{{bff_port}}{{bff_context_path}}/day",
+          "protocol": "{{protocol}}",
+          "host": [
+            "{{host}}{{bff_port}}{{bff_context_path}}"
+          ],
+          "path": [
+            "day"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "calendar",
+      "id": "745601bc-9d10-4f6e-ba1b-cb583f7e6e4e",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"api_current_location\": {\n    \"latitude\": -37.869437,\n    \"longitude\": 145.148419\n  },\n  \"day\": \"2024-05-14T16:46:38.939882+10:00\",\n  \"transport_mode\": \"driving\",\n  \"transport_mode_overrides\": []\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{protocol}}://{{host}}{{bff_port}}{{bff_context_path}}/day",
+          "protocol": "{{protocol}}",
+          "host": [
+            "{{host}}{{bff_port}}{{bff_context_path}}"
+          ],
+          "path": [
+            "day"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "calendar list",
+      "id": "f9125e95-10fc-464c-8bf6-e797d146dd14",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJSUzI1NiIsImtpZCI6IjNmOWEwNTBkYzRhZTgyOGMyODcxYzMyNTYzYzk5ZDUwMjc3ODRiZTUiLCJ0eXAiOiJKV1QifQ.eyJuYW1lIjoiQXJ1bmt1bWFyIFBhcmFtYXNpdmFtIiwicGljdHVyZSI6Imh0dHBzOi8vbGgzLmdvb2dsZXVzZXJjb250ZW50LmNvbS9hL0FDZzhvY0poR2FRQ0JLbjJrRERyb3dYb0piYjZDc2NSOFBXdXJZdHlNbE9RVzRPTDZvME5BalU9czk2LWMiLCJpc3MiOiJodHRwczovL3NlY3VyZXRva2VuLmdvb2dsZS5jb20vb25saWZlLWFwcC1kZXYiLCJhdWQiOiJvbmxpZmUtYXBwLWRldiIsImF1dGhfdGltZSI6MTc0NjQwNzEyMSwidXNlcl9pZCI6IjNFd3RlN00weVROemhHZGZuVzZDc04xcjJkejIiLCJzdWIiOiIzRXd0ZTdNMHlUTnpoR2Rmblc2Q3NOMXIyZHoyIiwiaWF0IjoxNzQ2NDA3MTIxLCJleHAiOjE3NDY0MTA3MjEsImVtYWlsIjoiYXBhcmFtYXNpdmFtQG9uLmxpZmUiLCJlbWFpbF92ZXJpZmllZCI6dHJ1ZSwiZmlyZWJhc2UiOnsiaWRlbnRpdGllcyI6eyJnb29nbGUuY29tIjpbIjExMjAzMTM5ODY4NjEzMTUwNjM2NSJdLCJlbWFpbCI6WyJhcGFyYW1hc2l2YW1Ab24ubGlmZSJdfSwic2lnbl9pbl9wcm92aWRlciI6Imdvb2dsZS5jb20ifX0.Kg4NT4ztCGs9_ee0K3LGDd45kLej4zRRDM6jB9XB_XA6SAhuuLhbGD6jbp1fRLyi0ZiIXdCG7tqs94iw6Iw13i61ZARQg0OtifnQQmxrbXhAo1dVRJYry1Zbjl62f1zxWR7bNqozWgLWD_IKMSV0VYfyyUr1q0qTJ7jAT3HseBMWLCgziN3M4OFANaOQWgxWZEjoW5NwG4MkDE0_5KRPXOHigWH7HCZjahE5ySLqYGNjVj5ANmaT2rqToT90lxDlO-kB-BXlkHSesDnbSSYVq9MjMNYTDBydmKnYfSZ15RvfOdqQ3BFYX53pdPts65ymoeuvw4aG0ATlZXa_szcYtw",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{protocol}}://{{host}}{{bff_port}}{{bff_context_path}}/calendar/",
+          "protocol": "{{protocol}}",
+          "host": [
+            "{{host}}{{bff_port}}{{bff_context_path}}"
+          ],
+          "path": [
+            "calendar",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "token",
+      "id": "1368530e-1ff6-4908-8b9d-0b9c4073dbd3",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": \"pURguk3yaKQKKfKj6flAeTD8Hpt2\",\n  \"api_current_location\": {\n    \"latitude\": -37.869437,\n    \"longitude\": 145.148419\n  },\n  \"day\": \"2024-02-22T19:01:27.205Z\",\n  \"transport_mode\": \"driving\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.test.on.life/mobile-backend/day",
+          "protocol": "https",
+          "host": [
+            "api",
+            "test",
+            "on",
+            "life"
+          ],
+          "path": [
+            "mobile-backend",
+            "day"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "tasks - local",
+      "id": "7ae0c20d-70bb-47a4-8890-a2d72f2f295c",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"api_current_location\": {\n    \"latitude\": -37.869464,\n    \"longitude\": 145.148407\n  },\n  \"day\": \"2024-06-07T08:15:27.205Z\",\n  \"transport_mode\": \"driving\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{protocol}}://{{host}}{{bff_port}}{{bff_context_path}}/day",
+          "protocol": "{{protocol}}",
+          "host": [
+            "{{host}}{{bff_port}}{{bff_context_path}}"
+          ],
+          "path": [
+            "day"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "task-create",
+      "id": "28c9646f-9949-4e0b-9918-3aa7f2595397",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"calendar_id\": \"073a2203-284b-4217-bfee-289420013410\",\n  \"external_calendar_id\": \"cal_ZiG3m0mkFTRgn4cS_HCmOcogdryRCawfikCSFNg\",\n  \"start\": \"2024-12-05T17:00:00+11:00\",\n  \"end\": \"2024-12-05T18:30:00+11:00\",\n  \"start_time_zone\": \"Australia/Melbourne\",\n  \"end_time_zone\": \"Australia/Melbourne\",\n  \"is_all_day\": false,\n  \"description\": \"create task event by BFF\",\n  \"title\": \"BFF task creation\",\n  \"source\": \"google\",\n  \"attendees\": [\n    {\n      \"email\": \"spwint@aglet.app\"\n    }\n  ],\n  \"user_current_location\": {\n    \"longitude\": 145.7463526,\n    \"latitude\": -35.734634\n  }\n}\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{protocol}}://{{host}}{{bff_port}}{{bff_context_path}}/task/",
+          "protocol": "{{protocol}}",
+          "host": [
+            "{{host}}{{bff_port}}{{bff_context_path}}"
+          ],
+          "path": [
+            "task",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "task-create Assistant",
+      "id": "b13f2e0e-4555-4397-b3ed-3d67b1c9c278",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"calendar_id\": \"f156d5c8-0b69-433f-876f-fe32158ef635\",\n  \"external_calendar_id\": \"cal_ZiG3m0mkFTRgn4cS_HCmOcogdryRCawfikCSFNg\",\n  \"start\": \"2024-09-03T05:00:00\",\n  \"end\": \"2024-09-03T05:30:00\",\n  \"description\": \"create task event by BFF\",\n  \"title\": \"BFF task creation\",\n  \"source\": \"google\",\n  \"attendees\": [\n    {\n      \"email\": \"cnikolovski@aglet.app\"\n    }\n  ]\n}\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{protocol}}://{{host}}{{bff_port}}{{bff_context_path}}/task/",
+          "protocol": "{{protocol}}",
+          "host": [
+            "{{host}}{{bff_port}}{{bff_context_path}}"
+          ],
+          "path": [
+            "task",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "task-update",
+      "id": "5673a188-810a-45ff-9462-4a214505bb2b",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJSUzI1NiIsImtpZCI6ImUwM2E2ODg3YWU3ZjNkMTAyNzNjNjRiMDU3ZTY1MzE1MWUyOTBiNzIiLCJ0eXAiOiJKV1QifQ.eyJuYW1lIjoiQXJ1bmt1bWFyIFBhcmFtYXNpdmFtIiwicGljdHVyZSI6Imh0dHBzOi8vbGgzLmdvb2dsZXVzZXJjb250ZW50LmNvbS9hL0FDZzhvY0poR2FRQ0JLbjJrRERyb3dYb0piYjZDc2NSOFBXdXJZdHlNbE9RVzRPTDZvME5BalU9czk2LWMiLCJpc3MiOiJodHRwczovL3NlY3VyZXRva2VuLmdvb2dsZS5jb20vb25saWZlLWFwcC1kZXYiLCJhdWQiOiJvbmxpZmUtYXBwLWRldiIsImF1dGhfdGltZSI6MTcyNzA5MjAwNSwidXNlcl9pZCI6IjNFd3RlN00weVROemhHZGZuVzZDc04xcjJkejIiLCJzdWIiOiIzRXd0ZTdNMHlUTnpoR2Rmblc2Q3NOMXIyZHoyIiwiaWF0IjoxNzI3MDkyMDA1LCJleHAiOjE3MjcwOTU2MDUsImVtYWlsIjoiYXBhcmFtYXNpdmFtQG9uLmxpZmUiLCJlbWFpbF92ZXJpZmllZCI6dHJ1ZSwiZmlyZWJhc2UiOnsiaWRlbnRpdGllcyI6eyJnb29nbGUuY29tIjpbIjExMjAzMTM5ODY4NjEzMTUwNjM2NSJdLCJlbWFpbCI6WyJhcGFyYW1hc2l2YW1Ab24ubGlmZSJdfSwic2lnbl9pbl9wcm92aWRlciI6Imdvb2dsZS5jb20ifX0.CBx9SyXMCIBj4vFR3RBi_2ZzFS5Kn7Wtrrm5OWvtXHM4pxvhKZQrxNr-cGWZjjKNlVChyQshanyhynNAZXC_M1jhMxbVXvZWST7Am6bmPZ7NfizFWj8gASL4ozKJIf6p0AtHlKmIGSLilfwpwBGFd-YjNdn09yMriaUeV3dKI4ro-StivjvX-ewPms-MKHD8r-ZgYK58muyUVYPcCZWh08Z-bpBLuv2kM6GauOeWLSXO6ApJ05qrz9mRCmYrCkzfmPjsqUXAjMjStenY2ncsTuhGRBF-8qH_oyAbn-l1YvklNaPJpwrDzVlLrWag16s2si-yPgiRNCWZiTiqkIaJcw",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"calendar_id\": \"80ed5588-d85e-4b4f-bf4e-de9f2743f1b1\",\n  \"start\": \"2024-09-23T15:00:00.000+1000\",\n  \"end\": \"2024-09-23T15:30:00.000+1000\",\n  \"description\": \"\",\n  \"title\": \"dump outlook ediy\",\n  \"source\": \"google\",\n  \"location\": \"\",\n  \"is_all_day\": false,\n  \"attendees\": [\n    {\n      \"email\": \"dumbandstupidms@outlook.com\"\n    }\n  ],\n  \"repeat\": null,\n  \"conference\": null,\n  \"reminders\": []\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{protocol}}://{{host}}{{port}}{{bff_context_path}}/task/11475c76-08db-49c7-9046-3acc29a03c71/",
+          "protocol": "{{protocol}}",
+          "host": [
+            "{{host}}{{port}}{{bff_context_path}}"
+          ],
+          "path": [
+            "task",
+            "11475c76-08db-49c7-9046-3acc29a03c71",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "tasks - test",
+      "id": "b36d3310-3abc-4d0e-9999-931b76b14a4b",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJSUzI1NiIsImtpZCI6IjExYzhiMmRmNGM1NTlkMjhjOWRlNWQ0MTAxNDFiMzBkOWUyYmNlM2IiLCJ0eXAiOiJKV1QifQ.eyJuYW1lIjoiQXJ1bmt1bWFyIFBhcmFtYXNpdmFtIiwicGljdHVyZSI6Imh0dHBzOi8vbGgzLmdvb2dsZXVzZXJjb250ZW50LmNvbS9hL0FDZzhvY0poR2FRQ0JLbjJrRERyb3dYb0piYjZDc2NSOFBXdXJZdHlNbE9RVzRPTDZvME5BalU9czk2LWMiLCJpc3MiOiJodHRwczovL3NlY3VyZXRva2VuLmdvb2dsZS5jb20vb25saWZlLWFwcC10ZXN0IiwiYXVkIjoib25saWZlLWFwcC10ZXN0IiwiYXV0aF90aW1lIjoxNzI0OTg5MDUzLCJ1c2VyX2lkIjoic3kwRzB2c2xUb2FodmtoRmg1ekNvN012VVZTMiIsInN1YiI6InN5MEcwdnNsVG9haHZraEZoNXpDbzdNdlVWUzIiLCJpYXQiOjE3MjQ5ODkwNTMsImV4cCI6MTcyNDk5MjY1MywiZW1haWwiOiJhcGFyYW1hc2l2YW1Ab24ubGlmZSIsImVtYWlsX3ZlcmlmaWVkIjp0cnVlLCJmaXJlYmFzZSI6eyJpZGVudGl0aWVzIjp7Imdvb2dsZS5jb20iOlsiMTEyMDMxMzk4Njg2MTMxNTA2MzY1Il0sImVtYWlsIjpbImFwYXJhbWFzaXZhbUBvbi5saWZlIl19LCJzaWduX2luX3Byb3ZpZGVyIjoiZ29vZ2xlLmNvbSJ9fQ.adPl0x_BkqI-v5C6ZgaJXg-Fk7NEqFFsOnvAdPl6dc3KJL6L57zVx4kzoUAAm-5_IQHwyHfqRaIBwt7X320sfuK5rGnMmrMbdrdCW6Z_24Sp8WEiQaqTs314LVwNc5moWkMOKt0UFTMxDPZbdLNh6ZuWB7jczgbNHu51oaUkXT7uGv5A4h1g9xdzCb2BpAXL_7mn8EKw0bad92PCmuFk9ZkjVzcVXM6A8ZnOmVVDFmtQgYqi8oKWo_Ii48em6EZi2OuqaKsZ1Me0J8tUBgGmRediSREXkr-7UNU4gymTjTKvi_Z9Ga9y09RplVyG1iZUmFyDw-gOBkmPKxFnbTWVPw",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"api_current_location\": {\n    \"latitude\": -37.869437,\n    \"longitude\": 145.148419\n  },\n  \"day\": \"2024-09-03T12:15:27.205Z\",\n  \"transport_mode\": \"driving\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{protocol}}://{{host}}{{port}}{{bff_context_path}}/tasks",
+          "protocol": "{{protocol}}",
+          "host": [
+            "{{host}}{{port}}{{bff_context_path}}"
+          ],
+          "path": [
+            "tasks"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

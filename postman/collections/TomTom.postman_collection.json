@@ -1,0 +1,61 @@
+{
+  "info": {
+    "_postman_id": "cba131a9-9ae7-439e-8ba6-604b0a0ef73d",
+    "name": "TomTom",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "25652359",
+    "_collection_link": "https://onlife-cod.postman.co/workspace/0c28a448-b1ae-4fe9-9aa6-c00b8528013f/collection/25652359-cba131a9-9ae7-439e-8ba6-604b0a0ef73d?action=share&source=collection_link&creator=25652359"
+  },
+  "item": [
+    {
+      "name": "poi search",
+      "id": "b1d54b2a-ea78-4b33-beb5-68c7fb814411",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.tomtom.com/search/2/poiSearch/restaurant.json?key=sAaGSPdYFoy8Pv4sg1P9Aug0qdyYQlfZ&categorySet=7315&lat=-37.869509&limit=10&long=145.148491&raduis=10",
+          "protocol": "https",
+          "host": [
+            "api",
+            "tomtom",
+            "com"
+          ],
+          "path": [
+            "search",
+            "2",
+            "poiSearch",
+            "restaurant.json"
+          ],
+          "query": [
+            {
+              "key": "key",
+              "value": "sAaGSPdYFoy8Pv4sg1P9Aug0qdyYQlfZ"
+            },
+            {
+              "key": "categorySet",
+              "value": "7315"
+            },
+            {
+              "key": "lat",
+              "value": "-37.869509"
+            },
+            {
+              "key": "limit",
+              "value": "10"
+            },
+            {
+              "key": "long",
+              "value": "145.148491"
+            },
+            {
+              "key": "raduis",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

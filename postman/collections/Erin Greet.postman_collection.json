@@ -1,0 +1,171 @@
+{
+  "info": {
+    "_postman_id": "4061b838-71da-4a13-a4c5-d111f4413526",
+    "name": "Erin Greet",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "25652359",
+    "_collection_link": "https://onlife-cod.postman.co/workspace/0c28a448-b1ae-4fe9-9aa6-c00b8528013f/collection/25652359-4061b838-71da-4a13-a4c5-d111f4413526?action=share&source=collection_link&creator=25652359"
+  },
+  "item": [
+    {
+      "name": "Add a user",
+      "id": "36a9953d-4ea0-4308-b42b-b4924e9324c5",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJPbmxpbmUgSldUIEJ1aWxkZXIiLCJpYXQiOjE3NjA4OTQ1MzAsImV4cCI6MTc5MjQzMDUzMCwiYXVkIjoiZXJpbiIsInN1YiI6IjkxMDI3Nzc0LTRhYzEtNDcyMS04OWRiLTZhZTQ3OGZiYWRiOCIsIkdpdmVuTmFtZSI6IkpvaG5ueSJ9.iXUssNOyrbqLi58MHuLrm6NVQUy58YxVwjn1pMgOLlw",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"firstName\": \"Stephen\",\n    \"lastName\": \"Hawking\",\n    \"timeZone\": \"America/Los_Angeles\",\n    \"birthday\": \"2020-04-01\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/users",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "users"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update existing user",
+      "id": "d0e2531c-9f07-4548-aa17-1c3641700d5a",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJPbmxpbmUgSldUIEJ1aWxkZXIiLCJpYXQiOjE3NjA4OTQ1MzAsImV4cCI6MTc5MjQzMDUzMCwiYXVkIjoiZXJpbiIsInN1YiI6IjkxMDI3Nzc0LTRhYzEtNDcyMS04OWRiLTZhZTQ3OGZiYWRiOCIsIkdpdmVuTmFtZSI6IkpvaG5ueSJ9.iXUssNOyrbqLi58MHuLrm6NVQUy58YxVwjn1pMgOLlw",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"firstName\": \"Stephen\",\n    \"lastName\": \"Hawking\",\n    \"timeZone\": \"America/Los_Angeles\",\n    \"birthday\": \"2020-04-01\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/users",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "users"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete a user",
+      "id": "ba26f171-4d1b-4628-a872-2c57d60e93c8",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJPbmxpbmUgSldUIEJ1aWxkZXIiLCJpYXQiOjE3NjA4OTQ1MzAsImV4cCI6MTc5MjQzMDUzMCwiYXVkIjoiZXJpbiIsInN1YiI6IjkxMDI3Nzc0LTRhYzEtNDcyMS04OWRiLTZhZTQ3OGZiYWRiOCIsIkdpdmVuTmFtZSI6IkpvaG5ueSJ9.iXUssNOyrbqLi58MHuLrm6NVQUy58YxVwjn1pMgOLlw",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"firstName\": \"Stephen\",\n    \"lastName\": \"Hawking\",\n    \"timeZone\": \"America/Los_Angeles\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/users/d781c8ff-d3fd-451e-91ec-d21f5bfc1bf8",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "users",
+            "d781c8ff-d3fd-451e-91ec-d21f5bfc1bf8"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Request bin",
+      "id": "56519768-67cc-4387-be3c-1785578d53a2",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"test\": \"value\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://b0f818921b926ade6951g1yi4kcyyyyyb.oast.me/",
+          "protocol": "https",
+          "host": [
+            "b0f818921b926ade6951g1yi4kcyyyyyb",
+            "oast",
+            "me"
+          ],
+          "path": [
+            ""
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

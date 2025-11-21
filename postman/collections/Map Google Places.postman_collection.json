@@ -1,0 +1,173 @@
+{
+  "info": {
+    "_postman_id": "694884f8-55fb-43ad-b943-155cee217a18",
+    "name": "Map Google Places",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "25652359",
+    "_collection_link": "https://onlife-cod.postman.co/workspace/0c28a448-b1ae-4fe9-9aa6-c00b8528013f/collection/25652359-694884f8-55fb-43ad-b943-155cee217a18?action=share&source=collection_link&creator=25652359"
+  },
+  "item": [
+    {
+      "name": "Autocomplete",
+      "id": "8f7b2fb7-28a3-4093-b1a0-07032f51c6ae",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://maps.googleapis.com/maps/api/place/autocomplete/json?input=counselling&location=-37.869465%2C145.148448&key=AIzaSyBaT1ok2mt17YyF2CCpX548q09hxbS6CTQ",
+          "protocol": "https",
+          "host": [
+            "maps",
+            "googleapis",
+            "com"
+          ],
+          "path": [
+            "maps",
+            "api",
+            "place",
+            "autocomplete",
+            "json"
+          ],
+          "query": [
+            {
+              "key": "input",
+              "value": "counselling"
+            },
+            {
+              "key": "types",
+              "value": "establishment",
+              "disabled": true
+            },
+            {
+              "key": "location",
+              "value": "-37.869465%2C145.148448"
+            },
+            {
+              "key": "radius",
+              "value": "1000",
+              "disabled": true
+            },
+            {
+              "key": "strictbounds",
+              "value": "true",
+              "disabled": true
+            },
+            {
+              "key": "key",
+              "value": "AIzaSyBaT1ok2mt17YyF2CCpX548q09hxbS6CTQ"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Autocomplete (New)",
+      "id": "3d285edb-3419-4b7d-9ab7-8da73423718f",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Goog-Api-Key",
+            "value": "AIzaSyBaT1ok2mt17YyF2CCpX548q09hxbS6CTQ"
+          },
+          {
+            "key": "X-Goog-FieldMask",
+            "value": "places.id,places.displayName,places.location",
+            "disabled": true
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"input\": \"counselling relation\",\n  \"locationBias\": {\n    \"circle\": {\n      \"center\": {\n        \"latitude\": -37.869465,\n        \"longitude\": 145.148448\n      },\n      \"radius\": 10000.0\n    }\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://places.googleapis.com/v1/places:autocomplete",
+          "protocol": "https",
+          "host": [
+            "places",
+            "googleapis",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "places:autocomplete"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "id": "19ab700a-5338-455a-bc32-136bceb213e5",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://www.google.com/s?tbm=map&gs_ri=maps&suggest=p&authuser=0&hl=en&gl=au&psi=uEBqZvG-MLLhseMPyOSMqA8.1718239444759.1&q=gar&ech=3&pb=!2i3!4m12!1m3!1d5348.020070922591!2d145.1486213!3d-37.8660425!2m3!1f0!2f0!3f0!3m2!1i1512!2i326!4f13.1!7i20!10b1!12m16!1m1!18b1!2m3!5m1!6e2!20e3!10b1!12b1!13b1!16b1!17m1!3e1!20m3!5e2!6b1!14b1!19m4!2m3!1i360!2i120!4i8!20m57!2m2!1i203!2i100!3m2!2i4!5b1!6m6!1m2!1i86!2i86!1m2!1i408!2i240!7m42!1m3!1e1!2b0!3e3!1m3!1e2!2b1!3e2!1m3!1e2!2b0!3e3!1m3!1e8!2b0!3e3!1m3!1e10!2b0!3e3!1m3!1e10!2b1!3e2!1m3!1e9!2b1!3e2!1m3!1e10!2b0!3e3!1m3!1e10!2b1!3e2!1m3!1e10!2b0!3e4!2b1!4b1!9b0!22m3!1suEBqZvG-MLLhseMPyOSMqA8!7e81!17suEBqZvG-MLLhseMPyOSMqA8%3A34!23m2!4b1!10b1!24m98!1m31!13m9!2b1!3b1!4b1!6i1!8b1!9b1!14b1!20b1!25b1!18m20!3b1!4b1!5b1!6b1!9b1!12b1!13b1!14b1!17b1!20b1!21b1!22b1!25b1!27m1!1b0!28b0!31b0!32b0!33m1!1b0!10m1!8e3!11m1!3e1!14m1!3b1!17b1!20m2!1e3!1e6!24b1!25b1!26b1!29b1!30m1!2b1!36b1!39m3!2m2!2i1!3i1!43b1!52b1!54m1!1b1!55b1!56m1!1b1!65m5!3m4!1m3!1m2!1i224!2i298!71b1!72m19!1m5!1b1!2b1!3b1!5b1!7b1!4b1!8m10!1m6!4m1!1e1!4m1!1e3!4m1!1e4!3sother_user_reviews!6m1!1e1!9b1!89b1!103b1!113b1!114m3!1b1!2m1!1b1!117b1!122m1!1b1!125b0!26m4!2m3!1i80!2i92!4i8!34m18!2b1!3b1!4b1!6b1!8m6!1b1!3b1!4b1!5b1!6b1!7b1!9b1!12b1!14b1!20b1!23b1!25b1!26b1!37m1!1e81!47m0!49m8!3b1!6m2!1b1!2b1!7m2!1e3!2b1!8b1!61b1!67m2!7b1!10b1!69i696",
+          "protocol": "https",
+          "host": [
+            "www",
+            "google",
+            "com"
+          ],
+          "path": [
+            "s"
+          ],
+          "query": [
+            {
+              "key": "tbm",
+              "value": "map"
+            },
+            {
+              "key": "gs_ri",
+              "value": "maps"
+            },
+            {
+              "key": "suggest",
+              "value": "p"
+            },
+            {
+              "key": "authuser",
+              "value": "0"
+            },
+            {
+              "key": "hl",
+              "value": "en"
+            },
+            {
+              "key": "gl",
+              "value": "au"
+            },
+            {
+              "key": "psi",
+              "value": "uEBqZvG-MLLhseMPyOSMqA8.1718239444759.1"
+            },
+            {
+              "key": "q",
+              "value": "gar"
+            },
+            {
+              "key": "ech",
+              "value": "3"
+            },
+            {
+              "key": "pb",
+              "value": "!2i3!4m12!1m3!1d5348.020070922591!2d145.1486213!3d-37.8660425!2m3!1f0!2f0!3f0!3m2!1i1512!2i326!4f13.1!7i20!10b1!12m16!1m1!18b1!2m3!5m1!6e2!20e3!10b1!12b1!13b1!16b1!17m1!3e1!20m3!5e2!6b1!14b1!19m4!2m3!1i360!2i120!4i8!20m57!2m2!1i203!2i100!3m2!2i4!5b1!6m6!1m2!1i86!2i86!1m2!1i408!2i240!7m42!1m3!1e1!2b0!3e3!1m3!1e2!2b1!3e2!1m3!1e2!2b0!3e3!1m3!1e8!2b0!3e3!1m3!1e10!2b0!3e3!1m3!1e10!2b1!3e2!1m3!1e9!2b1!3e2!1m3!1e10!2b0!3e3!1m3!1e10!2b1!3e2!1m3!1e10!2b0!3e4!2b1!4b1!9b0!22m3!1suEBqZvG-MLLhseMPyOSMqA8!7e81!17suEBqZvG-MLLhseMPyOSMqA8%3A34!23m2!4b1!10b1!24m98!1m31!13m9!2b1!3b1!4b1!6i1!8b1!9b1!14b1!20b1!25b1!18m20!3b1!4b1!5b1!6b1!9b1!12b1!13b1!14b1!17b1!20b1!21b1!22b1!25b1!27m1!1b0!28b0!31b0!32b0!33m1!1b0!10m1!8e3!11m1!3e1!14m1!3b1!17b1!20m2!1e3!1e6!24b1!25b1!26b1!29b1!30m1!2b1!36b1!39m3!2m2!2i1!3i1!43b1!52b1!54m1!1b1!55b1!56m1!1b1!65m5!3m4!1m3!1m2!1i224!2i298!71b1!72m19!1m5!1b1!2b1!3b1!5b1!7b1!4b1!8m10!1m6!4m1!1e1!4m1!1e3!4m1!1e4!3sother_user_reviews!6m1!1e1!9b1!89b1!103b1!113b1!114m3!1b1!2m1!1b1!117b1!122m1!1b1!125b0!26m4!2m3!1i80!2i92!4i8!34m18!2b1!3b1!4b1!6b1!8m6!1b1!3b1!4b1!5b1!6b1!7b1!9b1!12b1!14b1!20b1!23b1!25b1!26b1!37m1!1e81!47m0!49m8!3b1!6m2!1b1!2b1!7m2!1e3!2b1!8b1!61b1!67m2!7b1!10b1!69i696"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

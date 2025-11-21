@@ -1,0 +1,20 @@
+{
+  "info": {
+    "_postman_id": "f09d0b16-f3d2-4d6b-8e5b-a87002f97315",
+    "name": "Event emitter",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "25652359",
+    "_collection_link": "https://onlife-cod.postman.co/workspace/0c28a448-b1ae-4fe9-9aa6-c00b8528013f/collection/25652359-f09d0b16-f3d2-4d6b-8e5b-a87002f97315?action=share&source=collection_link&creator=25652359"
+  },
+  "item": [
+    {
+      "name": "export",
+      "id": "96739f07-b3c7-4532-8b56-1821d489f360",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    }
+  ]
+}

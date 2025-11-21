@@ -1,0 +1,20 @@
+{
+  "info": {
+    "_postman_id": "02c3d323-4e5f-47ec-b403-e319252af870",
+    "name": "Tavily",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "25652359",
+    "_collection_link": "https://onlife-cod.postman.co/workspace/0c28a448-b1ae-4fe9-9aa6-c00b8528013f/collection/25652359-02c3d323-4e5f-47ec-b403-e319252af870?action=share&source=collection_link&creator=25652359"
+  },
+  "item": [
+    {
+      "name": "New Request",
+      "id": "ed0f0b7e-cda5-4940-9b85-f0758b26ec74",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    }
+  ]
+}
